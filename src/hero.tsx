@@ -117,7 +117,6 @@ export function Header() {
     </header>
   )
 }
-export const topics = ['Coding', 'Tech', 'EdTech'] as const
 export function Art({ id, extra = '' }: { id: string; extra?: string }) {
   return (
     <img
@@ -189,10 +188,10 @@ function Scene() {
       >
         <Art id={reading ? 'reader' : 'mac'} key={String(reading)} />
       </button>
-      <a className="float f1" href={href('blog/Coding')} aria-label="Coding">
+      <a className="float f1" href={href('post/ai-harness')} aria-label="AI harness">
         <Art id="key" />
       </a>
-      <a className="float f2" href={href('blog/EdTech')} aria-label="EdTech">
+      <a className="float f2" href={href('project/cuantly')} aria-label="Cuantly">
         <Art id="book" />
       </a>
     </div>
@@ -212,7 +211,7 @@ export function Hero() {
           <Art id="reader" />
           <span>
             <strong>{c.notes}</strong>
-            <small>Coding · Tech · EdTech</small>
+            <small>{t('¿Qué es un AI harness?', 'What is an agent harness?')}</small>
           </span>
           <ArrowUpRight />
         </a>

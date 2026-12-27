@@ -1,0 +1,138 @@
+.harnessArticle {
+  max-width: 740px;
+  margin: 0 auto;
+}
+.harnessArticle .journalMeta {
+  display: flex;
+  margin: 18px 0 12px;
+}
+.harnessArticle h1 {
+  font-size: clamp(2.4rem, 5vw, 4.15rem);
+  letter-spacing: -0.064em;
+  margin-bottom: 24px;
+  text-wrap: balance;
+}
+.harnessArticle p {
+  font-size: clamp(1.05rem, 1.55vw, 1.2rem);
+  line-height: 1.65;
+  color: #292d39;
+  margin: 1.12em 0;
+}
+.harnessArticle p strong {
+  color: #102ab3;
+}
+.harnessArticle h2 {
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  letter-spacing: -0.048em;
+  margin: 1.5em 0 0.55em;
+  text-wrap: balance;
+  line-height: 1.14;
+}
+.equationDemo {
+  background: linear-gradient(120deg, #edf2ff, #efeaff);
+  border-radius: var(--r);
+  padding: clamp(18px, 3.3vw, 32px);
+  margin: 26px 0;
+}
+.equationDemo [role='group'] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.equationDemo strong {
+  margin-right: auto;
+  letter-spacing: -0.028em;
+  font-size: 1.13rem;
+}
+.equationDemo button {
+  padding: 0 15px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: white;
+  font-weight: 670;
+  font-size: 1rem;
+}
+.equationDemo button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+}
+.equationDemo [aria-live] {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  margin: 16px 0;
+}
+.equationDemo b {
+  font: 600 clamp(1.22rem, 4.9vw, 1.75rem) / 1.3 var(--mono);
+  letter-spacing: -0.05em;
+}
+.equationDemo span {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  line-height: 1.46;
+}
+.equationDemo svg {
+  margin-top: 0.12em;
+}
+.equationValid {
+  color: #006248;
+}
+.equationError {
+  color: #9e3127;
+}
+.equationDemo small,
+.harnessResearch small {
+  display: block;
+  font-size: 0.9rem;
+  color: #474c63;
+  line-height: 1.46;
+}
+.harnessResearch a {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1.42;
+  padding: 21px 0;
+  border-bottom: 1px solid var(--hair);
+  color: #3d4250;
+}
+.harnessResearch strong {
+  display: block;
+  font-size: 1.14rem;
+  letter-spacing: -0.025em;
+  margin: 0.16em 0;
+  color: var(--ink);
+}
+.harnessResearch svg,
+.harnessResearch a:hover strong {
+  color: var(--accent);
+}
+.harnessFooter {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: 32px 0;
+}
+.harnessFooter .actions {
+  margin: 0;
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  .equationDemo strong {
+    width: 100%;
+    margin: 0 0 5px;
+  }
+  .equationDemo button {
+    flex: 1;
+    padding: 0 6px;
+  }
+  .equationDemo [aria-live] {
+    padding: 15px;
+  }
+}

@@ -1,0 +1,62 @@
+.awardList {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 0.87fr;
+  gap: clamp(24px, 3.5vw, 52px);
+}
+.awardList article {
+  min-width: 0;
+}
+.awardList article > svg {
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  background: #fff1d3;
+  color: #9c5d07;
+  border-radius: 13px;
+  margin-bottom: 17px;
+}
+.awardList article:nth-child(2) > svg {
+  background: #e9eeff;
+  color: #2443cb;
+}
+.awardList article:last-child > svg {
+  background: #d8f8eb;
+  color: #087957;
+}
+.awardList small {
+  font-size: 0.9rem;
+  color: var(--muted);
+  letter-spacing: -0.02em;
+  font-weight: 550;
+}
+.awardList h3 {
+  font-size: clamp(1.24rem, 2vw, 1.63rem);
+  letter-spacing: -0.038em;
+  line-height: 1.19;
+  text-wrap: balance;
+  margin: 7px 0 12px;
+}
+.awardList p {
+  font-size: 1rem;
+}
+.awardList .noteLink {
+  margin-top: 7px;
+}
+@media (max-width: 810px) {
+  .awardList {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .awardList article {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .awardList article + article {
+    border-top: 1px solid var(--hair);
+    padding-top: 20px;
+  }
+  .honors .projectHeading h2 {
+    font-size: clamp(1.75rem, 7.6vw, 2.4rem);
+  }
+}

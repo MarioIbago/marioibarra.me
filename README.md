@@ -1,29 +1,26 @@
 # Mario Ibarra · Portafolio
 
-Sitio personal bilingüe en React, Vite y TypeScript. La portada integra la identidad de Orbit y los accesos de Pop. El explorador de proyectos está basado en Canvas y el blog en Stack. Los artículos se leen en el navegador. El proyecto no requiere credenciales ni accede a la red local.
+Sitio bilingüe en React, Vite y TypeScript. El HTML se genera por ruta en español y en inglés. La navegación conserva la elección de idioma y la primera visita usa inglés si es el idioma principal del navegador.
 
-## Desarrollo
+## Desarrollo local
 
-Usa Node.js 22.12 o posterior compatible con Vite 7.
+Con Node.js 22.12 o posterior y npm, ejecuta los siguientes comandos.
 
 ```sh
 npm ci
 npm run dev
-npm run typecheck
 npm run build:preview
+npm test
 npm run preview
 ```
 
-El sitio genera HTML independiente por ruta en `dist/`. Usa `npm test` después de compilar. La versión de revisión desactiva la indexación. La opción `npm run build:public` la activa. En Vercel, `npm run build` activa la indexación solo en producción.
+El sitio genera 28 rutas. Las pruebas verifican enlaces internos, datos estructurados, indexación, marcas, capturas y contenido. Vercel usa la configuración de Vite, compila en `dist/` y ejecuta las pruebas antes de servir el resultado. El build de producción activa la indexación. En otros entornos está desactivada. Para comprobarlo en local, usa `npm run build:public` y después `npm test`.
 
-El carrusel de la portada permite elegir cualquiera de los seis proyectos. También se puede navegar con las flechas del teclado o deslizando sobre las capturas. La página `/proyectos/` abre la cuadrícula completa. El blog permite filtrar por tema. El selector ES/EN conserva la página, el proyecto, el artículo o el filtro activo.
+## Mantenimiento
 
-## Estructura
-
-- `src/pages/` contiene las páginas interiores y el blog. `src/hero.tsx` y `src/Sections.tsx` componen la portada.
-- `src/components/` contiene los lectores, las demos de agentes, el panel de ejemplo y el perfil. En `src/components/Projects.tsx` se configuran los logos de `public/marks/`, extraídos de cada app. Las dos demos de orquestación son ilustrativas. El panel de contabilidad utiliza cifras sintéticas sin enlazar a cuentas reales.
-- `src/content.ts` reúne los textos bilingües, el correo, LinkedIn y los proyectos. Para reordenar las capturas cambia el campo `order`. Los números corresponden a los sufijos de archivo en `public/work/`. Cada proyecto tiene tres imágenes. Billqo muestra el dashboard, los análisis y los presupuestos de la UI de main con datos de ejemplo. Question Maxxing solo tiene una ficha interna.
-- `src/posts.ts` reúne seis artículos de muestra. Para agregar otro duplica una entrada, asigna un slug único y traduce título, introducción y párrafos. Puedes incluir `snippet` para código o `video` para enlazar una publicación. No se generan archivos descargables.
-- `src/routes.ts` define las rutas y los textos para buscadores. `src/render.tsx` y `scripts/build.mjs` generan el HTML, alternancias de idioma, URL canónicas, datos estructurados, sitemap y robots. Configura el dominio en las constantes de URL antes de migrar el sitio a otro dominio.
-- La diferencia de diez puntos de Cuantly describe una prueba personal aún sin protocolo publicado. No se ha confirmado el modelo de referencia. La ficha de Google DeepMind se incluye por separado para explicar la métrica.
-- La bandera procede de flag-icons y conserva su licencia MIT en `public/img/`. Los logotipos de tecnología se cargan desde React Icons. Las capturas de producto conservan el idioma original de las interfaces.
+- `src/content.ts` reúne los textos bilingües y el orden de las tres capturas de cada producto en `public/work/`.
+- `src/pages/ProjectCase.tsx` contiene las páginas de producto. `src/components/Gallery.tsx` incluye controles de teclado, gestos y vista ampliada. Question Maxxing solo tiene una ficha interna.
+- La demo de Billqo y las capturas usan datos sintéticos. Los flujos de agentes de Jarnes y Cuantly son ilustrativos. La medición AIME del Home Lab es una evaluación personal sin protocolo publicado.
+- El artículo bilingüe sobre AI harnesses está en `src/posts.ts` y `src/components/HarnessArticle.tsx`.
+- `src/routes.ts`, `src/render.tsx` y `scripts/build.mjs` definen las rutas, las etiquetas SEO, el sitemap y robots.txt. El dominio canónico es marioibarra.me.
+- `src/components/Profile.tsx` y `LogoLoop.tsx` incluyen los logos y el carrusel del stack. Los iconos de LobeHub se usan bajo licencia MIT. La licencia de Press Start 2P está en `public/fonts/` y la de flag-icons en `public/img/`.

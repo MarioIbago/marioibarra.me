@@ -1,11 +1,13 @@
 import { useState } from 'react'
-import { Mail, Copy, Check, ArrowRight, ArrowUpRight, ArrowUp } from 'lucide-react'
+import { Mail, Copy, Check, ArrowRight, ArrowUp } from 'lucide-react'
 import { useSite } from './store'
 import { Art, Social } from './hero'
 import { Projects } from './components/Projects'
 import { mail } from './content'
 import { Stack, Bio } from './components/Profile'
 import { Pipeline } from './components/Pipeline'
+import { JournalFeature } from './pages/Journal'
+import { Honors } from './components/Honors'
 import './sections.css'
 
 export function CopyEmail() {
@@ -33,32 +35,9 @@ export function CopyEmail() {
 }
 
 export function BlogPreview() {
-  const { c, t, blog, href } = useSite()
   return (
     <section id="blog" className="homeBlog">
-      <div className="projectHeading">
-        <h2>{c.notes}</h2>
-        <a className="noteLink" href={href('blog')}>
-          {t('Ver el blog', 'View blog')} <ArrowRight />
-        </a>
-      </div>
-      <div className="homeNotes">
-        {blog.slice(0, 3).map((post) => (
-          <a key={post.slug} className="homeNote" href={href('post/' + post.slug)}>
-            <span className="noteImage">
-              <Art id={post.art} />
-            </span>
-            <span className="noteDetails">
-              <small>
-                {post.category} · {post.tech}
-              </small>
-              <strong>{post.title}</strong>
-              <span>{post.intro}</span>
-            </span>
-            <ArrowUpRight />
-          </a>
-        ))}
-      </div>
+      <JournalFeature />
     </section>
   )
 }
@@ -95,12 +74,8 @@ export function Lab() {
         <h2>{page === 'lab' ? t('Experimentos', 'Experiments') : 'Home Lab'}</h2>
         <p>
           {t(
-            page === 'lab'
-              ? 'Mis experimentos con modelos, agentes y redes locales.'
-              : 'Larping de investigador de IA. Pruebo modelos, orquesto agentes y programo con lo que tengo en mi red local.',
-            page === 'lab'
-              ? 'My experiments with models, agents and local networks.'
-              : 'Larping as an AI researcher. I test models, orchestrate agents and write code on my local network.',
+            'Desarrollo herramientas para agentes, pruebo modelos de lenguaje y conecto equipos de mi red local.',
+            'I build agent tools, evaluate language models and connect machines on my local network.',
           )}
         </p>
         <Art id="chip" />
@@ -112,9 +87,7 @@ export function Lab() {
       </div>
       <div className="experiments">
         {c.experiments.map((item, i) => {
-          const article = blog.find(
-            (post) => post.slug === ['contexto-agentes', 'fine-tuning-contexto'][i],
-          )
+          const article = i === 0 ? blog[0] : undefined
           return (
             <article key={i}>
               <h3>
@@ -170,11 +143,11 @@ export function Sections() {
       <Projects />
       <aside className="stats">
         <div>
-          <b>120+</b>
+          <b>+120</b>
           {c.workCount}
         </div>
         <div>
-          <b>10k+</b>
+          <b>+10k</b>
           {c.impressions}
         </div>
       </aside>
@@ -186,6 +159,7 @@ export function Sections() {
         <Bio />
         <Stack />
       </section>
+      <Honors />
       <Footer />
     </main>
   )

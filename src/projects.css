@@ -258,3 +258,42 @@
     padding-inline: 10px;
   }
 }
+.reelInfo .mark-cuantly + span,
+.projectLabel .mark-cuantly + span {
+  font:
+    400 0.76em/1.25 'Press Start 2P',
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  color: #192a46;
+}
+.projectLabel p strong,
+.reelInfo p strong {
+  color: var(--accent);
+  font-weight: 800;
+}
+.screen .cover.cuantly {
+  background-image: linear-gradient(110deg, #d0ece6, #eaf6ff, #ceefdb);
+}
+.reelView .screen .cover {
+  aspect-ratio: 1.67;
+}
+.reelView .screen .cover img {
+  width: 84%;
+  left: 8%;
+  top: 6.8%;
+}
+.reelSteps {
+  right: 1.4%;
+  bottom: 3%;
+}
+@media (max-width: 650px) {
+  .reelView .screen .cover {
+    aspect-ratio: 1.52;
+  }
+  .reelView .screen .cover img {
+    width: 91%;
+    left: 4.5%;
+    top: 5%;
+  }
+}

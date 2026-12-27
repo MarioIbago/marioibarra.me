@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server'
 import { App } from './App'
-import { linkedin, mail, posts, portfolio } from './content'
+import { linkedin, mail, posts, portfolio, shot } from './content'
 import { paths, route, pathFor, baseURL } from './routes'
 
 const es = (a: string) => a
@@ -26,13 +26,14 @@ export function render(path: string, live: boolean) {
   const author = {
     '@type': 'Person',
     '@id': baseURL + '/#mario',
-    name: 'Mario Ibarra',
+    name: 'Mario Ibarra Gómez',
+    alternateName: 'Mario Ibarra',
     url: baseURL + '/',
     email: mail,
     sameAs: [linkedin, 'https://github.com/MarioIbago'],
     knowsAbout: ['AI', 'EdTech', 'Software', 'Economics'],
   }
-  const image = baseURL + '/social.jpg'
+  const image = baseURL + (project ? shot(project) : '/social.jpg')
   const data = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -77,6 +78,7 @@ export function render(path: string, live: boolean) {
     ],
   }
   const head = `<title>${escape(title)}</title>
+    <meta name="author" content="Mario Ibarra Gómez"/>
     <meta name="description" content="${escape(description)}"/>
     <meta name="robots" content="${live ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'}"/>
     <link rel="canonical" href="${canonical}"/>
@@ -84,6 +86,7 @@ export function render(path: string, live: boolean) {
     <link rel="alternate" hreflang="en" href="${alt('en')}"/>
     <link rel="alternate" hreflang="x-default" href="${alt('es')}"/>
     <meta property="og:type" content="${post ? 'article' : 'website'}"/>
+    <meta property="og:image:alt" content="${escape(title)}"/>
     <meta property="og:title" content="${escape(title)}"/>
     <meta property="og:site_name" content="Mario Ibarra"/>
     <meta property="og:url" content="${canonical}"/>

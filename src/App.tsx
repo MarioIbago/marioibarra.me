@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Context } from './store'
 import { route, pathFor } from './routes'
+import { rememberLanguage } from './language'
 import { Hero, Header } from './hero'
 import { Sections, Footer } from './Sections'
 import { PortfolioPage } from './pages/PortfolioPages'
@@ -17,7 +18,6 @@ export function App({ url }: { url: URL }) {
     const [name, id] = target.split('/')
     if (name === 'project') return pathFor('projects', lang, id)
     if (name === 'post') return pathFor('blog', lang, id)
-    if (name === 'blog' && id) return pathFor('blog', lang) + '?topic=' + encodeURIComponent(id)
     return pathFor(name === '#home' ? 'home' : name, lang)
   }
   function changeLang() {
@@ -25,8 +25,8 @@ export function App({ url }: { url: URL }) {
       pathFor(page, lang === 'es' ? 'en' : 'es', project?.id || post?.slug),
       location.origin,
     )
-    const topic = new URL(location.href).searchParams.get('topic')
-    if (topic && page === 'blog' && !post) next.searchParams.set('topic', topic)
+    rememberLanguage(lang === 'es' ? 'en' : 'es')
+    if (lang === 'en') next.searchParams.set('lang', 'es')
     next.hash = window.location.hash
     location.assign(next)
   }

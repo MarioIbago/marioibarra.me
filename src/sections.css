@@ -41,81 +41,6 @@
 .portfolio .noteLink:hover svg {
   transform: translateX(4px);
 }
-.homeNotes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 28px);
-}
-.homeNote {
-  display: grid;
-  position: relative;
-  align-content: start;
-  text-align: left;
-  gap: 18px;
-}
-.homeNote .noteImage {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1.77;
-  width: 100%;
-  border-radius: var(--r);
-  background: linear-gradient(130deg, #ccd8ff, #f5f0ff);
-}
-.homeNote:nth-child(2) .noteImage {
-  background: linear-gradient(145deg, #e2f6ff, #d2f4e9);
-}
-.homeNote:nth-child(3) .noteImage {
-  background: linear-gradient(135deg, #f7e3e4, #ece0ff);
-}
-.homeNote .noteImage .art {
-  width: 42%;
-  aspect-ratio: 1;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 9px #1e275724);
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.3, 1.3);
-}
-.homeNote .noteImage .art-reader {
-  width: 49%;
-}
-.homeNote > svg {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 7px;
-  width: 34px;
-  height: 34px;
-  background: #ffffffdf;
-  border-radius: 50%;
-}
-.homeNote:is(:hover, :focus-visible) > svg {
-  color: var(--on);
-  background: var(--accent);
-}
-.homeNote:is(:hover, :focus-visible) .art {
-  transform: translateY(-4px) rotate(-4deg);
-}
-.noteDetails {
-  display: grid;
-  gap: 9px;
-  min-width: 0;
-}
-.noteDetails small {
-  color: var(--accent);
-  font-size: 0.87rem;
-  letter-spacing: -0.02em;
-  font-weight: 660;
-}
-.noteDetails strong {
-  font: 730 clamp(1.35rem, 1.9vw, 1.68rem) / 1.13 var(--display);
-  letter-spacing: -0.04em;
-  text-wrap: balance;
-}
-.noteDetails > span {
-  line-height: 1.45;
-  letter-spacing: -0.016em;
-  color: var(--muted);
-  text-wrap: pretty;
-}
 #services article .art {
   height: 76px;
   width: 76px;
@@ -170,72 +95,10 @@
   #services article h3 {
     min-height: 46px;
   }
-  .homeNotes {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .homeNote {
-    grid-template-columns: minmax(76px, 25%) minmax(0, 1fr) auto;
-    align-items: center;
-    padding-block: 16px;
-    gap: 14px;
-    min-width: 0;
-  }
-  .homeNote:first-child {
-    padding-top: 0;
-  }
-  .homeNote + .homeNote {
-    border-top: 1px solid var(--line);
-  }
-  .homeNote .noteImage {
-    aspect-ratio: 1.3;
-  }
-  .homeNote .noteImage .art {
-    width: 61%;
-  }
-  .homeNote .noteImage .art-reader {
-    width: 70%;
-  }
-  .homeNote > svg {
-    position: static;
-    width: 26px;
-    height: 26px;
-    padding: 4px;
-    background: var(--tint);
-    color: var(--accent);
-  }
-  .noteDetails {
-    gap: 5px;
-  }
-  .noteDetails strong {
-    font-size: 1.22rem;
-  }
 }
 @media (max-width: 610px) {
   .portfolio .noteLink {
     font-size: 0.92rem;
-  }
-  .homeNote {
-    grid-template-columns: 24% minmax(0, 1fr) auto;
-    gap: 10px;
-  }
-  .homeNote .noteImage {
-    aspect-ratio: 1;
-  }
-  .homeNote .noteImage .art {
-    width: 78%;
-  }
-  .homeNote .noteImage .art-reader {
-    width: 88%;
-  }
-  .noteDetails strong {
-    font-size: 1.08rem;
-  }
-  .noteDetails > span {
-    display: none;
-  }
-  .noteDetails small {
-    font-size: 0.78rem;
   }
   #contact .linkedin {
     padding-left: 0;
@@ -251,15 +114,8 @@
   .portfolio .viewModes button {
     width: 34px;
   }
-  .homeNote {
-    grid-template-columns: 25% minmax(0, 1fr);
-  }
-  .homeNote > svg {
-    display: none;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .homeNote .art,
   .portfolio .noteLink svg {
     transition: none;
   }

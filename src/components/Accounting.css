@@ -94,8 +94,9 @@
   font-weight: 750;
   letter-spacing: -0.035em;
 }
-.accNav strong svg {
-  width: 1.9em;
+.accNav strong img {
+  width: 1.6em;
+  height: 1.6em;
   color: var(--a-main);
 }
 .accSwitch {
@@ -372,7 +373,7 @@
   .accNav strong {
     font-size: 1.1em;
   }
-  .accNav strong svg {
+  .accNav strong img {
     width: 1.65em;
   }
   .accSwitch {

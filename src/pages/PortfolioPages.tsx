@@ -4,61 +4,14 @@ import { useSite } from '../store'
 import { mail, type Post, type Project } from '../content'
 import { Projects } from '../components/Projects'
 import { Services, Lab, CopyEmail } from '../Sections'
-import { ProjectPanel, Read } from '../components/Readers'
+import { HarnessArticle } from '../components/HarnessArticle'
+import { ProjectCase } from './ProjectCase'
+import { Honors } from '../components/Honors'
 import { Art, Social } from '../hero'
 import { Stack, Bio } from '../components/Profile'
-import { Accounting } from '../components/Accounting'
 import { Pipeline } from '../components/Pipeline'
 import { Journal } from './Journal'
 
-function ProjectCase({ project: p }: { project: Project }) {
-  const { href, c, t } = useSite()
-  return (
-    <div className="case study">
-      <a className="back" href={href('projects')}>
-        <ArrowLeft />
-        {c.projects}
-      </a>
-      <div className="caseTop">
-        <ProjectPanel p={p} />
-      </div>
-      {p.id === 'cuantly' && (
-        <>
-          <div className="textRow">
-            <Art id="calc" />
-            <div>
-              <h2>{t('De la tutoría al producto', 'From tutoring to a product')}</h2>
-              <p>
-                {t(
-                  'Dando clases me di cuenta de que dos alumnos podían dar la misma respuesta incorrecta por razones distintas. Por eso en Cuantly me importa ver ',
-                  'As a tutor, I noticed two students could give the same wrong answer for different reasons. That’s why I want Cuantly to see ',
-                )}
-                <mark>{t('el paso en que se atoraron', 'where they got stuck')}</mark>.
-              </p>
-              <a className="noteLink" href={href('post/error-algebra')}>
-                {t('El caso del 7', 'The case of the 7')} <ArrowRight />
-              </a>
-            </div>
-          </div>
-          <Pipeline school />
-          <a className="back" href={href('lab')}>
-            {t('Conoce el modelo local de Cuantly', 'See the local Cuantly model')} <ArrowRight />
-          </a>
-        </>
-      )}
-      {p.id === 'jarnes' && <Pipeline />}
-      <div className="caseLinks">
-        <a className="primary" href={href('contact')}>
-          {c.talk}
-          <ArrowUpRight />
-        </a>
-        <a className="noteLink" href={href('projects')}>
-          {t('Más proyectos', 'More projects')} <ArrowRight />
-        </a>
-      </div>
-    </div>
-  )
-}
 function LabPage() {
   const { t, href } = useSite()
   return (
@@ -70,11 +23,11 @@ function LabPage() {
             Home <em>Lab.</em>
           </h1>
           <p>
-            {t('Un día estoy haciendo ', 'One day I’m ')}
-            <mark>{t('larping de investigador de IA', 'larping as an AI researcher')}</mark>
+            {t('En mi red local construyo un ', 'On my local network I’m building an ')}
+            <mark>AI harness</mark>
             {t(
-              ' con problemas de olimpiada. Al siguiente, programo un dashboard para entender en qué se me fue el dinero.',
-              ' with olympiad problems. The next, I’m coding a dashboard to figure out where my money went.',
+              ' para coordinar agentes. También hago fine-tuning y evalúo mi modelo de matemáticas con problemas de olimpiada.',
+              ' for multi-agent orchestration. I also fine-tune a math model and benchmark it on olympiad problems.',
             )}
           </p>
         </div>
@@ -118,18 +71,8 @@ function LabPage() {
           </details>
         </div>
       </div>
-      <div className="miniTitle">
-        <h2>{t('Mi contabilidad', 'My finances')}</h2>
-        <p>
-          {t(
-            'Hice este panel para ver ingresos, gastos y movimientos por mes. Puedes probarlo con datos ficticios.',
-            'I built this panel to see monthly income, spending and transactions. Try it with sample data.',
-          )}
-        </p>
-      </div>
-      <Accounting />
-      <a className="back" href={href('blog/Tech')}>
-        {t('Leer mis notas de Tech', 'Read my Tech notes')} <ArrowRight />
+      <a className="back" href={href('post/ai-harness')}>
+        {t('Leer sobre mi AI harness', 'Read about my agent harness')} <ArrowRight />
       </a>
     </div>
   )
@@ -195,7 +138,7 @@ export function PortfolioPage({ project, post }: { project?: Project; post?: Pos
           <ArrowLeft />
           {c.notes}
         </a>
-        <Read post={post} />
+        <HarnessArticle post={post} />
       </div>
     )
   switch (page) {
@@ -220,8 +163,8 @@ export function PortfolioPage({ project, post }: { project?: Project; post?: Pos
               </h1>
               <p>
                 {t(
-                  'Empiezo por una tarea que se repite. Mapeo el proceso, conecto las herramientas y capacito a quienes lo usan.',
-                  'I start with a recurring task. I map the process, connect the tools and train the people using them.',
+                  'En Jarnes implementamos IA en los procesos de tu empresa. Capacitamos a cada área y medimos el cambio en sus KPIs.',
+                  'At Jarnes we integrate AI into business workflows, train each department and track the impact on operational KPIs.',
                 )}
               </p>
               <a className="primary" href={href('contact')}>
@@ -280,6 +223,7 @@ export function PortfolioPage({ project, post }: { project?: Project; post?: Pos
               </a>
             </div>
           </div>
+          <Honors />
         </div>
       )
     case 'contact':

@@ -127,23 +127,14 @@ export function Accounting() {
   const rows = entries
     .map((amount, i) => ({ amount, day: 2 + i * 3, label: titles[i % 4] }))
     .reverse()
-  const heading = t('Mi contabilidad', 'My accounts')
+  const heading = 'Billqo'
   const caption = t('Datos de ejemplo', 'Sample data')
   return (
     <figure className={'accounting' + (dark ? ' accDark' : '')} aria-label={heading}>
       <div className="accShell">
         <div className="accNav">
           <strong>
-            <svg viewBox="0 0 48 32" aria-hidden="true">
-              <path
-                fill="currentColor"
-                d="M1 29 11 5Q12 3 14 3H18L28 24Q27 26 25 26H21L14.5 13 8.5 27Q8 29 6 29Z"
-              />
-              <path
-                fill="#198b5a"
-                d="M21 26 31 4Q31.5 3 33 3H36L47 29H41Q39 29 38 27L33 14 28 25Q27 26 25 26Z"
-              />
-            </svg>
+            <img src="/marks/billqo.svg" alt="" width="32" height="32" />
             {heading}
           </strong>
           <div className="accSwitch">

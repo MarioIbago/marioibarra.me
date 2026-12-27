@@ -34,6 +34,21 @@ export function ProjectName({ p, as: Tag = 'h3' }: { p: Project; as?: 'h1' | 'h3
   )
 }
 
+export function ProjectLead({ p }: { p: Project }) {
+  const match = /^(\+\d+)(.*)$/.exec(p.lead)
+  return (
+    <p>
+      {match ? (
+        <>
+          <strong>{match[1]}</strong>
+          {match[2]}
+        </>
+      ) : (
+        p.lead
+      )}
+    </p>
+  )
+}
 function Cover({ p, lazy = true }: { p: Project; lazy?: boolean }) {
   return (
     <div className={'cover ' + p.id} style={{ backgroundColor: p.color }}>
@@ -121,7 +136,7 @@ function Reel() {
         </div>
         <div className="reelInfo">
           <ProjectName p={p} />
-          <p>{p.lead}</p>
+          <ProjectLead p={p} />
           <a className="primary" href={href('project/' + p.id)}>
             {c.open} <ArrowRight />
           </a>
@@ -178,7 +193,7 @@ export function Projects() {
               <Cover p={p} lazy={i > 2} />
               <div className="projectLabel">
                 <ProjectName p={p} />
-                <p>{p.lead}</p>
+                <ProjectLead p={p} />
               </div>
               <span className="read">
                 <ArrowUpRight />
