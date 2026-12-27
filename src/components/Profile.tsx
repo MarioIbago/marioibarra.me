@@ -100,6 +100,10 @@ const tools = {
   Vercel: [SiVercel, '#111111'],
   'Next.js': [SiNextdotjs, '#111111'],
   RAG: [Search, '#9445c4'],
+  Embeddings: [Network, '#803fbd'],
+  Pinecone: [Database, '#181823'],
+  'IA local': [Bot, '#7135cc'],
+  'Local AI': [Bot, '#7135cc'],
   IndexedDB: [Database, '#43558e'],
   'AI agents': [Bot, '#4770db'],
   'Agentes de IA': [Bot, '#4770db'],
@@ -200,11 +204,14 @@ export function Bio() {
     <div className="profileBio">
       <h2>{c.bio}</h2>
       <p>
-        {t('Estudio Economía. Mi background en ', 'I study economics. My background in ')}
+        {t(
+          'Soy Mario, tengo 18 años y estudio Economía. Mi formación en ',
+          'I’m Mario, an 18-year-old economics student. My background in ',
+        )}
         <strong>{t('matemáticas discretas', 'discrete mathematics')}</strong>
         {t(
-          ' y las horas que pasé dando tutorías me llevaron a crear ',
-          ' and the hours I spent tutoring led me to build ',
+          ' y mi experiencia como tutor me llevaron a crear ',
+          ' and my experience as a tutor led me to build ',
         )}
         <mark>Cuantly</mark>.
       </p>

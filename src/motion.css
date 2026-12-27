@@ -1,0 +1,49 @@
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes scrollEntry {
+    from {
+      opacity: 0.18;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .inView {
+    animation: scrollEntry 0.48s cubic-bezier(0.22, 0.64, 0.24, 1) backwards;
+  }
+  .projectTile.inView:nth-child(3n + 2) {
+    animation-delay: 45ms;
+  }
+  .projectTile.inView:nth-child(3n + 3) {
+    animation-delay: 90ms;
+  }
+  .read {
+    transition:
+      color 0.23s,
+      background 0.23s,
+      transform 0.23s;
+  }
+  .project:hover .read {
+    transform: rotate(8deg);
+  }
+  @keyframes growValue {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+  .pisa.inView .pisaBars i {
+    animation: growValue 0.75s 0.16s ease-out backwards;
+    transform-origin: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site ::after,
+  .site ::before {
+    animation-iteration-count: 1 !important;
+  }
+}

@@ -1,0 +1,161 @@
+.semanticMap {
+  margin-top: 2.5rem;
+  padding: clamp(1rem, 4vw, 3rem);
+  border-radius: var(--radius);
+  color: #262337;
+  background: linear-gradient(128deg, #f0eafe, #faf6ff 55%, #e0f8ee);
+}
+.semanticMap h2 {
+  font-size: clamp(1.8rem, 3.3vw, 2.78rem);
+  line-height: 1.08;
+  text-wrap: balance;
+  margin-bottom: 0.85rem;
+}
+.semanticMap > p {
+  max-width: 68ch;
+}
+.semanticTopics {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1.4rem;
+}
+.semanticTopics button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: 0.9rem;
+  background: #fff;
+  color: #4c3276;
+  font-weight: 700;
+  border: 1px solid #e2d6f2;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.semanticTopics button:hover {
+  border-color: #6d42aa;
+}
+.semanticTopics button[aria-pressed='true'] {
+  color: #fff;
+  background: #663aa5;
+  border-color: #663aa5;
+}
+.semanticData {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1rem;
+  align-items: center;
+  padding-block: 1rem 1.5rem;
+}
+.semanticScene {
+  text-align: center;
+}
+.semanticGlobe {
+  display: block;
+  margin: auto;
+  width: min(100%, 20rem);
+  height: auto;
+  background: radial-gradient(
+    circle closest-side at center,
+    #fff 5%,
+    #f2ebff 48%,
+    #dacafc 84%,
+    transparent 85%
+  );
+}
+.semanticScene span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+.semanticScene span::before {
+  content: '';
+  border-radius: 50%;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: #007669;
+}
+.semanticScene span + span::before {
+  background: #663aa5;
+}
+.semanticRanking {
+  background: #ffffffed;
+  border-radius: 1.25rem;
+  border: 1px solid #35245014;
+  padding: clamp(1rem, 2.5vw, 1.8rem);
+  box-shadow: 0 8px 24px #3e1c6d0a;
+}
+.semanticRanking h3 {
+  font-size: clamp(1.4rem, 2.1vw, 1.65rem);
+}
+.semanticRanking ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.8rem 0;
+}
+.semanticRanking li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 550;
+  padding-block: 0.8rem;
+  line-height: 1.26;
+}
+.semanticRanking li + li {
+  border-top: 1px solid #ede9f4;
+}
+.semanticRanking b {
+  display: grid;
+  place-items: center;
+  background: #663aa5;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: white;
+  font-size: 0.88rem;
+  border-radius: 50%;
+}
+.semanticRanking strong {
+  color: #663aa5;
+  font: 600 0.95rem var(--mono);
+}
+.semanticRanking p,
+.semanticMap > small {
+  color: #554c68;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+@media (max-width: 760px) {
+  .semanticData {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .semanticGlobe {
+    width: min(100%, 16rem);
+  }
+  .semanticTopics button {
+    flex: 1 1 auto;
+    font-size: 0.93rem;
+    padding-inline: 0.65rem;
+  }
+}
+@media (max-width: 400px) {
+  .semanticTopics button:first-child {
+    flex-basis: 100%;
+  }
+  .semanticRanking li {
+    gap: 0.4rem;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .semanticTopics button {
+    transition: none;
+  }
+}

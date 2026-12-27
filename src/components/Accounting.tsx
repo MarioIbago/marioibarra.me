@@ -105,13 +105,13 @@ export function Accounting() {
   const { t } = useSite()
   const [month, setMonth] = useState(2)
   const [ledger, setLedger] = useState(false)
-  const [dark, setDark] = useState(false)
+  const [dark, setDark] = useState(true)
   const periods = [t('Enero', 'January'), t('Febrero', 'February'), t('Marzo', 'March')]
   const entries = months[month]
   const income = total(entries.filter((x) => x > 0))
   const spent = -total(entries.filter((x) => x < 0))
   const net = income - spent
-  const balance = 4000 + total(months.slice(0, month + 1).flat())
+  const balance = 33000 + total(months.slice(0, month + 1).flat())
   const summary = t('Resumen', 'Overview'),
     movements = t('Movimientos', 'Transactions')
   const left = [
@@ -148,7 +148,7 @@ export function Accounting() {
             </button>
           </div>
           <div className="accAppear">
-            <span>{caption}</span>
+            <span>Mario</span>
             <button
               aria-label={t('Tema oscuro', 'Dark theme')}
               aria-pressed={dark}
@@ -254,8 +254,8 @@ export function Accounting() {
       <figcaption>
         {caption} ·{' '}
         {t(
-          'Cambia de mes para ver cómo se mueve el dinero.',
-          'Switch months to see how the money moves.',
+          'Selecciona otro mes para comparar ingresos y gastos.',
+          'Select another month to compare income and expenses.',
         )}
       </figcaption>
     </figure>

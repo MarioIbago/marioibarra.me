@@ -69,6 +69,8 @@ export function Gallery({ p }: { p: Project }) {
             key={active}
             alt={p.name + ' · ' + label}
             fetchPriority="high"
+            width="1180"
+            height="822"
           />
           <span>
             <Maximize2 />
@@ -84,7 +86,7 @@ export function Gallery({ p }: { p: Project }) {
             aria-label={t('Ver captura', 'View screenshot') + ' · ' + caption(p, i)}
             aria-pressed={active === i}
           >
-            <img src={shot(p, i)} alt="" loading="lazy" />
+            <img src={shot(p, i)} width="55" height="37" alt="" loading="lazy" />
             <span>{caption(p, i)}</span>
           </button>
         ))}

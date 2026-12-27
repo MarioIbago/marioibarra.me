@@ -45,15 +45,15 @@ export function route(url: URL) {
       'I’m Mario Ibarra, an economics student building AI-powered tools in Monterrey. Explore Cuantly, Jarnes and my work in EdTech and automation.',
     ),
     projects: t(
-      'Seis proyectos de Mario Ibarra en matemáticas, finanzas, educación y automatización. Explora las interfaces y cómo funciona cada producto.',
-      'Six projects by Mario Ibarra spanning math, finance, education and automation. Browse each product and see how it works.',
+      'Siete proyectos de Mario Ibarra en matemáticas, finanzas, educación y automatización. Explora las interfaces y cómo funciona cada producto.',
+      'Seven projects by Mario Ibarra spanning math, finance, education and automation. Browse each product and see how it works.',
     ),
     blog: t(
       'Qué es un AI harness y cómo conecto herramientas, agentes y modelos de lenguaje en mi Home Lab. Un ejemplo interactivo y tres papers.',
       'How an agent harness routes tasks and verifies model output in my Home Lab. An interactive example and three research papers.',
     ),
     lab: t(
-      'Desarrollo herramientas para agentes, conecto equipos en mi red local y evalúo el fine-tuning de Cuantly con problemas de AIME.',
+      'Mi intranet, el entorno de staging con Cloudflare Tunnel, la orquestación de agentes y la evaluación local de Cuantly en problemas del AIME.',
       'My local AI lab for tool development, agent orchestration, workload routing and benchmarking a fine-tuned math model on AIME problems.',
     ),
     services: t(

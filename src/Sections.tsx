@@ -74,8 +74,8 @@ export function Lab() {
         <h2>{page === 'lab' ? t('Experimentos', 'Experiments') : 'Home Lab'}</h2>
         <p>
           {t(
-            'Desarrollo herramientas para agentes, pruebo modelos de lenguaje y conecto equipos de mi red local.',
-            'I build agent tools, evaluate language models and connect machines on my local network.',
+            'En mi intranet alojo servicios para casa, evalúo modelos de lenguaje y uso Cloudflare Tunnel para probar microservicios en staging.',
+            'I host household services on my intranet, evaluate language models and use Cloudflare Tunnel to test microservices in staging.',
           )}
         </p>
         <Art id="chip" />
@@ -147,7 +147,7 @@ export function Sections() {
           {c.workCount}
         </div>
         <div>
-          <b>+10k</b>
+          <b>+20k</b>
           {c.impressions}
         </div>
       </aside>

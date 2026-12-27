@@ -23,8 +23,8 @@ export const copy = (t: Translate) => ({
     {
       name: t('Capacitación en IA', 'Applied AI training'),
       body: t(
-        'En Jarnes capacitamos a equipos de manufactura y servicios para integrar IA en su trabajo diario. Elegimos un KPI y medimos si mejora con los mismos recursos o con menos.',
-        'At Jarnes, we train manufacturing and service teams to integrate AI into daily operations. We benchmark a KPI before and after rollout to see whether performance improves at the same or lower resource cost.',
+        'En Jarnes desarrollamos las habilidades de cada equipo para aplicar IA en su trabajo. Medimos si mejoran sus KPIs con los mismos recursos o con menos.',
+        'At Jarnes, we build AI literacy around real workflows. We compare operational KPIs before and after deployment to measure gains at the same or lower resource cost.',
       ),
     },
     {
@@ -46,14 +46,14 @@ export const copy = (t: Translate) => ({
     {
       name: 'AI harness',
       body: t(
-        'Desarrollo herramientas para mis agentes y las conecto a un orquestador local. Una busca en mis archivos, otra verifica resultados. El harness decide a quién le toca el siguiente paso.',
+        'Desarrollo herramientas de recuperación de información y verificación de resultados. Un orquestador local distribuye la carga de trabajo y transfiere el estado de la tarea entre agentes.',
         'I develop retrieval and verification tools for agents on my local network. My harness routes workloads, manages agent handoffs and decides when a run is complete.',
       ),
     },
     {
       name: 'Cuantly · Fine-tuning',
       body: t(
-        'Hice fine-tuning de mi propio modelo local de matemáticas, Cuantly. Lo probé con problemas del AIME de 2024 y 2025.',
+        'Ajusté Cuantly en mi equipo para resolver problemas de matemáticas. Evalué la precisión de sus respuestas con una selección de problemas del AIME 2024 y 2025.',
         'I fine-tuned Cuantly, my own local math model, and tested it on problems from the 2024 and 2025 AIME.',
       ),
     },
@@ -86,7 +86,7 @@ export const portfolio = (t: Translate) => [
     id: 'billqo',
     name: 'Billqo',
     kind: 'Privacy-first fintech',
-    color: '#c8f4e1',
+    color: '#17181b',
     lead: t(
       'Fotografía un ticket. Billqo registra el gasto en tu Google Sheet y prepara los datos para pedir la factura.',
       'Scan a receipt to log an expense in your own Google Sheet and prepare the data for an invoice request.',
@@ -98,7 +98,7 @@ export const portfolio = (t: Translate) => [
     ),
     tech: ['Google Sheets', 'Google Drive', 'OAuth 2.0', 'Firebase', 'TypeScript'],
     order: [1, 2, 3],
-    shots: t('Resumen mensual|Movimientos|Modo oscuro', 'Monthly overview|Transactions|Dark mode'),
+    shots: t('Resumen mensual|Movimientos|Modo claro', 'Monthly overview|Transactions|Light mode'),
   },
   {
     id: 'jarnes',
@@ -106,13 +106,13 @@ export const portfolio = (t: Translate) => [
     kind: t('IA para empresas', 'Enterprise AI'),
     color: '#dce8ff',
     lead: t(
-      'Implementamos IA en empresas y capacitamos a cada equipo para usarla en sus tareas diarias.',
-      'We deploy AI workflows and train teams to operate them in their day-to-day work.',
+      'Capacitamos a equipos de manufactura y servicios para integrar IA en sus procesos y medir el impacto en sus KPIs.',
+      'We build AI literacy in manufacturing and service teams, integrate AI into daily workflows and track operational KPIs.',
     ),
     title: t('¿Cuánto tarda tu equipo en cotizar?', 'How long does a quote take?'),
     body: t(
-      'En Jarnes trabajamos con pymes de manufactura y servicios. Antes de automatizar, medimos el tiempo que toma preparar una cotización y cuántas regresan con errores. Con esos KPIs evaluamos si el equipo puede entregar mejores resultados con los mismos recursos o con menos.',
-      'At Jarnes we work with small and midsize manufacturers and service companies. We establish baseline KPIs such as quote turnaround time and rework rate, then compare them after deployment. The goal is higher throughput and fewer errors at the same or lower resource cost.',
+      'En Jarnes trabajamos con empresas que facturan seis cifras o más al año. En ventas, por ejemplo, medimos el tiempo de respuesta y el porcentaje de cotizaciones que requieren correcciones. Después de la implementación comparamos ambos indicadores para saber si el equipo obtiene mejores resultados con los mismos recursos o con menos.',
+      'At Jarnes we work with manufacturers and service companies generating six figures or more in annual revenue. We establish baseline KPIs such as quote turnaround time and rework rate, then compare them after deployment. The goal is higher throughput and fewer errors at the same or lower resource cost.',
     ),
     tech: ['AI agents', 'Google Workspace', t('Automatización', 'Automation')],
     url: 'https://www.jarnes.mx/',
@@ -123,20 +123,42 @@ export const portfolio = (t: Translate) => [
     ),
   },
   {
+    id: 'competition',
+    name: 'Cuantly Competition',
+    kind: t('Competencias de matemáticas', 'Math competitions'),
+    color: '#dedfff',
+    lead: t(
+      '50 estudiantes de alto rendimiento participaron en una competencia de matemáticas que organicé en línea, sin cámara ni micrófono.',
+      '50 high-achieving students took part in an online math competition I hosted without webcams or microphones.',
+    ),
+    title: t('De la inscripción a los resultados', 'From registration to published scores'),
+    body: t(
+      'Desarrollé una plataforma independiente para organizar competencias. El equipo docente asigna exámenes, revisa incidencias y publica los resultados. Las claves de respuesta permanecen en el servidor, donde se valida y califica cada entrega.',
+      'I built an independent platform for competition registration, exam assignment and results. Instructors review session events before publishing scores. Answer keys stay on the server, which validates and grades each submission.',
+    ),
+    tech: ['TypeScript', 'React', 'IndexedDB', 'Firebase'],
+    url: 'https://competition.cuantly.com/',
+    order: [1, 2, 3],
+    shots: t(
+      'Inicio|Examen de ejemplo|Revisión de sesión · ejemplo',
+      'Home|Sample exam|Sample session review',
+    ),
+  },
+  {
     id: 'question',
     name: 'Question Maxxing',
     kind: 'EdTech',
     color: '#ebe2ff',
     lead: t(
-      'Convierte apuntes en quizzes y flashcards para repasar desde el celular.',
-      'Generate quizzes and flashcards from your notes for short mobile study sessions.',
+      'Con IA local, convierto apuntes en preguntas y tarjetas de repaso para estudiar desde el celular.',
+      'I use local AI inference to turn notes into quizzes and flashcards for mobile practice.',
     ),
     title: t('Una pregunta por tarjeta', 'One question per card'),
     body: t(
-      'Quería poder repasar entre clases sin releer todos mis apuntes. Organicé el material por tema y dividí la práctica en sesiones cortas. Un tutor con IA ayuda a revisar las preguntas difíciles y a decidir qué tema retomar.',
-      'I wanted to study between classes without rereading my entire notebook. I grouped material by topic and split practice into short sessions. An AI tutor helps students review difficult questions and choose which topic to revisit.',
+      'En mi versión local, un modelo genera preguntas a partir de los apuntes y las organiza por tema. Primero intento responder de memoria. Después comparo mi razonamiento con la explicación y retomo las preguntas difíciles.',
+      'In my local build, a language model generates questions from course notes and groups them by topic. I use active recall before checking the explanation and revisiting missed questions.',
     ),
-    tech: ['React', 'Vite', 'TypeScript', 'Firebase'],
+    tech: [t('IA local', 'Local AI'), 'React', 'Vite', 'TypeScript', 'Firebase'],
     order: [1, 2, 3],
     shots: t(
       'Inicio|Ruta de matemáticas|Material de estudio',
@@ -149,15 +171,15 @@ export const portfolio = (t: Translate) => [
     kind: t('Educación médica', 'Medical education'),
     color: '#f6dfea',
     lead: t(
-      'Un asistente de estudio que busca en tus lecturas de anatomía antes de responder.',
-      'A study assistant that retrieves relevant passages from your anatomy readings before answering.',
+      'Un buscador semántico que conecta lecturas de anatomía con estructuras de un atlas 3D.',
+      'Semantic search connecting anatomy readings to corresponding structures in a 3D atlas.',
     ),
     title: t('De la pregunta a la lectura', 'From a question to its source'),
     body: t(
-      'Organicé la experiencia alrededor de la biblioteca del estudiante. Al hacer una pregunta, el sistema recupera fragmentos del material con RAG y los usa para explicar el tema. Después puedes volver a la lectura o ponerte a prueba con un quiz.',
-      'The student’s library anchors the study workflow. A retrieval-augmented generation pipeline selects relevant passages before the model explains a concept. Students can return to the source or test their understanding with a quiz.',
+      'Diseñé un sistema de búsqueda con dos índices, uno de textos y otro de conceptos anatómicos. Los embeddings de 1,024 dimensiones permiten comparar una pregunta con ambos por similitud coseno. Para una consulta como «cúbito», el sistema recupera pasajes relacionados y el identificador que permite al visor localizar el hueso en el atlas 3D.',
+      'I designed two retrieval indexes for anatomy passages and atlas concepts. Both use 1,024-dimensional embeddings and cosine similarity. A query for “ulna” retrieves relevant passages for the RAG pipeline and a structure ID the viewer can resolve in a 3D atlas.',
     ),
-    tech: ['RAG', 'React', 'TypeScript'],
+    tech: ['RAG', 'Embeddings', 'Pinecone', 'React', 'TypeScript'],
     order: [1, 2, 3],
     shots: t('Inicio|Práctica guiada|Biblioteca', 'Home|Guided practice|Library'),
   },

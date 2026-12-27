@@ -2,17 +2,20 @@ import { useState, useRef } from 'react'
 import {
   LayoutGrid,
   List,
+  Play,
+  Square,
   GalleryHorizontal,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   ArrowRight,
 } from 'lucide-react'
-import { caption, shot, two, type Project } from '../content'
+import { shot, two, type Project } from '../content'
 import { useSite } from '../store'
 
 const extensions: Record<string, string> = {
   cuantly: 'png',
+  competition: 'webp',
   question: 'webp',
   medical: 'webp',
   jarnes: 'svg',
@@ -35,7 +38,7 @@ export function ProjectName({ p, as: Tag = 'h3' }: { p: Project; as?: 'h1' | 'h3
 }
 
 export function ProjectLead({ p }: { p: Project }) {
-  const match = /^(\+\d+)(.*)$/.exec(p.lead)
+  const match = /^(\+?\d+)(.*)$/.exec(p.lead)
   return (
     <p>
       {match ? (
@@ -49,10 +52,26 @@ export function ProjectLead({ p }: { p: Project }) {
     </p>
   )
 }
-function Cover({ p, lazy = true }: { p: Project; lazy?: boolean }) {
+function Cover({
+  p,
+  lazy = true,
+  moving = false,
+}: {
+  p: Project
+  lazy?: boolean
+  moving?: boolean
+}) {
   return (
     <div className={'cover ' + p.id} style={{ backgroundColor: p.color }}>
-      <img loading={lazy ? 'lazy' : 'eager'} alt={p.name + ' · ' + caption(p)} src={shot(p)} />
+      <img
+        loading={lazy ? 'lazy' : 'eager'}
+        alt=""
+        src={shot(p)}
+        width="1180"
+        height={p.id === 'competition' ? '664' : '822'}
+        decoding="async"
+      />
+      {moving && <img className="clipFrame" src={'/media/' + p.id + '.gif'} alt="" />}
     </div>
   )
 }
@@ -146,12 +165,58 @@ function Reel() {
   )
 }
 
+function ProjectTile({ p, list }: { p: Project; list: boolean }) {
+  const { t, href, page } = useSite()
+  const [playing, setPlaying] = useState(false)
+  const canPreview = !list && (p.id === 'competition' || p.id === 'cuantly')
+  const label = playing
+    ? t('Detener vista previa', 'Stop preview')
+    : t('Reproducir vista previa', 'Play preview')
+  return (
+    <div className={'projectTile tile-' + p.id}>
+      <a className="project" href={href('project/' + p.id)}>
+        <Cover
+          p={p}
+          lazy={
+            page === 'home' ||
+            p.id === 'competition' ||
+            p.id === 'medical' ||
+            p.id === 'paper' ||
+            p.id === 'question'
+          }
+          moving={playing}
+        />
+        <div className="projectLabel">
+          <ProjectName p={p} />
+          <ProjectLead p={p} />
+        </div>
+        <span className="read">
+          <ArrowUpRight />
+        </span>
+      </a>
+      {canPreview && (
+        <button
+          type="button"
+          className="clipControl"
+          onClick={() => setPlaying(!playing)}
+          aria-pressed={playing}
+          aria-label={label + ' · ' + p.name}
+          title={label}
+        >
+          {playing ? <Square fill="currentColor" /> : <Play fill="currentColor" />}
+          <span>{playing ? t('Cerrar', 'Close') : 'GIF'}</span>
+        </button>
+      )}
+    </div>
+  )
+}
+
 export function Projects() {
-  const { work, c, t, page, href } = useSite()
-  const [mode, setMode] = useState(page === 'home' ? 'reel' : 'grid')
+  const { work, c, t, page } = useSite()
+  const [mode, setMode] = useState('grid')
   const options = [
-    { id: 'reel', label: t('Carrusel', 'Carousel'), Icon: GalleryHorizontal },
     { id: 'grid', label: t('Cuadrícula', 'Grid'), Icon: LayoutGrid },
+    { id: 'reel', label: t('Carrusel', 'Carousel'), Icon: GalleryHorizontal },
     { id: 'list', label: t('Lista', 'List'), Icon: List },
   ]
   return (
@@ -188,17 +253,8 @@ export function Projects() {
         <Reel />
       ) : (
         <div className={mode === 'list' ? 'showList' : 'showGrid'}>
-          {work.map((p, i) => (
-            <a key={p.id} className="project" href={href('project/' + p.id)}>
-              <Cover p={p} lazy={i > 2} />
-              <div className="projectLabel">
-                <ProjectName p={p} />
-                <ProjectLead p={p} />
-              </div>
-              <span className="read">
-                <ArrowUpRight />
-              </span>
-            </a>
+          {work.map((p) => (
+            <ProjectTile p={p} key={mode + p.id} list={mode === 'list'} />
           ))}
         </div>
       )}

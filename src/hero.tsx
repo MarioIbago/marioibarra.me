@@ -122,7 +122,12 @@ export function Art({ id, extra = '' }: { id: string; extra?: string }) {
     <img
       src={'/img/' + id + '.webp'}
       alt=""
+      width={id === 'mac' ? 990 : 550}
+      height={id === 'mac' ? 983 : 550}
       draggable={false}
+      loading={['disk', 'folder', 'chip', 'chat', 'headphones'].includes(id) ? 'lazy' : 'eager'}
+      fetchPriority={id === 'mac' ? 'high' : 'auto'}
+      decoding="async"
       className={'art art-' + id + ' ' + extra}
     />
   )
@@ -162,7 +167,7 @@ function Identity() {
         </div>
         <div className="location">
           <MapPin />
-          Monterrey, MX <img alt={t('México', 'Mexico')} src="/img/mx.svg" />
+          Monterrey, MX <img alt={t('México', 'Mexico')} src="/img/mx.svg" width="24" height="18" />
         </div>
       </div>
       <div className="actions">

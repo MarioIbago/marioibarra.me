@@ -18,9 +18,9 @@
   --radius: 14px;
 }
 .pc-billqo {
-  --tone: #006348;
-  --mist: #ebfaf1;
-  --surface: #c0f3de;
+  --tone: #0b0b0c;
+  --mist: #f3f3f4;
+  --surface: #dedfe2;
 }
 .pc-jarnes {
   --tone: #153ef0;
@@ -96,7 +96,7 @@
 }
 .pc-billqo .caseHeader h1 {
   font-weight: 820;
-  color: #063328;
+  color: #050505;
 }
 .pc-jarnes .caseHeader h1 {
   font-family: var(--display);
@@ -164,8 +164,11 @@
 }
 .pc-billqo .galleryStage {
   background:
-    radial-gradient(ellipse at 82% 6%, #80edbf99, transparent 60%),
-    linear-gradient(132deg, #e8f6ee, #b5e0ce);
+    radial-gradient(ellipse at 85% 0%, #555659, transparent 55%),
+    linear-gradient(145deg, #101113, #28292b 74%, #101011);
+}
+.pc-billqo .galleryCaption {
+  color: #fff;
 }
 .pc-jarnes .galleryStage {
   background: linear-gradient(130deg, #e0eeff, #ccd7ff 52%, #e8e6ff);
@@ -192,6 +195,7 @@
 }
 .productShot img {
   width: 100%;
+  height: auto;
   aspect-ratio: 1.435;
   object-fit: contain;
   object-position: center top;
@@ -539,5 +543,79 @@ html.viewingShot {
   }
   .caseHeader > small {
     font-size: 0.9rem;
+  }
+}
+.cuantlyVideo {
+  max-width: 850px;
+  margin: 32px auto clamp(36px, 5vw, 64px);
+}
+.cuantlyVideo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  background: #081a21;
+  object-fit: contain;
+  border-radius: var(--radius);
+  box-shadow: 0 7px 26px #133f3814;
+}
+.cuantlyVideo figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 680;
+  font-size: 1.1rem;
+  margin-top: 13px;
+}
+.cuantlyVideo figcaption span + span {
+  font: 500 0.86rem var(--mono);
+  color: var(--muted);
+}
+.cuantlyVideo summary,
+.oauthDetail summary {
+  cursor: pointer;
+  min-height: 42px;
+  align-content: center;
+  color: var(--tone);
+  font-weight: 660;
+}
+.cuantlyVideo details p,
+.oauthDetail p {
+  line-height: 1.58;
+  max-width: 68ch;
+}
+.oauthDetail {
+  margin: 0 auto 24px;
+  padding: 10px 0;
+  border-block: 1px solid var(--hair);
+}
+.oauthDetail p {
+  padding: 2px 0 14px;
+}
+.literacyPanel {
+  border-left: 4px solid var(--tone);
+  padding: 5px 0 5px clamp(16px, 3vw, 34px);
+  margin: 34px auto 48px;
+  max-width: 760px;
+}
+.literacyPanel h2 {
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  margin-bottom: 14px;
+  color: var(--tone);
+}
+.literacyPanel p {
+  font-size: clamp(1.05rem, 1.47vw, 1.24rem);
+  line-height: 1.59;
+  color: var(--ink);
+}
+.caseBottom .brandName span {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 430px) {
+  .cuantlyVideo figcaption {
+    font-size: 1rem;
+  }
+  .cuantlyVideo figcaption span + span {
+    font-size: 0.78rem;
   }
 }

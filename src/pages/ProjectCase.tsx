@@ -6,7 +6,7 @@ import {
   Camera,
   ShieldCheck,
   FileCheck2,
-  FileSearch,
+  PlayCircle,
   RotateCw,
   HardDrive,
 } from 'lucide-react'
@@ -19,9 +19,11 @@ import { Pipeline } from '../components/Pipeline'
 import { Accounting } from '../components/Accounting'
 import { Honors } from '../components/Honors'
 import './ProjectCase.css'
+import { Competition } from '../components/Competition'
+import { SemanticMap } from '../components/SemanticMap'
 
 function CuantlyStory() {
-  const { t } = useSite()
+  const { t, href } = useSite()
   const levels = [
     [
       t('Señal de error', 'Error signal'),
@@ -47,6 +49,31 @@ function CuantlyStory() {
   ]
   return (
     <>
+      <figure id="presentacion" className="cuantlyVideo">
+        <video
+          controls
+          playsInline
+          preload="none"
+          width="1280"
+          height="720"
+          poster="/media/presentacion.webp"
+          src="/media/cuantly.mp4"
+          aria-label={t('Presentación general de Cuantly', 'Cuantly product overview in Spanish')}
+        />
+        <figcaption>
+          <span>{t('Cuantly en un minuto', 'Cuantly in one minute')}</span>
+          <span>ES · 1:00</span>
+        </figcaption>
+        <details>
+          <summary>{t('Descripción del video', 'Video description')}</summary>
+          <p>
+            {t(
+              'La presentación recorre una sesión de matemáticas. El estudiante elige un tema y responde una pregunta. Cuantly presenta una solución paso a paso y adapta la práctica a sus respuestas. La sesión se puede continuar desde una computadora o un celular.',
+              'The video walks through a math practice session. A student selects a topic and answers a question. Cuantly shows a step-by-step solution and adapts subsequent practice to the response. The session can continue on a computer or phone.',
+            )}
+          </p>
+        </details>
+      </figure>
       <div className="pisa">
         <div>
           <small>PISA 2025 · {t('Matemáticas', 'Mathematics')}</small>
@@ -104,17 +131,13 @@ function CuantlyStory() {
         <h2>Cuantly Competition</h2>
         <p>
           {t(
-            'También desarrollé una plataforma independiente para competencias de matemáticas. Cubre registro, asignación de exámenes, calificación en el servidor y publicación de resultados. Si falla la conexión, IndexedDB conserva las respuestas. Las señales de sesión permiten revisar incidencias sin activar cámara ni micrófono.',
-            'I also built a separate math competition platform spanning registration, exam assignment, server-side grading and results. IndexedDB preserves answers during network interruptions. Session telemetry supports integrity reviews without camera or microphone access.',
+            'En la plataforma de competencias organicé un concurso para 50 estudiantes de alto rendimiento. Los docentes pudieron revisar incidencias sin grabar a los participantes.',
+            'I hosted a competition for 50 high-achieving students on a separate platform where teachers could review exam events without recording participants.',
           )}
         </p>
-        <a
-          className="noteLink"
-          href="https://www.cuantly.com/competition"
-          target="_blank"
-          rel="noreferrer"
-        >
-          {t('Ver competencias', 'Explore competitions')} <ArrowUpRight />
+        <a className="noteLink" href={href('project/competition')}>
+          {t('Ver la plataforma de competencias', 'Explore the competition platform')}{' '}
+          <ArrowRight />
         </a>
       </section>
       <Honors />
@@ -152,18 +175,32 @@ function BillqoStory() {
           <h3>{t('Controla el acceso', 'Limit access')}</h3>
           <p>
             {t(
-              'Implementé OAuth 2.0 con PKCE, permisos por archivo y cifrado de tokens en el servidor.',
-              'I implemented OAuth 2.0 with PKCE, file-scoped Drive access and server-side AES-256-GCM encryption for refresh tokens.',
+              'Con OAuth 2.0 y PKCE, Billqo solicita acceso a los archivos que creas o autorizas para la aplicación mediante el permiso drive.file.',
+              'Billqo uses OAuth 2.0 with PKCE and the drive.file scope to limit access to files created or explicitly authorized for the app.',
             )}
           </p>
         </article>
       </div>
-      <section className="brief" id="demo">
-        <h2>{t('Prueba Billqo', 'Try Billqo')}</h2>
+      <details className="oauthDetail">
+        <summary>
+          {t(
+            '¿Qué guarda Billqo al vincular Google?',
+            'What does Billqo store when I connect Google?',
+          )}
+        </summary>
         <p>
           {t(
-            'Cambia de mes, revisa los movimientos o activa el modo oscuro. Esta demo usa datos de ejemplo.',
-            'Switch months, inspect transactions or toggle dark mode. This interactive demo uses sample data.',
+            'Firebase Authentication identifica al usuario. El servidor intercambia el código de autorización de Google y cifra el refresh token con AES-256-GCM. Firestore conserva los metadatos de conexión y el token cifrado. Los importes y las categorías se guardan en la hoja del usuario.',
+            'Firebase Authentication identifies the user. The backend exchanges the Google authorization code and encrypts the refresh token using AES-256-GCM. Firestore stores connection metadata and the encrypted token. Transaction amounts and categories live in the user’s Sheet.',
+          )}
+        </p>
+      </details>
+      <section className="brief" id="demo">
+        <h2>{t('El panel de Mario', 'Mario’s dashboard')}</h2>
+        <p>
+          {t(
+            'Explora la interfaz Black Crystal con datos ficticios. Puedes cambiar de mes, consultar los movimientos y alternar entre el modo oscuro y el claro.',
+            'Explore the Black Crystal interface with sample data. Switch months, inspect transactions and toggle between dark and light themes.',
           )}
         </p>
       </section>
@@ -199,6 +236,15 @@ function JarnesStory() {
   ]
   return (
     <>
+      <section className="literacyPanel">
+        <h2>AI literacy</h2>
+        <p>
+          {t(
+            'En Jarnes creemos que el valor de la IA depende de las capacidades que desarrolla el equipo. Por eso enseñamos a decidir qué tareas delegar a un modelo, cómo verificar sus resultados y cuándo debe intervenir una persona.',
+            'At Jarnes, we believe the value of AI depends on the capabilities a team develops. We teach teams to decide what to delegate to a model, how to verify its output and when human review is necessary.',
+          )}
+        </p>
+      </section>
       <div className="caseSteps">
         {steps.map(([title, body], i) => (
           <article key={title}>
@@ -216,6 +262,7 @@ function ExtraStory({ p }: { p: Project }) {
   const { t } = useSite()
   const [revealed, set] = useState(false)
   if (p.id === 'cuantly') return <CuantlyStory />
+  if (p.id === 'competition') return <Competition />
   if (p.id === 'jarnes') return <JarnesStory />
   if (p.id === 'billqo') return <BillqoStory />
   if (p.id === 'question')
@@ -244,19 +291,7 @@ function ExtraStory({ p }: { p: Project }) {
         </button>
       </section>
     )
-  if (p.id === 'medical')
-    return (
-      <section className="miniSample">
-        <FileSearch />
-        <h2>{t('Biblioteca, tutor y práctica', 'Library, tutor and practice')}</h2>
-        <p>
-          {t(
-            'Si estás estudiando el sistema nervioso, puedes elegir la lectura del curso, preguntar por la función de una estructura y luego intentar explicarla de memoria. Volver al texto te permite revisar qué parte de tu respuesta faltó.',
-            'For a nervous system module, select the course reading, ask about a structure’s function and then recall it from memory. Return to the source to check what your explanation missed.',
-          )}
-        </p>
-      </section>
-    )
+  if (p.id === 'medical') return <SemanticMap />
   return (
     <section className="miniSample">
       <HardDrive />
@@ -290,13 +325,21 @@ export function ProjectCase({ project: p }: { project: Project }) {
             <a href={external} className="primary" target="_blank" rel="noreferrer">
               {p.id === 'paper'
                 ? t('Ver en GitHub', 'View on GitHub')
-                : t('Visitar ', 'Visit ') + p.name}
+                : p.id === 'competition'
+                  ? t('Ir a la competencia', 'Visit competition site')
+                  : t('Visitar ', 'Visit ') + p.name}
               <ArrowUpRight />
+            </a>
+          )}
+          {p.id === 'cuantly' && (
+            <a className="noteLink" href="#presentacion">
+              <PlayCircle />
+              {t('Ver video', 'Watch video')}
             </a>
           )}
           {p.id === 'billqo' && (
             <a className="primary" href="#demo">
-              {t('Probar la demo', 'Try demo')}
+              {t('Explorar el panel', 'Explore dashboard')}
               <ArrowRight />
             </a>
           )}

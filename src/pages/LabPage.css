@@ -1,0 +1,318 @@
+.labNetworkHead,
+.labNetworkHead [role='group'],
+.labResearch h3,
+.labTicks,
+.labLabels {
+  display: flex;
+  align-items: center;
+}
+.labNetworkHead {
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.labNetworkHead [role='group'] {
+  padding: 4px;
+  gap: 4px;
+  background: #f0f3fb;
+  border-radius: 15px;
+}
+.labNetworkHead button {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 0 clamp(9px, 1.4vw, 22px);
+  border-radius: 11px;
+  font-size: 0.95rem;
+  letter-spacing: -0.025em;
+  font-weight: 670;
+  color: #414e69;
+}
+.labNetworkHead button:hover {
+  color: var(--accent);
+}
+.labNetworkHead button[aria-pressed='true'] {
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 2px 5px #22386922;
+}
+.labNetwork {
+  margin: 24px 0 0;
+  border: 1px solid var(--hair);
+  border-radius: 22px;
+  overflow: hidden;
+}
+.labNetwork ol {
+  --gap: clamp(60px, 8vw, 115px);
+  margin: 0;
+  padding: clamp(24px, 3.5vw, 46px) 6%;
+  background:
+    radial-gradient(#bac8ed80 1px, transparent 1px) center / 18px 18px,
+    linear-gradient(117deg, #f7f9ff, #eff4ff 47%, #f4f2ff);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.labNetwork li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 12px;
+  padding: 21px 10px;
+  border: 1px solid #dbe2f6;
+  background: white;
+  border-radius: 16px;
+  text-align: center;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+.labNetwork li > :is(svg, img) {
+  width: clamp(48px, 5vw, 68px);
+  height: clamp(48px, 5vw, 68px);
+  object-fit: contain;
+  color: #f6821f;
+  flex-shrink: 0;
+}
+.labNetwork strong {
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  letter-spacing: -0.036em;
+  line-height: 1.14;
+}
+.labNetwork li span {
+  display: block;
+  margin-top: 4px;
+  color: #526080;
+  font-size: 0.9rem;
+}
+.labNetwork li:last-child i {
+  display: none;
+}
+.labNetwork li i {
+  position: absolute;
+  height: 2px;
+  left: 100%;
+  top: 50%;
+  width: var(--gap);
+  background: #9bb1ef;
+}
+.labNetwork li i::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  right: 1px;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid var(--accent);
+  border-top: 2px solid var(--accent);
+  transform: rotate(45deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .labNetwork i::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    opacity: 0;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 5px #7997ff30;
+    animation: labTransmit 0.82s linear;
+  }
+  .labNetwork li:nth-child(2) i::before {
+    animation-delay: 0.82s;
+  }
+  @keyframes labTransmit {
+    10%,
+    88% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateX(calc(var(--gap) - 8px));
+    }
+  }
+}
+.labNetwork figcaption {
+  max-width: 86ch;
+  margin-inline: auto;
+  padding: 20px 26px;
+  color: #364263;
+  font-size: 1.04rem;
+  line-height: 1.5;
+  letter-spacing: -0.016em;
+  text-align: center;
+  text-wrap: pretty;
+}
+.labResearch > div,
+.labEvaluation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+}
+.labResearch > div {
+  margin-top: 26px;
+}
+.labResearch h3 {
+  gap: 12px;
+}
+.labResearch img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+.labResearch p,
+.labEvaluation p {
+  margin-top: 12px;
+}
+.labResearch .noteLink {
+  margin-top: 8px;
+}
+.labEvaluation {
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: clamp(30px, 4vw, 60px);
+}
+.labEvaluation strong,
+.labEvaluation summary {
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 690;
+  letter-spacing: -0.02em;
+}
+.labEvaluation summary {
+  cursor: pointer;
+  margin-top: 8px;
+  padding-block: 11px;
+}
+.labEvaluation details p {
+  margin-top: 0;
+  font-size: 1rem;
+}
+.labEvaluation h2 {
+  font-size: clamp(1.95rem, 3.2vw, 3rem);
+  margin-top: 9px;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+.labDelta {
+  margin: 0;
+  padding: clamp(22px, 3.2vw, 44px);
+  background: linear-gradient(125deg, #edf2ff, #f3f0ff);
+  color: #202a4c;
+  font-weight: 660;
+  letter-spacing: -0.024em;
+  border-radius: 22px;
+}
+.labDelta b {
+  display: flex;
+  align-items: center;
+  margin: 16px 0 28px;
+  gap: 16px;
+  color: var(--accent);
+  font-size: clamp(3.4rem, 6vw, 5.7rem);
+  font-weight: 810;
+  line-height: 1;
+  letter-spacing: -0.075em;
+}
+.labDelta b span {
+  max-width: 13ch;
+  font-size: clamp(1rem, 1.65vw, 1.45rem);
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  font-weight: 700;
+}
+.labAxis {
+  height: 14px;
+  position: relative;
+  margin-inline: 6px;
+  background:
+    linear-gradient(90deg, #9bb2ec, var(--accent)) center / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #67769a 0 1px, transparent 1px 10%) center / 100% 9px no-repeat;
+}
+.labAxis::before,
+.labAxis::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--accent);
+}
+.labAxis::before {
+  left: -7px;
+  background: white;
+}
+.labAxis::after {
+  right: -7px;
+  background: var(--accent);
+}
+.labTicks,
+.labLabels {
+  justify-content: space-between;
+  font-size: 0.91rem;
+  margin-top: 6px;
+}
+.labTicks {
+  font-family: var(--mono);
+  font-weight: 600;
+  position: relative;
+}
+.labTicks span:nth-child(2) {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.labLabels span:last-child {
+  color: var(--accent);
+}
+@media (max-width: 780px) {
+  .labResearch > div,
+  .labEvaluation {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .labNetworkHead [role='group'] {
+    width: 100%;
+  }
+  .labNetworkHead button {
+    padding-inline: 4px;
+    font-size: clamp(0.87rem, 3.75vw, 1rem);
+  }
+  .labNetwork,
+  .labResearch > div {
+    margin-top: 16px;
+  }
+  .labNetwork ol {
+    --gap: 30px;
+    grid-template-columns: 1fr;
+    padding: 22px 6%;
+  }
+  .labNetwork li {
+    padding: 12px 6%;
+    text-align: left;
+    justify-content: start;
+    flex-direction: row;
+    gap: 15px;
+  }
+  .labNetwork li i {
+    top: calc(100% - 1px);
+    left: 50%;
+    transform-origin: left;
+    transform: rotate(90deg);
+  }
+  .labNetwork figcaption {
+    text-align: left;
+    font-size: 1rem;
+    padding: 18px 6%;
+  }
+  .labResearch img {
+    width: 42px;
+    height: 42px;
+  }
+  .labDelta b {
+    margin: 14px 0 25px;
+  }
+}

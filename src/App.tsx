@@ -11,6 +11,7 @@ import './journal.css'
 import './readers.css'
 import './pages/pages.css'
 import './projects.css'
+import './motion.css'
 
 export function App({ url }: { url: URL }) {
   const { t, c, lang, work, blog, page, project, post, title } = route(url)
@@ -36,6 +37,28 @@ export function App({ url }: { url: URL }) {
     const id = window.location.hash.slice(1)
     if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' })
   }, [lang, title])
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)')
+    if (reduce.matches || !('IntersectionObserver' in window)) return
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          if (!isIntersecting) continue
+          target.classList.add('inView')
+          seen.unobserve(target)
+        }
+      },
+      { rootMargin: '0px 0px 5% 0px' },
+    )
+    const watch = (node: Element) => {
+      if (node.getBoundingClientRect().top > innerHeight && !node.classList.contains('inView'))
+        seen.observe(node)
+    }
+    const selector =
+      '.showGrid .projectTile, main > section:not(.projects), .stats, .caseBody > section, .caseSteps, .caseBody > figure, .labPage > section, .pipeline, .caseBody > .pisa'
+    document.querySelectorAll(selector).forEach(watch)
+    return () => seen.disconnect()
+  }, [page])
   return (
     <Context.Provider value={{ t, lang, page, href, work, c, blog, changeLang }}>
       <div className={page === 'blog' ? 'site journal' : 'site'}>

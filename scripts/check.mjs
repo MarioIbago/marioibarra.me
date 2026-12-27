@@ -1,8 +1,10 @@
+import { gzipSync } from 'node:zlib'
+import { readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { readFileSync, existsSync } from 'node:fs'
 const read = (name) => readFileSync('dist/' + name, 'utf8')
 const paths = Array.from(read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g), (m) => new URL(m[1]))
-assert.equal(paths.length, 28)
+assert.equal(paths.length, 30)
 const live = read('robots.txt').includes('Allow: /')
 const titles = new Set()
 for (const url of paths) {
@@ -43,7 +45,7 @@ assert.equal((read('blog/ai-harness/index.html').match(/arxiv.org\/abs/g) || [])
 assert.ok(read('proyectos/jarnes/index.html').includes('https://www.jarnes.mx/'))
 assert.ok(read('proyectos/cuantly/index.html').includes('PISA 2025'))
 assert.ok(read('proyectos/paper/index.html').includes('https://github.com/MarioIbago/PaperMaxing'))
-assert.ok(read('index.html').includes('+120') && read('index.html').includes('+10k'))
+assert.ok(read('index.html').includes('+120') && read('index.html').includes('+20k'))
 assert.ok(read('index.html').includes('logoloop'))
 assert.ok(!existsSync('dist/mi.svg'))
 assert.ok(read('servicios/index.html').includes('Orquestador de IA'))
@@ -52,10 +54,41 @@ assert.ok(read('proyectos/billqo/index.html').includes('Datos de ejemplo'))
 assert.ok(read('sobre-mi/index.html').includes('matemáticas discretas'))
 assert.ok(read('contacto/index.html').includes('https://mx.linkedin.com/in/marioibarrag'))
 assert.ok(!existsSync('dist/looks'))
+assert.doesNotMatch(read('index.html'), /\+10k|\+39k/i)
+for (const [path, strings] of Object.entries({
+  lab: ['Cloudflare Tunnel', 'Evaluación preliminar'],
+  servicios: ['seis cifras'],
+  'proyectos/jarnes': ['AI literacy'],
+  'proyectos/billqo': ['drive.file', '$39,320', 'accounting accDark'],
+  'proyectos/medical': ['similitud coseno'],
+  'proyectos/question': ['IA local'],
+  'sobre-mi': ['18 años'],
+  'proyectos/competition': ['50</strong> estudiantes', 'LockDown Browser'],
+}))
+  for (const value of strings)
+    assert.ok(read(path + '/index.html').includes(value), path + ' missing ' + value)
+assert.ok(!read('index.html').includes('src="/media/'))
+for (const id of ['cuantly', 'competition']) {
+  const gif = readFileSync('dist/media/' + id + '.gif')
+  assert.equal(gif.subarray(0, 3).toString(), 'GIF')
+  assert.ok(gif.byteLength < 650000)
+}
+const movie = readFileSync('dist/media/cuantly.mp4')
+assert.equal(movie.subarray(4, 8).toString(), 'ftyp')
+assert.ok(movie.indexOf('moov') < movie.indexOf('mdat'))
+const budget = { js: 140000, css: 24000 }
+for (const [type, max] of Object.entries(budget)) {
+  const size = readdirSync('dist/assets')
+    .filter((x) => x.endsWith('.' + type))
+    .reduce((sum, name) => sum + gzipSync(readFileSync('dist/assets/' + name)).length, 0)
+  console.log(type, size, 'gzip bytes')
+  assert.ok(size < max, type + ' exceeded gzip budget')
+}
 const marks = [
   'cuantly.png',
   'billqo.svg',
   'jarnes.svg',
+  'competition.webp',
   'question.webp',
   'medical.webp',
   'paper.svg',
@@ -66,6 +99,10 @@ for (const [root, grid] of [
 ]) {
   const home = read(root + 'index.html'),
     list = read(grid + 'index.html')
+  assert.ok(home.includes('class="showGrid"') && list.includes('class="showGrid"'))
+  assert.ok(read(grid + 'competition/index.html').includes('https://competition.cuantly.com/'))
+  assert.ok(read(grid + 'cuantly/index.html').includes('src="/media/cuantly.mp4"'))
+  assert.ok(read(grid + 'cuantly/index.html').includes('preload="none"'))
   for (const icon of marks) {
     const id = icon.split('.')[0]
     const detail = read(grid + id + '/index.html')
@@ -79,7 +116,7 @@ for (const [root, grid] of [
 console.log(
   'Verified ' +
     paths.length +
-    ' routes, internal links, structured data, privacy, blog, six logos, 18 screenshots and LinkedIn. Mode ' +
+    ' routes, internal links, structured data, privacy, blog, seven logos, 21 screenshots and LinkedIn. Mode ' +
     (live ? 'live' : 'preview') +
     '.',
 )
