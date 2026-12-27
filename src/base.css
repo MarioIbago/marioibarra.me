@@ -63,6 +63,9 @@ svg {
   flex-shrink: 0;
   stroke-width: 1.85;
 }
+svg[stroke-width='0'] {
+  stroke-width: 0;
+}
 img {
   display: block;
   max-width: 100%;

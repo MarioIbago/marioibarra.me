@@ -251,8 +251,8 @@ function ExtraStory({ p }: { p: Project }) {
         <h2>{t('Biblioteca, tutor y práctica', 'Library, tutor and practice')}</h2>
         <p>
           {t(
-            'El punto de partida es una lectura que eliges. El tutor la consulta para contestar y el quiz te pide recordar lo aprendido. Las tres vistas de arriba muestran el recorrido desde la pantalla inicial hasta la biblioteca.',
-            'The workflow starts with a reading you select. The tutor uses it to ground answers, and a quiz prompts active recall. The gallery shows the home screen, guided practice and library.',
+            'Si estás estudiando el sistema nervioso, puedes elegir la lectura del curso, preguntar por la función de una estructura y luego intentar explicarla de memoria. Volver al texto te permite revisar qué parte de tu respuesta faltó.',
+            'For a nervous system module, select the course reading, ask about a structure’s function and then recall it from memory. Return to the source to check what your explanation missed.',
           )}
         </p>
       </section>

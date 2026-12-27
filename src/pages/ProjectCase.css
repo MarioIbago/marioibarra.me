@@ -67,7 +67,7 @@
   margin: 13px auto 16px;
   line-height: 1.1;
 }
-.caseHeader .mark {
+.caseHeader h1.brandName .mark {
   width: 1.1em;
   height: 1.1em;
 }

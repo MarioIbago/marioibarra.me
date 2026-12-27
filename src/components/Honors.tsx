@@ -29,7 +29,7 @@ export function Honors() {
                 'Cuantly fue finalista en Transformación Digital e Inteligencia Artificial. La convocatoria recibió ',
                 'Cuantly was a finalist in Digital Transformation and AI. The competition received ',
               )}
-              <strong>{t('+2,900 proyectos', '+2,900 entries')}</strong>.
+              <strong>{t('2,911 proyectos', '2,911 entries')}</strong>.
             </p>
             <a
               href="https://www.gob.mx/se/prensa/la-secretaria-de-economia-premia-a-24-talentos-en-innovafest?idiom=es-MX"

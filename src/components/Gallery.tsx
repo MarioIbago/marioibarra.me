@@ -81,7 +81,7 @@ export function Gallery({ p }: { p: Project }) {
           <button
             key={n}
             onClick={() => set(i)}
-            aria-label={caption(p, i)}
+            aria-label={t('Ver captura', 'View screenshot') + ' · ' + caption(p, i)}
             aria-pressed={active === i}
           >
             <img src={shot(p, i)} alt="" loading="lazy" />

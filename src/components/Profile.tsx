@@ -186,7 +186,7 @@ export function Stack() {
         <TechTags tech={concepts} />
         <p>
           {t(
-            'Programo con Codex y pruebo Qwen en local. Exploro LangGraph para organizar el workload y los handoffs entre agentes. Cada uno recibe las herramientas y el estado de la tarea que necesita.',
+            'Programo con Codex y pruebo Qwen en local. Con LangGraph exploro cómo distribuir tareas y coordinar los handoffs entre agentes. Cada agente recibe las herramientas y los datos que necesita para continuar.',
             'I code with Codex and run Qwen locally. With LangGraph, I explore workload routing and agent handoffs that preserve task state.',
           )}
         </p>
