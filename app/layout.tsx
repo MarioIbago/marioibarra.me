@@ -6,30 +6,30 @@ import { siteUrl } from '@/lib/site';
 import '@fontsource-variable/host-grotesk';
 import './globals.css';
 
-const siteDescription = 'Portafolio de Mario Ibarra Gómez: proyectos, aplicaciones, sistemas, inteligencia artificial e infraestructura.';
+const siteDescription = 'Mario Ibarra, estudiante de Economía y developer. Proyectos de software, IA, datos y sistemas.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Mario Ibarra Gómez — portafolio de sistemas e inteligencia artificial',
-    template: '%s | Mario Ibarra Gómez',
+    default: 'Mario Ibarra — Economía, software e inteligencia artificial',
+    template: '%s | Mario Ibarra',
   },
   description: siteDescription,
-  applicationName: 'Mario Ibarra Gómez',
+  applicationName: 'Mario Ibarra',
   alternates: { canonical: '/' },
-  keywords: ['Mario Ibarra Gómez', 'desarrollo de software', 'sistemas web', 'inteligencia artificial', 'infraestructura', 'integración de procesos'],
+  keywords: ['Mario Ibarra', 'desarrollo de software', 'sistemas web', 'inteligencia artificial', 'infraestructura', 'integración de procesos'],
   openGraph: {
     type: 'website',
     locale: 'es_MX',
     url: '/',
-    siteName: 'Mario Ibarra Gómez',
-    title: 'Mario Ibarra Gómez — portafolio de sistemas e inteligencia artificial',
+    siteName: 'Mario Ibarra',
+    title: 'Mario Ibarra — Economía, software e inteligencia artificial',
     description: siteDescription,
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Portafolio de Mario Ibarra Gómez' }],
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Portafolio de Mario Ibarra' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mario Ibarra Gómez — portafolio de sistemas e inteligencia artificial',
+    title: 'Mario Ibarra — Economía, software e inteligencia artificial',
     description: siteDescription,
     images: ['/opengraph-image'],
   },
@@ -37,16 +37,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  themeColor: '#f7f1e8',
   colorScheme: 'light',
 };
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: 'Mario Ibarra Gómez',
+  name: 'Mario Ibarra',
   url: siteUrl,
-  email: 'mailto:mario.ibago@gmail.com',
+  email: 'mailto:mario.ibarra@jarnes.mx',
   sameAs: ['https://www.linkedin.com/in/marioibarrag/', 'https://github.com/MarioIbago'],
   knowsAbout: ['Desarrollo de software', 'Inteligencia artificial aplicada', 'Integración de sistemas', 'Datos', 'Infraestructura web'],
 };

@@ -1,21 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { StackExplorer } from '@/components/stack-explorer';
 import { contactEmail, linkedInUrl } from '@/lib/site';
-
-export const metadata: Metadata = {
-  title: 'Sobre mí',
-  description: 'Mario Ibarra Gómez desarrolla aplicaciones, sistemas e infraestructura que conectan personas, datos y procesos.',
-  alternates: { canonical: '/sobre-mi' },
-};
-
-export default function AboutPage() {
-  return (
-    <>
-      <section className="page-intro page-intro--center"><div className="page-container"><p className="eyebrow">SOBRE MÍ</p><h1>Hola, soy Mario Ibarra Gómez.</h1><p className="page-intro__description">Me gusta convertir ideas y necesidades en tecnología que las personas puedan usar.</p></div></section>
-      <section className="page-section"><div className="page-container about-layout">
-        <div className="about-copy"><p className="eyebrow">MI ENFOQUE</p><h2>Me interesa todo el sistema, desde la interfaz hasta lo que ocurre detrás.</h2><p>Desarrollo productos digitales y conecto las piezas que los hacen funcionar: interfaces, datos, servicios, modelos de inteligencia artificial e infraestructura.</p><p>En Cuantly, Billqo y PaperMaxing he trabajado con problemas diferentes. En cada uno busco entender la necesidad, construir un flujo claro y elegir las herramientas adecuadas para el trabajo.</p><div className="about-contact"><a className="button" href={'mailto:' + contactEmail}>Escríbeme <span aria-hidden="true">→</span></a><a className="button button--outline" href={linkedInUrl} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></div>
-        <aside className="about-aside" aria-label="Áreas de trabajo"><div className="about-aside__row"><span>01 / Producto</span><span>Aplicaciones e interfaces</span></div><div className="about-aside__row"><span>02 / Sistemas</span><span>Procesos, servicios y datos</span></div><div className="about-aside__row"><span>03 / IA</span><span>Herramientas con contexto</span></div><div className="about-aside__row"><span>04 / Trabajo</span><span><Link href="/proyectos">Ver proyectos ↗</Link></span></div></aside>
-      </div></section>
-    </>
-  );
-}
+import Link from 'next/link';
+export const metadata: Metadata = {title:'Sobre mí',description:'Mario Ibarra, estudiante de Economía y developer interesado en software, IA y sistemas.',alternates:{canonical:'/sobre-mi'}};
+export default function AboutPage(){return <><section className="page-container personal-hero about-hero"><div className="personal-hero__copy"><h1>Curioso por naturaleza.</h1><p>Soy Mario Ibarra. Estudio Economía en la Universidad de Monterrey y aprendí a programar por mi cuenta. Me gusta entender cómo funcionan las cosas y construir herramientas que resuelvan problemas reales.</p><p>Combino ideas de economía, software, inteligencia artificial y datos. No pretendo saberlo todo: aprendo construyendo y compartiendo.</p><div className="personal-hero__actions"><a className="button" href={'mailto:'+contactEmail}>Escríbeme</a><a className="button button--outline" href={linkedInUrl} target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div><div className="personal-hero__art"><img src="/art/workstation.webp" width="1200" height="900" alt="Ilustración de una estación de trabajo retro"/></div></section><section className="page-container personal-section"><div className="personal-section-head"><div><h2>Lo que construyo</h2><p>Productos educativos, financieros e investigación; además de IA aplicada a empresas.</p></div><Link href="/proyectos" className="text-link">Mis proyectos →</Link></div></section><section id="stack" className="page-container personal-section"><div className="personal-section-head"><h2>Tech stack</h2></div><StackExplorer/></section></>;}
