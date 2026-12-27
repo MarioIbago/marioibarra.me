@@ -118,9 +118,43 @@ export function Header() {
   )
 }
 export function Art({ id, extra = '' }: { id: string; extra?: string }) {
+  const variants = [
+    200,
+    ...(['mac', 'reader'].includes(id) ? [420] : []),
+    ...(id === 'mac' ? [640] : []),
+  ]
   return (
     <img
       src={'/img/' + id + '.webp'}
+      srcSet={[
+        ...variants.map((width) => '/thumb/' + id + '-' + width + '.webp ' + width + 'w'),
+        '/img/' +
+          id +
+          '.webp ' +
+          (id === 'mac'
+            ? 990
+            : id === 'reader'
+              ? 888
+              : id === 'chip'
+                ? 621
+                : id === 'folder'
+                  ? 620
+                  : id === 'calc'
+                    ? 538
+                    : id === 'chat'
+                      ? 534
+                      : id === 'disk'
+                        ? 545
+                        : 550) +
+          'w',
+      ].join(', ')}
+      sizes={
+        id === 'mac'
+          ? '(max-width:680px) 40vw, min(21.2vw,305px)'
+          : id === 'reader'
+            ? '(max-width:680px) 17vw, 160px'
+            : '(max-width:680px) 17vw, 142px'
+      }
       alt=""
       width={id === 'mac' ? 990 : 550}
       height={id === 'mac' ? 983 : 550}
@@ -167,7 +201,8 @@ function Identity() {
         </div>
         <div className="location">
           <MapPin />
-          Monterrey, MX <img alt={t('México', 'Mexico')} src="/img/mx.svg" width="24" height="18" />
+          Monterrey, MX{' '}
+          <img alt={t('México', 'Mexico')} src="/thumb/mx.webp" width="24" height="18" />
         </div>
       </div>
       <div className="actions">

@@ -6,7 +6,7 @@ const live =
   (process.env.VERCEL_ENV === 'production' && !process.argv.includes('--preview'))
 await build()
 await build({ build: { ssr: 'src/render.tsx', outDir: '.ssr', emptyOutDir: true } })
-const { routes, render } = await import('../.ssr/render.js')
+const { routes, render, baseURL: root } = await import('../.ssr/render.js')
 const template = await readFile('dist/index.html', 'utf8')
 for (const path of routes) {
   const { head, html, lang } = render(path, live)
@@ -18,7 +18,6 @@ for (const path of routes) {
   await mkdir(dir, { recursive: true })
   await writeFile(join(dir, 'index.html'), page)
 }
-const root = 'https://marioibarra.me'
 await writeFile(
   'dist/sitemap.xml',
   '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

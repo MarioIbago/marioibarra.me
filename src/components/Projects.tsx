@@ -28,6 +28,10 @@ export function ProjectName({ p, as: Tag = 'h3' }: { p: Project; as?: 'h1' | 'h3
       <img
         className={'mark mark-' + p.id}
         src={'/marks/' + p.id + '.' + extensions[p.id]}
+        srcSet={
+          p.id === 'cuantly' ? '/thumb/cuantly-128.webp 128w, /marks/cuantly.png 180w' : undefined
+        }
+        sizes={p.id === 'cuantly' ? (Tag === 'h1' ? '84px' : '42px') : undefined}
         width="48"
         height="48"
         alt=""
@@ -56,10 +60,12 @@ function Cover({
   p,
   lazy = true,
   moving = false,
+  size = 'reel',
 }: {
   p: Project
   lazy?: boolean
   moving?: boolean
+  size?: 'grid' | 'list' | 'reel'
 }) {
   return (
     <div className={'cover ' + p.id} style={{ backgroundColor: p.color }}>
@@ -67,6 +73,24 @@ function Cover({
         loading={lazy ? 'lazy' : 'eager'}
         alt=""
         src={shot(p)}
+        srcSet={[
+          '/thumb/' + p.id + '-440.webp 440w',
+          '/thumb/' + p.id + '-760.webp 760w',
+          shot(p) +
+            ' ' +
+            (p.id === 'competition' ? '1610' : p.id === 'billqo' ? '1180' : '1332') +
+            'w',
+        ].join(', ')}
+        sizes={
+          size === 'reel'
+            ? '(max-width:820px) 84vw, min(54vw,780px)'
+            : size === 'list'
+              ? '(max-width:700px) 23vw, 215px'
+              : p.id === 'competition'
+                ? '(max-width:780px) 82vw, min(42vw,575px)'
+                : '(max-width:659px) 82vw, (max-width:1079px) 41vw, min(26vw,365px)'
+        }
+        fetchPriority={lazy ? 'low' : 'auto'}
         width="1180"
         height={p.id === 'competition' ? '664' : '822'}
         decoding="async"
@@ -185,6 +209,7 @@ function ProjectTile({ p, list }: { p: Project; list: boolean }) {
             p.id === 'question'
           }
           moving={playing}
+          size={list ? 'list' : 'grid'}
         />
         <div className="projectLabel">
           <ProjectName p={p} />

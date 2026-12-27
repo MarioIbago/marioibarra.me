@@ -1,5 +1,7 @@
 import { copy, portfolio, posts, type Translate } from './content'
-export const baseURL = 'https://marioibarra.me'
+export const baseURL = new URL(
+  import.meta.env.VITE_SITE_ORIGIN || 'https://marioibarra-me.vercel.app',
+).origin
 export const paths: Record<string, [string, string]> = {
   home: ['', ''],
   projects: ['proyectos', 'projects'],

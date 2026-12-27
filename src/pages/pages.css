@@ -131,8 +131,7 @@ mark {
   letter-spacing: -0.055em;
 }
 .textRow p,
-.miniTitle p,
-.benchmark h2 {
+.miniTitle p {
   margin: 14px 0;
 }
 .miniTitle {

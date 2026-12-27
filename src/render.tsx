@@ -3,6 +3,7 @@ import { App } from './App'
 import { linkedin, mail, posts, portfolio, shot } from './content'
 import { paths, route, pathFor, baseURL } from './routes'
 
+export { baseURL }
 const es = (a: string) => a
 const entries = [
   ...Object.keys(paths).map((page) => [page, '']),

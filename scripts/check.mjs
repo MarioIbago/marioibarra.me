@@ -31,6 +31,10 @@ for (const url of paths) {
     JSON.parse(page.match(/type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'].length ===
       3,
   )
+  for (const [, choices] of page.matchAll(/srcSet="([^"]+)"/gi)) {
+    for (const choice of choices.split(','))
+      assert.ok(existsSync('dist' + choice.trim().split(' ')[0]), choice)
+  }
   for (const [, raw] of page.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const path = new URL(raw, url).pathname
     assert.ok(

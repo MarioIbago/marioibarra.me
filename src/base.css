@@ -294,8 +294,7 @@ footer > div:last-child {
 .projectHeading h2 span {
   font-size: 0.53em;
   letter-spacing: -0.035em;
-  color: var(--ink);
-  opacity: 0.42;
+  color: #60667a;
 }
 .viewModes {
   gap: 9px;
