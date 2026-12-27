@@ -9,6 +9,17 @@ const live = read('robots.txt').includes('Allow: /')
 const titles = new Set()
 for (const url of paths) {
   const page = read(url.pathname + 'index.html')
+  assert.equal(
+    url.origin,
+    new URL(process.env.VITE_SITE_ORIGIN || 'https://www.marioibarra.me').origin,
+  )
+  for (const [svg] of page.matchAll(/<svg [^>]*role="img"[^>]*>/g)) {
+    assert.match(
+      svg,
+      /aria-(?:hidden="true"|label(?:ledby)?="[^"]+")/,
+      'Unlabeled icon on ' + url.pathname,
+    )
+  }
   assert.doesNotMatch(
     page,
     /larp(?:er|ing)|UDEM|Universidad de Monterrey|buscar-apuntes|Blog y código|Blog &amp; code/i,

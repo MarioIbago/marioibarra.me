@@ -224,7 +224,7 @@ export function Bio() {
         {t(' y cuento lo que aprendo mientras programo.', ' and I share what I learn as I code.')}
       </p>
       <a className="noteLink" href="https://github.com/MarioIbago" target="_blank" rel="noreferrer">
-        <SiGithub />
+        <SiGithub aria-hidden="true" />
         GitHub <ArrowUpRight />
       </a>
     </div>

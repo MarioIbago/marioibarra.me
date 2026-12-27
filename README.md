@@ -22,7 +22,7 @@ El sitio genera 30 rutas. Las pruebas verifican enlaces internos, datos estructu
 - `src/pages/ProjectCase.tsx` contiene las páginas de producto. `src/components/Gallery.tsx` incluye controles de teclado, gestos y vista ampliada. Question Maxxing solo tiene una ficha interna.
 - Los movimientos de Billqo y los ejemplos de supervisión de Cuantly Competition usan datos sintéticos. Las capturas 2 y 3 de Competition son recreaciones de la interfaz. Los flujos de agentes de Jarnes y Cuantly son ilustrativos. La medición AIME del Home Lab es una evaluación personal sin protocolo publicado.
 - El artículo bilingüe sobre AI harnesses está en `src/posts.ts` y `src/components/HarnessArticle.tsx`.
-- `src/routes.ts`, `src/render.tsx` y `scripts/build.mjs` definen las rutas, las etiquetas SEO, el sitemap y robots.txt. El origen canónico predeterminado es https://marioibarra-me.vercel.app. Cuando el dominio personalizado resuelva al proyecto, definir VITE_SITE_ORIGIN=https://marioibarra.me en producción y volver a desplegar para actualizar el sitemap y las etiquetas SEO.
+- `src/routes.ts`, `src/render.tsx` y `scripts/build.mjs` definen las rutas, las etiquetas SEO, el sitemap y robots.txt. El origen canónico es https://www.marioibarra.me. Para cambiarlo se puede definir VITE_SITE_ORIGIN antes de compilar.
 - `src/components/Profile.tsx` y `LogoLoop.tsx` incluyen los logos y el carrusel del stack. Los iconos de LobeHub se usan bajo licencia MIT. La licencia de Press Start 2P está en `public/fonts/` y la de flag-icons en `public/img/`.
 
 - La presentación en español y los GIF de Cuantly y Competition están en public/media/. El video tiene preload=none. Los GIF se cargan bajo demanda.
