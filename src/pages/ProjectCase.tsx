@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -15,6 +15,7 @@ import { type Project } from '../content'
 import { ProjectName, ProjectLead } from '../components/Projects'
 import { Gallery } from '../components/Gallery'
 import { TechTags } from '../components/Profile'
+import { CuantlyFlow } from '../components/CuantlyFlow'
 import { Pipeline } from '../components/Pipeline'
 import { Accounting } from '../components/Accounting'
 import { Honors } from '../components/Honors'
@@ -24,6 +25,16 @@ import { SemanticMap } from '../components/SemanticMap'
 
 function CuantlyStory() {
   const { t, href } = useSite()
+  useEffect(() => {
+    // A browser can reserve its own shortcuts. This is only a UI deterrent on the presentation page.
+    function onShortcut(event: KeyboardEvent) {
+      const key = event.key.toLowerCase()
+      const inspector = (event.ctrlKey && event.shiftKey) || (event.metaKey && event.altKey)
+      if (key === 'f12' || (inspector && ['i', 'j', 'c'].includes(key))) event.preventDefault()
+    }
+    window.addEventListener('keydown', onShortcut, true)
+    return () => window.removeEventListener('keydown', onShortcut, true)
+  }, [])
   const levels = [
     [
       t('Señal de error', 'Error signal'),
@@ -52,6 +63,10 @@ function CuantlyStory() {
       <figure id="presentacion" className="cuantlyVideo">
         <video
           controls
+          controlsList="nodownload"
+          onContextMenu={(e) => e.preventDefault()}
+          onDragStart={(e) => e.preventDefault()}
+          draggable={false}
           playsInline
           preload="none"
           width="1280"
@@ -126,7 +141,7 @@ function CuantlyStory() {
           </article>
         ))}
       </div>
-      <Pipeline school />
+      <CuantlyFlow />
       <section className="brief competition">
         <h2>Cuantly Competition</h2>
         <p>
@@ -199,8 +214,8 @@ function BillqoStory() {
         <h2>{t('El panel de Mario', 'Mario’s dashboard')}</h2>
         <p>
           {t(
-            'Explora la interfaz Black Crystal con datos ficticios. Puedes cambiar de mes, consultar los movimientos y alternar entre el modo oscuro y el claro.',
-            'Explore the Black Crystal interface with sample data. Switch months, inspect transactions and toggle between dark and light themes.',
+            'Cambia de mes para ver cómo varían el saldo y los gastos. En «Subir ticket» puedes revisar los datos de una compra antes de registrarla.',
+            'Switch months to compare balances and expenses. Open the receipt tab to review a purchase before recording it.',
           )}
         </p>
       </section>

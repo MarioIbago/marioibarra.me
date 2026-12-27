@@ -8,30 +8,48 @@ export type Post = {
   intro: string
   paragraphs: string[]
   tech: string
+  author: string
+  published: string
+  minutes: number
   snippet?: string
   video?: string
+}
+
+export function postDate(post: Post, t: Translate) {
+  return new Date(post.published).toLocaleDateString(t('es-MX', 'en-US'), {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
 }
 
 export function posts(t: Translate): Post[] {
   return [
     {
       slug: 'ai-harness',
-      title: t('¿Qué es un AI harness?', 'What is an agent harness?'),
+      title: t(
+        '¿Qué es un AI harness y por qué importa a finales de 2026?',
+        'What is an AI harness and why does it matter in late 2026?',
+      ),
       category: 'Tech',
       art: 'reader',
       tech: 'Home Lab',
+      author: t('Mario Ibarra Gómez', 'Mario Ibarra Gomez'),
+      published: '2026-12-26',
+      minutes: 2,
       intro: t(
-        '¿Cómo detecto que un agente se equivocó al resolver una ecuación? Así conecto modelos, herramientas y verificaciones en mi red local.',
-        'How do I catch an agent solving an equation incorrectly? Here’s how I connect models, tools and verification in my local network.',
+        'Prueba cómo un agente detecta una factura duplicada antes de enviarla a contabilidad.',
+        'See how an agent catches a duplicate invoice before it reaches accounting.',
       ),
       paragraphs: [
         t(
-          'Le pido a un agente que prepare un ejercicio para una tutoría. Me entrega la ecuación 2x + 3 = 11 y propone que x vale 7. La explicación suena convincente. Con una sola sustitución puedo ver el problema.',
-          'Suppose I ask an agent for a tutoring exercise. It gives me 2x + 3 = 11 and suggests that x is 7. The explanation sounds plausible. A single substitution exposes the error.',
+          'Un proveedor manda la misma factura dos veces. Cambia el nombre del PDF y en el segundo correo escribe “urgente”. El agente lee bien el folio, el proveedor y el importe en ambos documentos. ¿Qué impide que genere dos registros?',
+          'A supplier emails the same invoice twice. The second email says “urgent” and the PDF has a new filename. The agent reads the invoice number, supplier and amount correctly both times. What keeps it from creating two entries?',
         ),
         t(
-          'En mi Home Lab construí un orquestador que distribuye tareas entre agentes y conecta herramientas de distintos equipos. Para explicar cómo funciona, voy a usar esa ecuación como ejemplo.',
-          'I built a local orchestrator that distributes work across agents and connects tools running on different machines. I’ll use that equation to illustrate how the pieces fit together.',
+          'En mi Home Lab uso un orquestador para repartir tareas entre equipos de mi red. Cuando diseño un harness, empiezo por una pregunta más concreta. Si el agente solicita una acción, ¿qué evidencia necesito para autorizarla?',
+          'In my Home Lab, I use an orchestrator to distribute work across machines on my network. When I design a harness, I start with a narrower question. What evidence do I need before I let the agent take a particular action?',
         ),
       ],
     },

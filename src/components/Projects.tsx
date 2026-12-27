@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import {
   LayoutGrid,
   List,
@@ -191,13 +191,39 @@ function Reel() {
 
 function ProjectTile({ p, list }: { p: Project; list: boolean }) {
   const { t, href, page } = useSite()
-  const [playing, setPlaying] = useState(false)
+  const tile = useRef<HTMLDivElement>(null)
+  const [manual, setManual] = useState<boolean | null>(null)
+  const [visible, setVisible] = useState(false)
   const canPreview = !list && (p.id === 'competition' || p.id === 'cuantly')
+  useEffect(() => {
+    if (!canPreview || !tile.current || !('IntersectionObserver' in window)) return
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)')
+    let onScreen = false
+    function sync() {
+      setVisible(onScreen && !document.hidden && !reduce.matches)
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        onScreen = entry.isIntersecting && entry.intersectionRatio >= 0.45
+        sync()
+      },
+      { threshold: 0.45 },
+    )
+    observer.observe(tile.current)
+    reduce.addEventListener('change', sync)
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      observer.disconnect()
+      reduce.removeEventListener('change', sync)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [canPreview])
+  const playing = canPreview && (manual ?? visible)
   const label = playing
     ? t('Detener vista previa', 'Stop preview')
     : t('Reproducir vista previa', 'Play preview')
   return (
-    <div className={'projectTile tile-' + p.id}>
+    <div ref={tile} className={'projectTile tile-' + p.id}>
       <a className="project" href={href('project/' + p.id)}>
         <Cover
           p={p}
@@ -223,13 +249,13 @@ function ProjectTile({ p, list }: { p: Project; list: boolean }) {
         <button
           type="button"
           className="clipControl"
-          onClick={() => setPlaying(!playing)}
+          onClick={() => setManual(!playing)}
           aria-pressed={playing}
           aria-label={label + ' · ' + p.name}
           title={label}
         >
           {playing ? <Square fill="currentColor" /> : <Play fill="currentColor" />}
-          <span>{playing ? t('Cerrar', 'Close') : 'GIF'}</span>
+          <span>{playing ? t('Detener', 'Stop') : 'GIF'}</span>
         </button>
       )}
     </div>

@@ -15,6 +15,8 @@ import {
   MapPin,
   Code2,
 } from 'lucide-react'
+import { ThemeToggle } from './components/ThemeToggle'
+import { postDate } from './posts'
 import { linkedin } from './content'
 import { useSite } from './store'
 
@@ -52,7 +54,7 @@ export function Header() {
           aria-label={t('Mario Ibarra · Inicio', 'Mario Ibarra · Home')}
           onClick={() => setMenu(false)}
         >
-          mi.
+          <img src="/m.webp" width="46" height="46" alt="m." />
         </a>
         <nav aria-label={t('Principal', 'Main')}>
           {links.map((l) => (
@@ -75,6 +77,7 @@ export function Header() {
             {lang.toUpperCase()}
             <span className="flip">/ {lang === 'es' ? 'EN' : 'ES'}</span>
           </button>
+          <ThemeToggle />
           <a className="contact" href={href('contact')}>
             <Mail />
             {c.contact}
@@ -239,7 +242,8 @@ function Scene() {
 }
 
 export function Hero() {
-  const { c, t, href } = useSite()
+  const { c, t, href, blog } = useSite()
+  const [latest] = blog
   return (
     <div className="wrap hero">
       <div className="lead">
@@ -251,7 +255,10 @@ export function Hero() {
           <Art id="reader" />
           <span>
             <strong>{c.notes}</strong>
-            <small>{t('¿Qué es un AI harness?', 'What is an agent harness?')}</small>
+            <small>
+              <span>AI harness · </span>
+              {latest.minutes} min · <time dateTime={latest.published}>{postDate(latest, t)}</time>
+            </small>
           </span>
           <ArrowUpRight />
         </a>
@@ -260,7 +267,10 @@ export function Hero() {
           <span>
             <strong>Home Lab</strong>
             <small>
-              {t('Modelos, agentes y redes locales', 'Models, agents and local networks')}
+              <span>
+                {t('Modelos, agentes y redes locales', 'Models, agents and local networks')}
+              </span>
+              <span className="labShort">{t('IA y redes locales', 'AI and local networks')}</span>
             </small>
           </span>
           <ArrowUpRight />

@@ -346,7 +346,7 @@
   .accHero {
     grid-column: 1/-1;
   }
-  .accPanel:nth-child(4) {
+  .acc-overview .accPanel:nth-child(4) {
     grid-column: 1/-1;
     grid-row: 3;
   }
@@ -422,13 +422,13 @@
   .accMetrics svg {
     display: none;
   }
-  .accPanel:nth-child(4) {
+  .acc-overview .accPanel:nth-child(4) {
     order: 1;
   }
-  .accPanel:nth-child(3) {
+  .acc-overview .accPanel:nth-child(3) {
     order: 2;
   }
-  .accPanel:nth-child(5) {
+  .acc-overview .accPanel:nth-child(5) {
     order: 3;
   }
   .accFlow {
@@ -477,5 +477,416 @@
   }
   .accPanel > strong {
     font-size: 1.1em;
+  }
+}
+
+/* Expense trends */
+.accSpending {
+  gap: 5%;
+}
+.accComparison {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  margin-top: 1.1em;
+  font-size: 0.86em;
+}
+.accComparison b {
+  background: #ffffff22;
+  padding: 0.32em 0.62em;
+  border-radius: 2em;
+}
+.accWeeks {
+  display: flex;
+  justify-content: space-around;
+  height: 12.5em;
+  background: repeating-linear-gradient(to top, #ffffff20 0 1px, transparent 1px 25%);
+}
+.accWeek {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5em;
+  width: 23%;
+}
+.accWeek > div {
+  display: flex;
+  flex-direction: column;
+  width: 64%;
+  max-width: 3.6em;
+  border-radius: 0.65em 0.65em 0.14em 0.14em;
+  overflow: hidden;
+}
+.accWeek small {
+  padding-bottom: 0.55em;
+  color: #e9e9e9;
+}
+.accBreakdown {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 7%;
+}
+.accRing {
+  width: 48%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  mask: radial-gradient(closest-side, transparent 68%, black 69%);
+}
+.accBreakdown > div:last-child {
+  display: grid;
+  gap: 1.35em;
+  flex: 1;
+}
+.accBreakdown b {
+  display: block;
+  margin: 0.14em 0 0 0.9em;
+  font-size: 1.27em;
+}
+.accBreakdown small {
+  font-size: 0.64em;
+  color: var(--a-mute);
+}
+.accBreakdown i,
+.accExpenseRow small i {
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  margin-right: 0.4em;
+}
+.accDetailTitle,
+.accTicketActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4em;
+}
+.accDetailTitle button {
+  font-size: 0.76em;
+  padding: 0.65em 1em;
+  border-radius: 2em;
+  color: var(--a-main);
+  background: var(--a-soft);
+}
+.accExpenseRow {
+  padding-block: 0.78em;
+}
+.accExpenseRow > span {
+  flex: 1;
+}
+.accExpenseRow > small {
+  width: 22%;
+  font-size: 0.95em;
+}
+.accExpenseRow > b {
+  width: 14%;
+  text-align: right;
+}
+.accExpenseRow > i {
+  color: var(--a-ink);
+  background: var(--a-line);
+}
+
+/* Receipt and review */
+.acc-ticket {
+  grid-template-columns: 1fr 1.12fr;
+}
+.accScan > strong,
+.accSaved {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+.accScan > strong svg,
+.accSaved {
+  color: var(--a-main);
+}
+.accPhoto {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  margin-top: 0.5em;
+  padding: 2.2em 1.1em;
+  border-radius: 1em;
+  overflow: hidden;
+  background:
+    radial-gradient(circle, #fff2 0.065em, transparent 0.095em) center / 1.2em 1.2em,
+    var(--a-wave);
+  box-shadow: inset 0 0 0 1px #ffffff24;
+}
+.accPaper {
+  width: min(23em, 96%);
+  padding: 1.9em 1.8em;
+  box-shadow: 0 1.1em 2em #0006;
+  color: #242621;
+  text-align: center;
+  font: 400 0.9em/1.65 var(--mono);
+  transform: rotate(-4deg);
+  background: linear-gradient(155deg, #fffffc 10%, #ecece7 78%, #fff 98%);
+}
+.accPaper::before,
+.accPaper::after {
+  content: '';
+  position: absolute;
+  inset: -0.4em 0 auto;
+  height: 0.45em;
+  background:
+    linear-gradient(135deg, transparent 49%, #fffffc 50%) 0 / 0.8em 0.8em,
+    linear-gradient(225deg, transparent 49%, #fffffc 50%) 0 / 0.8em 0.8em;
+}
+.accPaper::after {
+  inset: auto 0 -0.4em;
+  transform: rotate(180deg);
+}
+.accPaper > b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38em;
+  font: 800 1.6em var(--sans);
+  letter-spacing: -0.04em;
+  margin-bottom: 0.45em;
+}
+.accPaper > span {
+  display: block;
+}
+.accPaper > div:not(.accBarcode) {
+  padding-block: 0.85em;
+  border-bottom: 1px dashed #555;
+}
+.accPaper > div:first-of-type {
+  margin-top: 0.9em;
+  border-top: 1px dashed #555;
+}
+.accPaper > div span,
+.accPaper > strong {
+  display: flex;
+  justify-content: space-between;
+}
+.accPaper > strong {
+  padding-top: 0.6em;
+  font-size: 1.17em;
+}
+.accBarcode {
+  margin: 1.3em auto 0;
+  width: 77%;
+  height: 2.4em;
+  background: repeating-linear-gradient(
+    90deg,
+    #111 0 2px,
+    transparent 2px 4px,
+    #111 4px 5px,
+    transparent 5px 6px,
+    #111 6px 9px,
+    transparent 9px 11px,
+    #111 11px 12px,
+    transparent 12px 15px,
+    #111 15px 17px,
+    transparent 17px 18px
+  );
+}
+.accReview {
+  padding: 1.6em 1.85em;
+}
+.accReview select {
+  margin-left: auto;
+  border: 1px solid var(--a-line);
+  border-radius: 0.75em;
+  background: var(--a-highlight);
+  padding: 0.6em;
+  font-weight: 650;
+}
+.accTicketTotal b {
+  font-size: 2em;
+  letter-spacing: -0.05em;
+}
+.accPrimary {
+  margin-top: 0.85em;
+  padding: 1em 0.82em;
+  justify-content: center;
+  border-radius: 1em;
+  background: var(--a-main);
+  color: white;
+}
+.accDark .accPrimary {
+  color: #062f1b;
+}
+.accPrimary:hover,
+.accDetailTitle button:hover {
+  filter: brightness(1.12);
+}
+.accReview > small {
+  color: var(--a-mute);
+  text-align: center;
+  margin-top: 1.1em;
+  line-height: 1.5;
+}
+.accRequest {
+  flex: 1;
+  border: 1px solid var(--a-line);
+  padding: 1em;
+  line-height: 1.5;
+  border-radius: 0.9em;
+  background: var(--a-line);
+  user-select: all;
+}
+
+@container accounting (max-width: 900px) {
+  .accSwitch button {
+    padding-inline: 0.8em;
+  }
+  .accRing {
+    width: 41%;
+  }
+  .accBreakdown b {
+    margin-left: 0;
+  }
+  .accSpending {
+    padding-inline: 1.4em;
+  }
+}
+@container accounting (max-width: 760px) {
+  .accNav {
+    justify-content: center;
+  }
+  .accSwitch {
+    flex-basis: 100%;
+    justify-content: space-between;
+  }
+  .accSwitch button {
+    flex: 1;
+  }
+  .acc-expenses .accPanel {
+    grid-column: 1/-1;
+  }
+  .accBreakdown,
+  .accBreakdown > div:last-child {
+    display: flex;
+    justify-content: space-evenly;
+    gap: 0.75em;
+  }
+  .accRing {
+    width: 6em;
+  }
+  .accReview select {
+    padding: 0.4em;
+  }
+  .accPaper {
+    padding-inline: 1em;
+  }
+}
+@container accounting (max-width: 625px) {
+  .acc-ticket {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .accSwitch button {
+    padding: 0.5em 0.15em;
+    font-size: 0.9em;
+    flex-direction: column;
+    gap: 0.3em;
+    border-radius: 1em;
+  }
+  .accSwitch {
+    border-radius: 1.2em;
+  }
+  .accReview .accRow {
+    padding-block: 1em;
+  }
+  .accPhoto {
+    padding: 1.7em 1em;
+  }
+  .accPaper {
+    font-size: 0.82em;
+  }
+}
+@container accounting (max-width: 495px) {
+  .accNav strong {
+    margin-right: auto;
+  }
+  .accSwitch button {
+    font-size: clamp(10px, 3.03cqi, 12px);
+    flex: auto;
+  }
+  .accSpending {
+    grid-template-columns: 1fr;
+    gap: 1em;
+  }
+  .accComparison {
+    margin-top: 0.6em;
+  }
+  .accExpenseRow > small:first-of-type {
+    display: none;
+  }
+  .accExpenseRow > b {
+    width: auto;
+  }
+  .accDetailTitle button {
+    padding: 0.7em;
+  }
+  .accBreakdown,
+  .accBreakdown > div:last-child {
+    gap: 0.4em;
+  }
+  .accRing {
+    width: 22%;
+  }
+  .accBreakdown b {
+    font-size: 1.07em;
+  }
+  .accBreakdown small {
+    display: block;
+  }
+}
+@container accounting (max-width: 333px) {
+  .accSwitch button {
+    flex-basis: 45%;
+    font-size: 0.91em;
+  }
+  .accSwitch {
+    flex-wrap: wrap;
+  }
+  .accDetailTitle button svg {
+    display: none;
+  }
+  .accReview select {
+    max-width: 42%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .accWeek > div {
+    transform-origin: bottom;
+    animation: accRise 0.48s cubic-bezier(0.25, 0.65, 0.3, 1) backwards;
+  }
+  .accScan .accPaper {
+    animation: accSlip 0.42s ease-out backwards;
+  }
+  .accReview,
+  .accRing,
+  .acc-expenses .accLedger {
+    animation: accFade 0.35s ease-out backwards;
+  }
+  .accShell button {
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      filter 0.2s;
+  }
+  @keyframes accRise {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes accSlip {
+    from {
+      transform: translateY(-1em) rotate(1deg);
+      opacity: 0.3;
+    }
+  }
+  @keyframes accFade {
+    from {
+      opacity: 0.3;
+    }
   }
 }

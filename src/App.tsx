@@ -12,6 +12,7 @@ import './readers.css'
 import './pages/pages.css'
 import './projects.css'
 import './motion.css'
+import './theme.css'
 
 export function App({ url }: { url: URL }) {
   const { t, c, lang, work, blog, page, project, post, title } = route(url)
@@ -55,7 +56,7 @@ export function App({ url }: { url: URL }) {
         seen.observe(node)
     }
     const selector =
-      '.showGrid .projectTile, main > section:not(.projects), .stats, .caseBody > section, .caseSteps, .caseBody > figure, .labPage > section, .pipeline, .caseBody > .pisa'
+      '.showGrid .projectTile, main > section:not(.projects), .stats, .caseBody > section, .caseSteps, .caseBody > figure, .labPage > section, .mi-pipeline, .cq-flow, .caseBody > .pisa'
     document.querySelectorAll(selector).forEach(watch)
     return () => seen.disconnect()
   }, [page])
@@ -76,7 +77,8 @@ export function App({ url }: { url: URL }) {
             ) : (
               <div className="end">
                 <a href={href('home')}>
-                  <span>← </span>Mario Ibarra
+                  <span>← </span>
+                  {t('Mario Ibarra Gómez', 'Mario Ibarra Gomez')}
                 </a>
                 <a href={href('projects')}>{c.projects} →</a>
               </div>

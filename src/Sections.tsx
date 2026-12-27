@@ -3,6 +3,7 @@ import { Mail, Copy, Check, ArrowRight, ArrowUp } from 'lucide-react'
 import { useSite } from './store'
 import { Art, Social } from './hero'
 import { Projects } from './components/Projects'
+import { JarnesLink } from './components/JarnesLink'
 import { mail } from './content'
 import { Stack, Bio } from './components/Profile'
 import { Pipeline } from './components/Pipeline'
@@ -43,7 +44,7 @@ export function BlogPreview() {
 }
 
 export function Services() {
-  const { c, href } = useSite()
+  const { c, href, t } = useSite()
   return (
     <section id="services">
       <div className="projectHeading">
@@ -58,7 +59,15 @@ export function Services() {
           <article key={i}>
             <Art id={['chat', 'key', 'folder'][i]} />
             <h3>{item.name}</h3>
-            <p>{item.body}</p>
+            <p>
+              {i === 0 && (
+                <>
+                  {t('En ', 'At ')}
+                  <JarnesLink />
+                </>
+              )}
+              {item.body}
+            </p>
           </article>
         ))}
       </div>
@@ -127,7 +136,7 @@ export function Footer() {
         </div>
       </footer>
       <div className="end">
-        <a href={href('#home')}>Mario Ibarra</a>
+        <a href={href('#home')}>{t('Mario Ibarra Gómez', 'Mario Ibarra Gomez')}</a>
         <a href="#home">
           {t('Volver arriba', 'Back to top')} <ArrowUp />
         </a>

@@ -27,7 +27,7 @@ export function render(path: string, live: boolean) {
   const author = {
     '@type': 'Person',
     '@id': baseURL + '/#mario',
-    name: 'Mario Ibarra Gómez',
+    name: lang === 'es' ? 'Mario Ibarra Gómez' : 'Mario Ibarra Gomez',
     alternateName: 'Mario Ibarra',
     url: baseURL + '/',
     email: mail,
@@ -63,6 +63,9 @@ export function render(path: string, live: boolean) {
                     : 'WebPage',
         name: title,
         headline: post?.title,
+        datePublished: post?.published,
+        dateModified: post?.published,
+        timeRequired: post ? 'PT' + post.minutes + 'M' : undefined,
         url: canonical,
         description,
         inLanguage: lang === 'en' ? 'en' : 'es-MX',
@@ -97,7 +100,7 @@ export function render(path: string, live: boolean) {
   </script>`
       : ''
   const head = `${earlyLanguage}<title>${escape(title)}</title>
-    <meta name="author" content="Mario Ibarra Gómez"/>
+    <meta name="author" content="${author.name}"/>
     <meta name="description" content="${escape(description)}"/>
     <meta name="robots" content="${live ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'}"/>
     <link rel="canonical" href="${canonical}"/>
@@ -105,6 +108,7 @@ export function render(path: string, live: boolean) {
     <link rel="alternate" hreflang="en" href="${alt('en')}"/>
     <link rel="alternate" hreflang="x-default" href="${alt('es')}"/>
     <meta property="og:type" content="${post ? 'article' : 'website'}"/>
+    ${post ? '<meta property="article:published_time" content="' + post.published + '"/>' : ''}
     <meta property="og:image:alt" content="${escape(title)}"/>
     <meta property="og:title" content="${escape(title)}"/>
     <meta property="og:site_name" content="Mario Ibarra"/>

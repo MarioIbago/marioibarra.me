@@ -127,7 +127,7 @@ function TechIcon({ name }: { name: string }) {
   const [Logo, color] = Object.hasOwn(tools, name)
     ? tools[name as keyof typeof tools]
     : ([Code2, '#545e73'] as const)
-  return <Logo aria-hidden="true" style={{ color }} />
+  return <Logo aria-hidden="true" style={{ color, '--brand': color } as React.CSSProperties} />
 }
 export function TechTags({ tech }: { tech: readonly string[] }) {
   return (

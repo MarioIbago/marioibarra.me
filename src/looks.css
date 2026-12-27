@@ -3,13 +3,6 @@
   --shadow: 0 6px 22px #18265b0c, 0 2px 6px #1a236007;
   --hair: #e2e5ef;
 }
-.logo {
-  font: 950 italic 2.5rem/1 var(--sans);
-  letter-spacing: -0.088em;
-  color: var(--accent);
-  transform: skew(-9deg);
-  padding-right: 5px;
-}
 .contact {
   background: var(--accent);
   color: white;
@@ -254,6 +247,9 @@
   font: 800 clamp(1.4rem, 2.2vw, 2rem) / 1.1 var(--display);
   letter-spacing: -0.056em;
 }
+.shortcuts .labShort {
+  display: none;
+}
 .shortcuts small {
   display: block;
   margin-top: 6px;
@@ -303,9 +299,6 @@
   }
 }
 @media (max-width: 780px) {
-  .logo {
-    font-size: 2.12rem;
-  }
   .site {
     --r: 19px;
   }
@@ -410,8 +403,16 @@
     font-size: clamp(1.05rem, 4.6vw, 1.4rem);
   }
   .shortcuts small {
+    font-size: clamp(0.75rem, 3.27vw, 0.88rem);
+    margin-top: 4px;
+  }
+  .shortcuts small > span {
     display: none;
   }
+  .shortcuts small .labShort {
+    display: inline;
+  }
+
   .shortcuts svg {
     width: 17px;
     height: 17px;

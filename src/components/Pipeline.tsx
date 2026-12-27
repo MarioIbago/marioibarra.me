@@ -2,17 +2,13 @@ import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
-  BookOpen,
   Check,
-  CircleCheck,
   ClipboardCheck,
   ContactRound,
-  MessageCircle,
   MousePointer2,
   Pause,
   Play,
   RotateCcw,
-  SquarePen,
 } from 'lucide-react'
 import { useSite } from '../store'
 import { Art } from '../hero'
@@ -43,94 +39,50 @@ function Excel() {
   )
 }
 
-function scenario(t: Translate, school: boolean) {
-  return school
-    ? {
-        title: t('Del error al siguiente ejercicio', 'From a mistake to the next problem'),
-        hub: t('Orquestador de Cuantly', 'Cuantly orchestrator'),
-        input: '2x + 3 = 11   →   x = 7',
-        agents: [
-          {
-            area: t('Diagnóstico', 'Diagnosis'),
-            app: t('Pizarra', 'Board'),
-            Icon: SquarePen,
-            value: '2x = 14',
-            summary: t(
-              'Mía detecta el primer error. El alumno sumó 3 en vez de restar. El orquestador le pasa ese paso a Leo.',
-              'Mia spots the first error. The student added 3 instead of subtracting it. The orchestrator sends that step to Leo.',
-            ),
-          },
-          {
-            area: t('Tutoría', 'Tutoring'),
-            app: t('Chat IA', 'AI chat'),
-            Icon: MessageCircle,
-            value: t('Restar 3', 'Subtract 3'),
-            summary: t(
-              'Leo pregunta cómo eliminar el 3 de ambos lados. El alumno corrige su respuesta a x = 4 y Sam recibe la habilidad que toca reforzar.',
-              'Leo asks how to remove the 3 from both sides. The student corrects the answer to x = 4 and Sam gets the skill to practice.',
-            ),
-          },
-          {
-            area: t('Práctica', 'Practice'),
-            app: t('Banco', 'Library'),
-            Icon: BookOpen,
-            value: '3x + 5 = 20',
-            summary: t(
-              'Sam elige otro ejercicio del banco para probar el mismo paso. Esta vez pide solo la primera línea.',
-              'Sam picks a new problem that tests the same skill. This time, the student only needs to write the first line.',
-            ),
-          },
-        ],
-        output: t('Primer paso correcto', 'Correct first step'),
-        result: '3x = 15',
-        close: t(
-          'El alumno restó 5 en ambos lados. Cuantly registra el avance y le propone resolver el resto por su cuenta.',
-          'The student subtracted 5 from both sides. Cuantly records the progress and asks them to finish independently.',
+function scenario(t: Translate) {
+  return {
+    title: t('Del correo a la cotización', 'From email to quote'),
+    hub: t('Orquestador de IA', 'AI orchestrator'),
+    input: t('“¿Me cotizas 48 cajas?”', '“Could I get a quote for 48 boxes?”'),
+    agents: [
+      {
+        area: t('Ventas', 'Sales'),
+        app: 'Gmail',
+        Icon: Gmail,
+        value: t('48 cajas', '48 boxes'),
+        summary: t(
+          'Mía lee el correo y extrae el pedido. El orquestador le pide a Leo que confirme si hay 48 cajas.',
+          'Mia reads the email and extracts the order. The orchestrator asks Leo to check if 48 boxes are available.',
         ),
-      }
-    : {
-        title: t('Del correo a la cotización', 'From email to quote'),
-        hub: t('Orquestador de IA', 'AI orchestrator'),
-        input: t('“¿Me cotizas 48 cajas?”', '“Could I get a quote for 48 boxes?”'),
-        agents: [
-          {
-            area: t('Ventas', 'Sales'),
-            app: 'Gmail',
-            Icon: Gmail,
-            value: t('48 cajas', '48 boxes'),
-            summary: t(
-              'Mía lee el correo y extrae el pedido. El orquestador le pide a Leo que confirme si hay 48 cajas.',
-              'Mia reads the email and extracts the order. The orchestrator asks Leo to check if 48 boxes are available.',
-            ),
-          },
-          {
-            area: t('Almacén', 'Inventory'),
-            app: 'Excel',
-            Icon: Excel,
-            value: t('60 en stock', '60 in stock'),
-            summary: t(
-              'Leo consulta el inventario en Excel. Hay 60 cajas, así que el orquestador pasa el pedido completo a Sam.',
-              'Leo checks the inventory in Excel. There are 60 boxes, so the orchestrator sends the full request to Sam.',
-            ),
-          },
-          {
-            area: t('Costos', 'Pricing'),
-            app: 'CRM',
-            Icon: ContactRound,
-            value: t('$25 c/u', '$25 each'),
-            summary: t(
-              'Sam consulta el precio acordado en el CRM. Multiplica 48 cajas por $25 y devuelve el cálculo al orquestador.',
-              'Sam finds the agreed price in the CRM, multiplies 48 boxes by $25 and sends the calculation back to the orchestrator.',
-            ),
-          },
-        ],
-        output: t('Borrador para revisión', 'Draft for review'),
-        result: '$1,200 MXN',
-        close: t(
-          'El orquestador reúne el pedido, las existencias y el precio. Ventas revisa la cotización y decide si la envía.',
-          'The orchestrator combines the order, stock check and price. Sales reviews the quote and decides whether to send it.',
+      },
+      {
+        area: t('Almacén', 'Inventory'),
+        app: 'Excel',
+        Icon: Excel,
+        value: t('60 en stock', '60 in stock'),
+        summary: t(
+          'Leo consulta el inventario en Excel. Hay 60 cajas, así que el orquestador pasa el pedido completo a Sam.',
+          'Leo checks the inventory in Excel. There are 60 boxes, so the orchestrator sends the full request to Sam.',
         ),
-      }
+      },
+      {
+        area: t('Costos', 'Pricing'),
+        app: 'CRM',
+        Icon: ContactRound,
+        value: t('$25 c/u', '$25 each'),
+        summary: t(
+          'Sam consulta el precio acordado en el CRM. Multiplica 48 cajas por $25 y devuelve el cálculo al orquestador.',
+          'Sam finds the agreed price in the CRM, multiplies 48 boxes by $25 and sends the calculation back to the orchestrator.',
+        ),
+      },
+    ],
+    output: t('Borrador para revisión', 'Draft for review'),
+    result: '$1,200 MXN',
+    close: t(
+      'El orquestador reúne el pedido, las existencias y el precio. Ventas revisa la cotización y decide si la envía.',
+      'The orchestrator combines the order, stock check and price. Sales reviews the quote and decides whether to send it.',
+    ),
+  }
 }
 
 const branches = [
@@ -168,62 +120,137 @@ function Routes({ step, returning = false }: { step: number; returning?: boolean
   )
 }
 
-export function Pipeline({ school = false }: { school?: boolean }) {
-  const { t } = useSite()
-  const demo = scenario(t, school)
-  const [step, setStep] = useState(0)
-  const [playing, setPlaying] = useState(false)
-  const [inView, setInView] = useState(false)
+// Pausing by hand sticks across visits in this tab. Scrolling away only stops the clock.
+export function useDemoPlayback(id: string, count: number, duration: number) {
+  const key = 'marioibarra.demo.' + id
   const panel = useRef<HTMLDivElement>(null)
-  const done = step === demo.agents.length
-  const active = playing && inView
-  const names = [t('Mía', 'Mia'), 'Leo', 'Sam']
+  const [frame, setFrame] = useState({ step: 0, tick: 0 })
+  const [playing, setPlaying] = useState(true)
+  const [visible, setVisible] = useState(false)
+  const [inView, setInView] = useState(false)
+  const remaining = useRef(duration)
+  const active = playing && visible && inView
 
   useEffect(() => {
-    const element = panel.current
-    if (!element) return
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= 0.25),
-      {
-        threshold: 0.25,
-      },
-    )
-    observer.observe(element)
     const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setPlaying(!media.matches)
-    function onMotion() {
-      if (media.matches) setPlaying(false)
+    function restore() {
+      let saved: string | null = null
+      try {
+        saved = sessionStorage.getItem(key)
+      } catch {
+        // Playback also works with browser storage disabled.
+      }
+      const step = Number(saved)
+      const paused = saved !== null && Number.isInteger(step) && step >= 0 && step < count
+      if (paused) setFrame({ step, tick: 0 })
+      setPlaying(!paused && !media.matches)
     }
-    media.addEventListener('change', onMotion)
+    function visibility() {
+      setVisible(!document.hidden)
+    }
+    function onReturn(event: PageTransitionEvent) {
+      if (event.persisted) restore()
+    }
+    restore()
+    visibility()
+    media.addEventListener('change', restore)
+    document.addEventListener('visibilitychange', visibility)
+    window.addEventListener('pageshow', onReturn)
+    const observer =
+      'IntersectionObserver' in window
+        ? new IntersectionObserver(
+            ([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= 0.25),
+            { threshold: 0.25 },
+          )
+        : null
+    if (observer && panel.current) observer.observe(panel.current)
+    else setInView(true)
     return () => {
-      observer.disconnect()
-      media.removeEventListener('change', onMotion)
+      observer?.disconnect()
+      media.removeEventListener('change', restore)
+      document.removeEventListener('visibilitychange', visibility)
+      window.removeEventListener('pageshow', onReturn)
     }
-  }, [])
+  }, [key, count])
 
   useEffect(() => {
-    if (!active || done) return
-    const timer = window.setTimeout(() => setStep((s) => s + 1), 6000)
-    return () => window.clearTimeout(timer)
-  }, [step, active, done])
+    remaining.current = duration
+  }, [frame, duration])
 
+  useEffect(() => {
+    if (!active) return
+    const start = performance.now()
+    const timer = window.setTimeout(() => {
+      setFrame({ step: (frame.step + 1) % count, tick: frame.tick + 1 })
+    }, remaining.current)
+    return () => {
+      window.clearTimeout(timer)
+      remaining.current = Math.max(0, remaining.current - (performance.now() - start))
+    }
+  }, [active, frame, count])
+
+  function playback(run: boolean, toStep?: number) {
+    if (toStep !== undefined) setFrame({ step: toStep, tick: frame.tick + 1 })
+    setPlaying(run)
+    try {
+      if (run) sessionStorage.removeItem(key)
+      else sessionStorage.setItem(key, String(toStep ?? frame.step))
+    } catch {
+      // Keep the in-memory choice.
+    }
+  }
+  return { panel, playing, active, ...frame, duration, playback }
+}
+
+// A replay can start on the same step, so restart the indicator on each new frame.
+export function DemoProgress({ active, tick, duration }: ReturnType<typeof useDemoPlayback>) {
+  return (
+    <span
+      key={tick}
+      aria-hidden="true"
+      className="demo-elapsed"
+      style={{
+        animationDuration: duration + 'ms',
+        animationPlayState: active ? 'running' : 'paused',
+      }}
+    />
+  )
+}
+
+export function DemoButtons({ playing, playback }: ReturnType<typeof useDemoPlayback>) {
+  const { t } = useSite()
+  const label = playing ? t('Pausar', 'Pause') : t('Reproducir', 'Play')
+  const replay = t('Repetir', 'Replay')
+  const Icon = playing ? Pause : Play
+  return (
+    <>
+      <button
+        type="button"
+        className="demo-play"
+        title={label}
+        aria-label={label}
+        onClick={() => playback(!playing)}
+      >
+        <Icon aria-hidden="true" />
+        <b>{label}</b>
+      </button>
+      <button type="button" title={replay} aria-label={replay} onClick={() => playback(true, 0)}>
+        <RotateCcw aria-hidden="true" />
+      </button>
+    </>
+  )
+}
+
+export function Pipeline() {
+  const { t } = useSite()
+  const demo = scenario(t)
+  const player = useDemoPlayback('jarnes', demo.agents.length + 1, 6000)
+  const { step, panel, active, playback } = player
+  const done = step === demo.agents.length
+  const names = [t('Mía', 'Mia'), 'Leo', 'Sam']
   function jump(index: number) {
-    setStep(index)
-    setPlaying(false)
+    playback(false, index)
   }
-  function playback() {
-    if (done) {
-      setStep(0)
-      setPlaying(true)
-    } else setPlaying(!playing)
-  }
-  const PlayIcon = done ? RotateCcw : playing ? Pause : Play
-  const label = done
-    ? t('Repetir', 'Replay')
-    : playing
-      ? t('Pausar', 'Pause')
-      : t('Reproducir', 'Play')
-  const Outcome = school ? CircleCheck : ClipboardCheck
   return (
     <div
       className="mi-pipeline"
@@ -234,11 +261,11 @@ export function Pipeline({ school = false }: { school?: boolean }) {
     >
       <div className="pipe-head">
         <strong>{demo.title}</strong>
-        <span>Demo · {school ? 'Cuantly' : 'Jarnes'}</span>
+        <span>Demo · Jarnes</span>
       </div>
       <div className="pipe-board">
         <div className="pipe-hub">
-          <Art id={school ? 'reader' : 'mac'} />
+          <Art id="mac" />
           <div>
             <strong>{demo.hub}</strong>
             <span>{demo.input}</span>
@@ -248,7 +275,12 @@ export function Pipeline({ school = false }: { school?: boolean }) {
         <div className="pipe-agents">
           {demo.agents.map(({ area, app, value, Icon }, i) => (
             <div key={i} className={'pipe-slot pipe-tone-' + i}>
-              <button className="pipe-worker" aria-pressed={i === step} onClick={() => jump(i)}>
+              <button
+                type="button"
+                className="pipe-worker"
+                aria-pressed={i === step}
+                onClick={() => jump(i)}
+              >
                 <strong>{area}</strong>
                 <span className="pipe-tool">
                   <Icon />
@@ -267,37 +299,38 @@ export function Pipeline({ school = false }: { school?: boolean }) {
           ))}
         </div>
         <Routes step={step} returning />
-        <button className="pipe-out" onClick={() => jump(3)} aria-pressed={done}>
-          <Outcome aria-hidden="true" />
+        <button type="button" className="pipe-out" onClick={() => jump(3)} aria-pressed={done}>
+          <ClipboardCheck aria-hidden="true" />
           {demo.output}
           {done && <b>{demo.result}</b>}
         </button>
       </div>
       <div className="pipe-player">
         <div className="pipe-progress" aria-hidden="true">
-          {demo.agents.map((entry, i) => (
-            <i key={entry.area} data-lit={step >= i} />
+          {[...demo.agents, demo.output].map((_, i) => (
+            <i key={i} data-lit={step >= i}>
+              {step === i && <DemoProgress {...player} />}
+            </i>
           ))}
-          <i data-lit={done} />
         </div>
         <span className="pipe-explainer" aria-live={active ? 'off' : 'polite'} aria-atomic="true">
           {done ? demo.close : demo.agents[step].summary}
         </span>
-        <div className="pipe-controls">
+        <div className="pipe-controls demo-controls">
           <span>
             {t('Paso', 'Step')} {step + 1} / 4
           </span>
           <button
+            type="button"
             aria-label={t('Paso anterior', 'Previous step')}
             disabled={step === 0}
             onClick={() => jump(step - 1)}
           >
             <ArrowLeft />
           </button>
-          <button className="pipe-play" aria-label={label} title={label} onClick={playback}>
-            <PlayIcon />
-          </button>
+          <DemoButtons {...player} />
           <button
+            type="button"
             aria-label={t('Siguiente paso', 'Next step')}
             disabled={done}
             onClick={() => jump(step + 1)}

@@ -50,8 +50,8 @@ export function route(url: URL) {
       'Seven projects by Mario Ibarra spanning math, finance, education and automation. Browse each product and see how it works.',
     ),
     blog: t(
-      'Qué es un AI harness y cómo conecto herramientas, agentes y modelos de lenguaje en mi Home Lab. Un ejemplo interactivo y tres papers.',
-      'How an agent harness routes tasks and verifies model output in my Home Lab. An interactive example and three research papers.',
+      'Qué es un AI harness y cómo puede detectar facturas duplicadas. Un caso interactivo de contabilidad y tres estudios sobre agentes de IA.',
+      'How an AI harness detects duplicate invoices. An interactive accounting example with three research papers on AI agents.',
     ),
     lab: t(
       'Mi intranet, el entorno de staging con Cloudflare Tunnel, la orquestación de agentes y la evaluación local de Cuantly en problemas del AIME.',

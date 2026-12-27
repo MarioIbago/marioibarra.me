@@ -46,8 +46,28 @@ for (const url of paths) {
     page,
     /larp(?:er|ing)|UDEM|Universidad de Monterrey|buscar-apuntes|Blog y código|Blog &amp; code/i,
   )
-  assert.ok(page.includes('name="author" content="Mario Ibarra Gómez"'))
-  assert.ok(!page.split('<body>')[1].includes('Mario Ibarra Gómez'))
+  const full = url.pathname.startsWith('/en/') ? 'Mario Ibarra Gomez' : 'Mario Ibarra Gómez'
+  assert.ok(page.includes('name="author" content="' + full + '"'))
+  const body = page.split('<body>')[1]
+  assert.equal(body.split(full).length - 1, url.pathname.endsWith('/blog/ai-harness/') ? 2 : 1)
+  assert.ok(page.includes('class="themeSwitch"'))
+  assert.ok(body.includes('src="/m.webp"'))
+  const themeInit = page.match(/<script id="theme-init">([\s\S]*?)<\/script>/)?.[1]
+  assert.ok(themeInit)
+  for (const [system, stored, expected] of [
+    [false, null, 'light'],
+    [true, null, 'dark'],
+    [false, 'dark', 'dark'],
+    [true, 'light', 'light'],
+  ]) {
+    const dataset = {}
+    runInNewContext(themeInit, {
+      document: { documentElement: { dataset }, querySelector: () => ({}) },
+      localStorage: { getItem: () => stored },
+      matchMedia: () => ({ matches: system }),
+    })
+    assert.equal(dataset.theme, expected)
+  }
   const title = page.match(/<title>(.*?)<\/title>/)?.[1]
   assert.ok(title && !titles.has(title + url.pathname.startsWith('/en/')), url.href)
   titles.add(title + url.pathname.startsWith('/en/'))
@@ -87,7 +107,9 @@ assert.ok(read('index.html').includes('logoloop'))
 assert.ok(!existsSync('dist/mi.svg'))
 assert.ok(read('servicios/index.html').includes('Orquestador de IA'))
 assert.ok(!read('lab/index.html').includes('accounting'))
-assert.ok(read('proyectos/billqo/index.html').includes('Datos de ejemplo'))
+assert.doesNotMatch(read('proyectos/billqo/index.html'), /datos (de ejemplo|ficticios)/i)
+assert.ok(read('index.html').includes('class="jarnesLink" href="https://www.jarnes.mx/"'))
+assert.ok(read('proyectos/billqo/index.html').includes('Subir ticket'))
 assert.ok(read('sobre-mi/index.html').includes('matemáticas discretas'))
 assert.ok(read('contacto/index.html').includes('https://mx.linkedin.com/in/marioibarrag'))
 assert.ok(!existsSync('dist/looks'))
@@ -140,6 +162,15 @@ for (const [root, grid] of [
   assert.ok(read(grid + 'competition/index.html').includes('https://competition.cuantly.com/'))
   assert.ok(read(grid + 'cuantly/index.html').includes('src="/media/cuantly.mp4"'))
   assert.ok(read(grid + 'cuantly/index.html').includes('preload="none"'))
+  const product = read(grid + 'cuantly/index.html')
+  assert.match(product, /controlslist="nodownload"/i)
+  assert.ok(product.includes('class="cq-flow"') && !product.includes('class="mi-pipeline"'))
+  const article = read(root + 'blog/ai-harness/index.html')
+  assert.ok(article.includes('class="invoiceDemo"'))
+  assert.ok(
+    article.includes('"datePublished":"2026-12-26"') && article.includes('"timeRequired":"PT2M"'),
+  )
+  assert.ok(article.includes('dateTime="2026-12-26"') || article.includes('datetime="2026-12-26"'))
   for (const icon of marks) {
     const id = icon.split('.')[0]
     const detail = read(grid + id + '/index.html')

@@ -1,0 +1,302 @@
+.cq-flow {
+  --cq-fg: #162d3b;
+  --cq-secondary: #415963;
+  --cq-paper: #fff;
+  --cq-tint: #e7f7ed;
+  --cq-grid: #178a5c12;
+  --cq-error: #b12442;
+  --control-fg: #fff;
+  --control-color: #05603f;
+  --control-line: #c4ddcf;
+  container: lesson / inline-size;
+  margin-block: 36px;
+  border: 1px solid var(--control-line);
+  border-radius: 15px;
+  color: var(--cq-fg);
+  background: var(--cq-paper);
+  letter-spacing: -0.023em;
+}
+html[data-theme='dark'] .cq-flow {
+  --cq-fg: #ebf7f1;
+  --cq-secondary: #bdd2cd;
+  --cq-paper: #151f22;
+  --cq-tint: #143b32;
+  --cq-grid: #6edaaa18;
+  --cq-error: #ff94ac;
+  --control-fg: #102b26;
+  --control-color: #85e8ba;
+  --control-line: #38544f;
+}
+.cq-heading,
+.cq-stages button,
+.cq-log dt {
+  display: flex;
+  align-items: center;
+}
+.cq-heading {
+  padding: clamp(15px, 3cqw, 29px) 4cqw 0;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cq-heading strong {
+  flex: 1;
+  font-size: clamp(1.2rem, 2.9cqw, 1.65rem);
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+}
+.cq-heading button {
+  border-radius: 10px;
+}
+.cq-flow .cq-intro {
+  color: var(--cq-secondary);
+  margin: 12px 4cqw 22px;
+  max-width: 78ch;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.cq-stages {
+  border-block: 1px solid var(--control-line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cq-stages button {
+  position: relative;
+  justify-content: center;
+  gap: 10px;
+  padding-block: 15px;
+  color: var(--cq-secondary);
+  font-weight: 680;
+  font-size: clamp(0.82rem, 2.3cqw, 1rem);
+}
+.cq-stages button span:first-child {
+  font:
+    400 0.78em 'Press Start 2P',
+    var(--mono);
+}
+.cq-stages button:hover,
+.cq-stages button[aria-pressed='true'] {
+  color: var(--control-color);
+  background: var(--cq-tint);
+}
+.cq-stages button[aria-pressed='true'] {
+  box-shadow: inset 0 -3px var(--control-color);
+}
+.cq-stages button:focus-visible {
+  outline-offset: -4px;
+}
+.cq-session {
+  display: grid;
+  grid-template-columns: 0.96fr 1.04fr;
+  align-items: stretch;
+  gap: 4cqw;
+  padding: 3.5cqw 4cqw;
+}
+.cq-page {
+  --highlight: var(--control-color);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  place-items: center;
+  text-align: center;
+  border: 1px solid var(--control-line);
+  border-radius: 8px;
+  padding: 22px 5%;
+  gap: 16px;
+  background:
+    linear-gradient(to right, var(--cq-grid) 1px, transparent 1px) center / 20px 20px,
+    linear-gradient(var(--cq-grid) 1px, transparent 1px) center / 20px 20px,
+    color-mix(in srgb, var(--cq-tint) 27%, var(--cq-paper));
+  box-shadow:
+    0 4px var(--cq-tint),
+    0 5px var(--control-line);
+}
+.cq-page[data-error='true'] {
+  --highlight: var(--cq-error);
+}
+.cq-page strong {
+  display: grid;
+  align-items: center;
+  min-height: 2.7em;
+  text-wrap: balance;
+  line-height: 1.35;
+}
+.cq-math {
+  display: grid;
+  justify-items: center;
+  gap: 0.38em;
+  font:
+    500 clamp(1.45rem, 3.6cqw, 2.2rem) / 1.35 Georgia,
+    serif;
+  letter-spacing: 0.01em;
+  font-variant-numeric: lining-nums;
+}
+.cq-math em {
+  color: var(--highlight);
+  background: color-mix(in srgb, var(--highlight) 13%, transparent);
+  padding: 0 0.15em;
+  border-radius: 4px;
+  font-style: normal;
+}
+.cq-math b {
+  position: relative;
+  font-weight: 500;
+}
+.cq-math svg {
+  position: absolute;
+  top: 0.25em;
+  left: calc(100% + 0.24em);
+  width: 0.85em;
+  height: 0.85em;
+  color: var(--highlight);
+  stroke-width: 2.5;
+}
+.cq-page small {
+  color: var(--highlight);
+  font-size: 0.93rem;
+  font-weight: 730;
+}
+.cq-log {
+  display: grid;
+  align-content: center;
+  margin: 0;
+}
+.cq-log > div {
+  position: relative;
+  padding-left: 48px;
+}
+.cq-log > div + div {
+  margin-top: 22px;
+}
+.cq-log > div:not(:last-child)::before {
+  position: absolute;
+  content: '';
+  top: 35px;
+  bottom: -23px;
+  left: 17px;
+  border-left: 2px dotted var(--control-line);
+}
+.cq-log dt {
+  min-height: 33px;
+  font-size: 1.04rem;
+  font-weight: 740;
+}
+.cq-log svg {
+  position: absolute;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  color: var(--control-color);
+  padding: 7px;
+  border-radius: 10px;
+  background: var(--cq-tint);
+}
+.cq-log dd {
+  margin: 2px 0 0;
+  min-height: 2.8em;
+  color: var(--cq-secondary);
+  font-size: 0.97rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+@container lesson (max-width: 800px) {
+  .cq-log dd {
+    min-height: 4.2em;
+  }
+}
+@container lesson (max-width: 650px) {
+  .cq-session {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 18px 4cqw;
+  }
+  .cq-page {
+    padding-block: 14px;
+    gap: 10px;
+  }
+  .cq-math {
+    gap: 0.16em;
+    font-size: 1.55rem;
+  }
+  .cq-log > div + div {
+    margin-top: 12px;
+  }
+  .cq-log dd {
+    min-height: 2.8em;
+  }
+}
+@container lesson (max-width: 540px) {
+  .cq-heading .demo-play {
+    width: 40px;
+  }
+  .cq-heading .demo-play b {
+    display: none;
+  }
+  .cq-flow .cq-intro {
+    font-size: 0.93rem;
+    margin-bottom: 16px;
+  }
+  .cq-stages button {
+    flex-direction: column;
+    padding-block: 12px;
+    gap: 6px;
+  }
+  .cq-log dt {
+    font-size: 0.97rem;
+  }
+  .cq-log dd {
+    font-size: 0.92rem;
+    min-height: 4.2em;
+  }
+}
+@container lesson (max-width: 375px) {
+  .cq-heading img {
+    display: none;
+  }
+  .cq-heading strong {
+    font-size: 1.05rem;
+  }
+  .cq-stages button {
+    font-size: 0.75rem;
+  }
+}
+@container lesson (max-width: 290px) {
+  .cq-log dd {
+    min-height: 5.6em;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cq-stages button[aria-pressed='true'] {
+    box-shadow: inset 0 -3px color-mix(in srgb, var(--control-color) 25%, transparent);
+  }
+  .cq-flow[data-running='true'] .cq-math > * {
+    animation: cq-write 0.48s ease-out both;
+  }
+  .cq-flow[data-running='true'] .cq-math > :nth-child(2) {
+    animation-delay: 0.55s;
+  }
+  .cq-flow[data-running='true'] .cq-math > b {
+    animation-delay: 1.2s;
+  }
+  .cq-flow[data-running='true'] .cq-log dd {
+    animation: cq-note 0.42s ease-out both;
+  }
+  .cq-flow[data-running='true'] .cq-log > :nth-child(2) dd {
+    animation-delay: 0.5s;
+  }
+  .cq-flow[data-running='true'] .cq-log > :last-child dd {
+    animation-delay: 1s;
+  }
+  @keyframes cq-write {
+    from {
+      clip-path: inset(0 110% 0 0);
+    }
+    to {
+      clip-path: inset(0 -60% 0 0);
+    }
+  }
+  @keyframes cq-note {
+    from {
+      opacity: 0.45;
+      transform: translateY(4px);
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, Mail, ArrowRight } from 'lucide-react'
 import { useSite } from '../store'
 import { mail, type Post, type Project } from '../content'
 import { Projects } from '../components/Projects'
+import { JarnesLink } from '../components/JarnesLink'
 import { Services, CopyEmail } from '../Sections'
 import { HarnessArticle } from '../components/HarnessArticle'
 import { ProjectCase } from './ProjectCase'
@@ -94,14 +95,16 @@ export function PortfolioPage({ project, post }: { project?: Project; post?: Pos
         <div className="inside">
           <div className="pageIntro">
             <div>
-              <span>Jarnes</span>
+              <span>
+                <JarnesLink />
+              </span>
               <h1>
                 {t('IA para', 'AI for')} <em>{t('tu equipo.', 'your team.')}</em>
               </h1>
               <p>
                 {t(
-                  'En Jarnes trabajamos con empresas de manufactura y servicios que facturan seis cifras o más al año. Formamos a sus equipos para integrar IA en procesos concretos y evaluamos el impacto en sus KPIs.',
-                  'At Jarnes, we work with manufacturers and service companies generating six figures or more in annual revenue. We train teams to integrate AI into specific workflows and measure the impact on operational KPIs.',
+                  'Trabajamos con empresas de manufactura y servicios que facturan seis cifras o más al año. Formamos a sus equipos para integrar IA en procesos concretos y evaluamos el impacto en sus KPIs.',
+                  'We work with manufacturers and service companies generating six figures or more in annual revenue. We train teams to integrate AI into specific workflows and measure the impact on operational KPIs.',
                 )}
               </p>
               <a className="primary" href={href('contact')}>

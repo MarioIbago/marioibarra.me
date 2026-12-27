@@ -23,8 +23,8 @@ export const copy = (t: Translate) => ({
     {
       name: t('Capacitación en IA', 'Applied AI training'),
       body: t(
-        'En Jarnes desarrollamos las habilidades de cada equipo para aplicar IA en su trabajo. Medimos si mejoran sus KPIs con los mismos recursos o con menos.',
-        'At Jarnes, we build AI literacy around real workflows. We compare operational KPIs before and after deployment to measure gains at the same or lower resource cost.',
+        ' capacitamos a equipos de manufactura y servicios para integrar IA en sus tareas diarias. Medimos si sus KPIs mejoran con los mismos recursos o con menos.',
+        ', we build AI literacy around real workflows. We compare operational KPIs before and after deployment to measure gains at the same or lower resource cost.',
       ),
     },
     {
@@ -98,7 +98,10 @@ export const portfolio = (t: Translate) => [
     ),
     tech: ['Google Sheets', 'Google Drive', 'OAuth 2.0', 'Firebase', 'TypeScript'],
     order: [1, 2, 3],
-    shots: t('Resumen mensual|Movimientos|Modo claro', 'Monthly overview|Transactions|Light mode'),
+    shots: t(
+      'Resumen mensual|Gastos|Escaneo de ticket',
+      'Monthly overview|Expenses|Receipt scanning',
+    ),
   },
   {
     id: 'jarnes',

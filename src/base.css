@@ -162,13 +162,6 @@ nav,
   letter-spacing: -0.028em;
   font-weight: 600;
 }
-.logo {
-  font-size: 1.5rem;
-  letter-spacing: -0.06em;
-  font-family: var(--display);
-  font-weight: 850;
-  gap: 0.35em;
-}
 nav {
   gap: clamp(22px, 3.35vw, 54px);
 }

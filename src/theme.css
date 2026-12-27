@@ -1,0 +1,265 @@
+/* Shared controls and inline brand links */
+.site .tools {
+  gap: clamp(9px, 1.25vw, 20px);
+}
+.nav .logo {
+  display: block;
+  border-radius: 50%;
+
+  flex-shrink: 0;
+}
+.logo img {
+  width: 46px;
+  height: auto;
+  border-radius: 50%;
+}
+.themeSwitch {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  position: relative;
+}
+.themeSwitch:hover {
+  background: var(--tint);
+  color: var(--accent);
+}
+.themeSwitch > span {
+  display: grid;
+  place-items: center;
+}
+.themeSwitch span span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.themeSwitch .switchLight,
+html[data-theme='dark'] .switchDark {
+  display: none;
+}
+html[data-theme='dark'] .switchLight {
+  display: grid;
+}
+.jarnesLink {
+  display: inline-flex;
+  vertical-align: baseline;
+  align-items: baseline;
+  gap: 0.18em;
+  color: var(--accent);
+  border-radius: 5px;
+}
+.jarnesLink strong {
+  font-weight: 800;
+}
+.jarnesLink img {
+  width: 1.09em;
+  height: 1.09em;
+  border-radius: 25%;
+  transform: translateY(0.18em);
+}
+.jarnesLink:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+@media (max-width: 865px) {
+  .logo img {
+    width: 39px;
+  }
+  .site .tools {
+    gap: 8px;
+  }
+  .site .nav {
+    gap: 10px;
+  }
+}
+@media (min-width: 781px) and (max-width: 850px) {
+  .nav .flip {
+    display: none;
+  }
+}
+@media (max-width: 680px) {
+  .hero .lead {
+    background: none;
+    padding: 7px 0 20px;
+  }
+  .end {
+    gap: 4px 12px;
+    margin-top: 32px;
+  }
+}
+@media (max-width: 360px) {
+  .end {
+    font-size: 0.84rem;
+  }
+}
+
+/* Preserve product-specific palettes on dark surfaces. */
+html[data-theme='dark'] {
+  color-scheme: dark;
+  background: #0e1016;
+  --panel: #191d28;
+  --raised: #242a39;
+  --glow: linear-gradient(116deg, #171f36, #1f2237 52%, #192540);
+}
+html[data-theme='dark'] .site {
+  --paper: #0e1016;
+  --ink: #f6f7ff;
+  --accent: #9eb6ff;
+  --on: #0a1430;
+  --hair: #303645;
+  --line: #323744;
+  --shadow: 0 6px 24px #02050e37;
+  --tint: #1c2234;
+}
+html[data-theme='dark'] .logo img {
+  filter: invert(1);
+}
+@media (min-width: 681px) {
+  html[data-theme='dark'] .lead {
+    background: radial-gradient(ellipse at 48% 45%, #282e50, transparent 60%), var(--glow);
+  }
+}
+html[data-theme='dark'] :is(.stats, .pageIntro, .labDelta) {
+  background: var(--glow);
+  color: var(--ink);
+}
+html[data-theme='dark']
+  :is(
+    .contact,
+    .labNetworkHead button[aria-pressed='true'],
+    .clipControl[aria-pressed='true'],
+    .loopPause:hover,
+    .loopPause:focus-visible
+  ) {
+  color: var(--on);
+}
+html[data-theme='dark'] .actions .linkedin {
+  background: #ffffff09;
+  border-color: #ffffff45;
+}
+html[data-theme='dark']
+  :is(.shortcuts small, .projectHeading h2 span, .labNetwork li span, .labNetwork figcaption) {
+  color: var(--muted);
+}
+html[data-theme='dark'] .shortcuts a {
+  background: linear-gradient(116deg, #15302c, #173936);
+}
+html[data-theme='dark'] .shortcuts a + a {
+  background: linear-gradient(110deg, #38281e, #392d25);
+}
+html[data-theme='dark'] .identity .inkAccent {
+  background-image: linear-gradient(110deg, #304384, #583f9a);
+}
+html[data-theme='dark'] mark {
+  background-image: linear-gradient(110deg, #2d3c75, #463470);
+  color: var(--ink);
+}
+html[data-theme='dark'] .contactChoices button {
+  background: var(--raised);
+}
+html[data-theme='dark'] .contactChoices button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+html[data-theme='dark'] :is(.reelMenu, .labNetworkHead [role='group'], .logoloop__item) {
+  background: var(--panel);
+}
+html[data-theme='dark']
+  :is(.reelMenu button:hover, .reelMenu button[aria-pressed='true'], .labNetwork li) {
+  background: var(--raised);
+  border-color: var(--line);
+}
+html[data-theme='dark'] .reelMenu button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+html[data-theme='dark'] .reelSteps button {
+  color: #1e2746;
+}
+html[data-theme='dark'] :is(.reelInfo, .projectLabel) .mark-cuantly + span {
+  color: #dcf2eb;
+}
+html[data-theme='dark'] .mark-competition {
+  background: #f4fff7;
+}
+html[data-theme='dark'] .mark-billqo {
+  outline: 1px solid #ffffff40;
+}
+html[data-theme='dark'] :is(.logoloop__node, .techTags li) svg {
+  color: color-mix(in srgb, var(--brand) 58%, white) !important;
+}
+@media (min-width: 781px) {
+  html[data-theme='dark'] .site .showGrid .tile-competition .project {
+    background: #142621;
+  }
+}
+html[data-theme='dark'] .projectCase {
+  --tone: #abc0ff;
+  --surface: color-mix(in srgb, var(--tone) 18%, var(--paper));
+  --mist: color-mix(in srgb, var(--tone) 9%, var(--paper));
+  --on: #11141d;
+}
+html[data-theme='dark'] :is(.pc-cuantly, .pc-competition) {
+  --tone: #83e7af;
+}
+html[data-theme='dark'] .pc-billqo {
+  --tone: #f0f2f7;
+}
+html[data-theme='dark'] .pc-question {
+  --tone: #cbb1ff;
+}
+html[data-theme='dark'] .pc-medical {
+  --tone: #e7b5fc;
+}
+html[data-theme='dark'] .pc-paper {
+  --tone: #ffdb9b;
+}
+html[data-theme='dark'] .projectCase .caseHeader h1.brandName,
+html[data-theme='dark'] .pc-cuantly .caseHeader h1 span {
+  color: var(--ink);
+}
+html[data-theme='dark'] .projectCase:not(.pc-billqo) .galleryStage {
+  background: linear-gradient(125deg, var(--mist), var(--surface));
+}
+html[data-theme='dark'] .gallery :is(.shotPrev, .shotNext, .shotClose) {
+  background: var(--panel);
+}
+html[data-theme='dark'] .pisaBars > div {
+  background: var(--surface);
+}
+html[data-theme='dark'] .labNetwork ol {
+  background:
+    radial-gradient(#b5caff24 1px, transparent 1px) center/18px 18px,
+    var(--glow);
+}
+html[data-theme='dark'] .labNetworkHead button:not([aria-pressed='true']) {
+  color: var(--ink);
+}
+html[data-theme='dark'] .semanticMap {
+  background: linear-gradient(125deg, #252139, #191933, #19212b);
+  color: var(--ink);
+}
+html[data-theme='dark'] .semanticRanking {
+  background: #161627;
+}
+html[data-theme='dark'] .semanticRanking strong {
+  color: var(--tone);
+}
+html[data-theme='dark'] .semanticRanking li + li {
+  border-color: var(--line);
+}
+html[data-theme='dark'] :is(.semanticRanking p, .semanticMap > small) {
+  color: var(--muted);
+}
+.pc-billqo .gallery .productShot {
+  background: #0a0a0a;
+}
+.cuantlyVideo video {
+  -webkit-touch-callout: none;
+}
+.accounting:not(.accDark) {
+  color-scheme: light;
+}
