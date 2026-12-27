@@ -5,27 +5,35 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:public": "tsc --noEmit && node scripts/build.mjs --public",
+    "build:preview": "tsc --noEmit && node scripts/build.mjs --preview",
+    "test": "node scripts/check.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/caveat": "^5.2.0",
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/host-grotesk": "^6.0.0",
+    "@fontsource-variable/instrument-sans": "^5.2.0",
+    "@fontsource-variable/inter": "^6.0.0",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "@fontsource-variable/nunito": "^6.0.0",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
+    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@fontsource/anton": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@fontsource/instrument-serif": "^5.2.0",
+    "lucide-react": "^0.577.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "lucide-react": "^0.577.0",
-    "@fontsource-variable/dm-sans": "^5.2.0",
-    "@fontsource-variable/space-grotesk": "^5.2.0",
-    "@fontsource-variable/manrope": "^5.2.0",
-    "@fontsource-variable/instrument-sans": "^5.2.0",
-    "@fontsource-variable/caveat": "^5.2.0",
-    "@fontsource/instrument-serif": "^5.2.0",
-    "@fontsource/anton": "^5.2.0",
-    "@fontsource/ibm-plex-mono": "^5.2.0"
+    "react-icons": "^5.5.0"
   },
   "devDependencies": {
-    "typescript": "~5.9.3",
-    "vite": "^7.3.1",
     "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0"
+    "@types/react-dom": "^19.2.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1"
   }
 }

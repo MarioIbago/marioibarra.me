@@ -1,0 +1,480 @@
+.accounting {
+  --a-bg:
+    radial-gradient(ellipse at 100% 0, #b9e4d495, transparent 58%),
+    linear-gradient(124deg, #edf5ec, #e7f4ef 55%, #d8e6e1);
+  --a-surface: linear-gradient(125deg, #ffffffed, #ffffffac);
+  --a-ink: #053629;
+  --a-mute: #445f56;
+  --a-line: #0b493316;
+  --a-main: #006344;
+  --a-soft: #e0f4e6;
+  --a-highlight: #fff;
+  --a-loss: #a62e31;
+  --a-redbg: #fce5e4;
+  --a-shadow: inset 0 1px 1px #ffffff8a, 0 2px 5px #003b2b09, 0 8px 22px #003b2b09;
+  --a-hue: #abffd3;
+  --a-wave:
+    radial-gradient(
+      ellipse 120% 65% at 100% -8%,
+      #005747 38%,
+      #009f70 60%,
+      #01694f 76%,
+      transparent 95%
+    ),
+    radial-gradient(ellipse at 22% 108%, #076f52, transparent 48%),
+    linear-gradient(115deg, #032f25, #004535);
+  color: var(--a-ink);
+  container: accounting / inline-size;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+.accounting.accDark {
+  --a-bg: radial-gradient(ellipse at 60% 120%, #151515 34%, #494949 48%, #111 62%, #020202);
+  --a-surface: linear-gradient(146deg, #fff2, #fff1 56%, #ffffff12), #0009;
+  --a-ink: #f7f7f7;
+  --a-mute: #cdcdcd;
+  --a-line: #ffffff26;
+  --a-main: #72d694;
+  --a-highlight: #404040;
+  --a-soft: #15422e;
+  --a-loss: #ff9398;
+  --a-redbg: #482020;
+  --a-shadow: inset 0 1px 1px #ffffff1e, 0 3px 12px #0004;
+  --a-hue: #eee;
+  --a-wave:
+    radial-gradient(ellipse 130% 90% at 90% -10%, #444 26%, #111 48%, #333 60%, transparent 90%),
+    #101010;
+  color-scheme: dark;
+}
+.accShell {
+  background: var(--a-bg);
+  font: 500 clamp(13px, 1.33cqi, 16px) / 1.25 var(--sans);
+  letter-spacing: -0.018em;
+  font-variant-numeric: tabular-nums;
+  border-radius: 1.5em;
+  border: 1px solid var(--a-line);
+  overflow: hidden;
+}
+.accShell :is(div, span, strong) {
+  min-width: 0;
+}
+.accShell :is(button, label, select) {
+  cursor: pointer;
+}
+.accShell button {
+  font-weight: 650;
+}
+.accShell :is(button, select):focus-visible {
+  outline: 2px solid var(--a-main);
+  outline-offset: 1px;
+}
+.accNav,
+.accNav strong,
+.accSwitch,
+.accShell button,
+.accAppear,
+.accPeriod,
+.accPeriod label,
+.accRow,
+.accMetrics,
+.accFlow {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+}
+.accNav {
+  background: var(--a-surface);
+  padding: 1em 2.2%;
+  justify-content: space-between;
+  box-shadow: var(--a-shadow);
+}
+.accNav strong {
+  font-size: 1.21em;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+.accNav strong svg {
+  width: 1.9em;
+  color: var(--a-main);
+}
+.accSwitch {
+  padding: 0.2em;
+  border-radius: 2em;
+  background: var(--a-line);
+  gap: 0.12em;
+}
+.accSwitch button,
+.accAppear button {
+  padding: 0 1em;
+  min-height: 2.7em;
+  justify-content: center;
+  font-size: 0.91em;
+  border-radius: 2em;
+  color: var(--a-mute);
+}
+.accSwitch button[aria-pressed='true'],
+.accSwitch button:hover,
+.accAppear button {
+  background: var(--a-highlight);
+  color: var(--a-main);
+  box-shadow: var(--a-shadow);
+}
+.accAppear span {
+  background: var(--a-soft);
+  border-radius: 0.6em;
+  padding: 0.45em 0.7em;
+  font-size: 0.83em;
+  font-weight: 650;
+  color: var(--a-main);
+}
+.accAppear button {
+  padding: 0;
+  min-width: 2.8em;
+}
+.accBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1.94fr) minmax(0, 1fr);
+  gap: 1.15em;
+  padding: 1.3em 2.2% 2.2%;
+}
+.accPeriod {
+  grid-column: 1/-1;
+  flex-wrap: wrap;
+  gap: 0.75em;
+}
+.accPeriod b {
+  font-size: 1.75em;
+  letter-spacing: -0.04em;
+  margin-right: auto;
+}
+.accPeriod label {
+  position: relative;
+}
+.accPeriod label svg {
+  position: absolute;
+  left: 0.8em;
+  pointer-events: none;
+}
+.accPeriod select {
+  background: var(--a-highlight);
+  padding: 0.6em 0.7em 0.6em 2.5em;
+  border: 1px solid var(--a-line);
+  font-weight: 600;
+  border-radius: 0.86em;
+  min-width: 10em;
+  color: var(--a-ink);
+}
+.accPeriod span {
+  color: var(--a-mute);
+  font-size: 0.93em;
+  font-weight: 600;
+}
+.accPanel,
+.accHero {
+  padding: 1.25em 1.4em;
+  border-radius: 1.4em;
+  background: var(--a-surface);
+  border: 1px solid var(--a-line);
+  box-shadow: var(--a-shadow);
+}
+.accPanel {
+  display: flex;
+  flex-direction: column;
+}
+.accPanel > strong {
+  font-size: 1.22em;
+  letter-spacing: -0.026em;
+  font-weight: 710;
+  margin-bottom: 0.45em;
+}
+.accHero {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1.4em 7%;
+  background: var(--a-wave);
+  color: white;
+  padding: 1.5em 1.8em;
+}
+.accHero strong {
+  display: block;
+  font-size: clamp(2em, 4.4cqi, 3.25em);
+  letter-spacing: -0.047em;
+  margin-top: 0.1em;
+  line-height: 1.12;
+}
+.accTrend {
+  width: 100%;
+  height: auto;
+  color: var(--a-hue);
+  overflow: visible;
+}
+.accMetrics {
+  grid-column: 1/-1;
+  border-top: 1px solid #ffffff4a;
+  padding-top: 1em;
+}
+.accMetrics div {
+  flex: 1;
+  font-size: 0.95em;
+}
+.accMetrics div + div {
+  border-left: 1px solid #ffffff4a;
+  padding-left: 4%;
+}
+.accMetrics svg {
+  vertical-align: middle;
+  color: var(--a-hue);
+  margin-right: 0.32em;
+  stroke-width: 2.5;
+}
+.accMetrics div:nth-child(2) svg {
+  color: #ffaf99;
+}
+.accMetrics b {
+  display: block;
+  font-size: 1.52em;
+  margin-top: 0.22em;
+  letter-spacing: -0.03em;
+}
+.accMetrics div:last-child b {
+  color: var(--a-hue);
+}
+.accRow {
+  flex: 1;
+  gap: 0.7em;
+  padding: 0.62em 0;
+}
+.accRow + .accRow {
+  border-top: 1px solid var(--a-line);
+}
+.accRow i {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: var(--a-soft);
+  color: var(--a-main);
+  width: 2em;
+  aspect-ratio: 1;
+  border-radius: 0.7em;
+}
+.accRow b {
+  margin-left: auto;
+  font-weight: 650;
+}
+.accRow small {
+  color: var(--a-mute);
+}
+.accOut i {
+  background: var(--a-redbg);
+  color: var(--a-loss);
+}
+.accOut b {
+  color: var(--a-loss);
+}
+.accLink {
+  margin-top: 0.6em;
+  color: var(--a-main);
+  font-size: 0.92em;
+  min-height: 2.4em;
+  align-self: flex-start;
+}
+.accLink:hover {
+  text-decoration: underline;
+}
+.accLedger {
+  grid-column: 1/-1;
+}
+.accFlow {
+  flex: 1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1em;
+}
+.accFlow svg {
+  width: 100%;
+  height: 100%;
+  min-height: 11em;
+  max-height: 16em;
+  color: var(--a-main);
+}
+.accFlow > div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.accFlow span {
+  font-size: 0.94em;
+}
+.accFlow i {
+  display: inline-block;
+  width: 0.82em;
+  height: 0.82em;
+  border-radius: 50%;
+  margin-right: 0.4em;
+}
+.accFlow b {
+  display: block;
+  margin: 0.2em 0 0 1.2em;
+}
+.accounting figcaption {
+  font-size: 0.86rem;
+  color: var(--muted);
+  text-align: center;
+  margin: 0.9em auto 0;
+  line-height: 1.45;
+}
+@container accounting (max-width: 760px) {
+  .accNav {
+    flex-wrap: wrap;
+    gap: 1em;
+  }
+  .accSwitch {
+    order: 3;
+    margin-inline: auto;
+  }
+  .accNav strong {
+    flex: 1 1 45%;
+  }
+  .accBody {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9em;
+  }
+  .accHero {
+    grid-column: 1/-1;
+  }
+  .accPanel:nth-child(4) {
+    grid-column: 1/-1;
+    grid-row: 3;
+  }
+  .accTrend {
+    max-height: 8em;
+  }
+  .accFlow svg {
+    max-height: 12em;
+  }
+  .accRow {
+    gap: 0.48em;
+  }
+  .accPanel {
+    padding: 1em;
+  }
+}
+@container accounting (max-width: 495px) {
+  .accShell {
+    border-radius: 1.2em;
+  }
+  .accNav {
+    padding: 0.9em;
+  }
+  .accNav strong {
+    font-size: 1.1em;
+  }
+  .accNav strong svg {
+    width: 1.65em;
+  }
+  .accSwitch {
+    order: 3;
+    margin-inline: auto;
+  }
+  .accSwitch button {
+    padding-inline: 1em;
+    min-height: 3em;
+    font-size: 0.96em;
+  }
+  .accAppear span {
+    display: none;
+  }
+  .accBody {
+    display: flex;
+    flex-flow: column;
+    padding: 0.95em;
+  }
+  .accHero {
+    padding: 1.3em 1em;
+    gap: 1.3em 3%;
+  }
+  .accHero strong {
+    font-size: clamp(1.68em, 7.1cqi, 2.45em);
+  }
+  .accPeriod b {
+    font-size: 1.32em;
+  }
+  .accPeriod select {
+    min-width: 8.5em;
+    font-size: 0.97em;
+  }
+  .accPeriod span {
+    font-size: 0.82em;
+  }
+  .accPeriod {
+    gap: 0.48em;
+  }
+  .accMetrics div {
+    font-size: 0.91em;
+  }
+  .accMetrics b {
+    font-size: 1.32em;
+  }
+  .accMetrics svg {
+    display: none;
+  }
+  .accPanel:nth-child(4) {
+    order: 1;
+  }
+  .accPanel:nth-child(3) {
+    order: 2;
+  }
+  .accPanel:nth-child(5) {
+    order: 3;
+  }
+  .accFlow {
+    gap: 0.55em;
+  }
+  .accFlow svg {
+    min-height: 12em;
+  }
+  .accFlow i {
+    display: none;
+  }
+  .accFlow b {
+    margin-left: 0;
+  }
+  .accFlow > div:last-child {
+    text-align: right;
+  }
+}
+@container accounting (max-width: 333px) {
+  .accBody {
+    padding: 0.66em;
+  }
+  .accSwitch button {
+    padding-inline: 0.72em;
+  }
+  .accSwitch svg {
+    display: none;
+  }
+  .accPeriod b {
+    font-size: 1.15em;
+  }
+  .accPeriod span {
+    display: none;
+  }
+  .accHero {
+    padding: 0.85em;
+  }
+  .accMetrics div + div {
+    padding-left: 2%;
+  }
+  .accMetrics b {
+    font-size: 1.18em;
+  }
+  .accRow small {
+    display: none;
+  }
+  .accPanel > strong {
+    font-size: 1.1em;
+  }
+}

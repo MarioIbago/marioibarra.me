@@ -49,7 +49,7 @@
   justify-content: center;
   align-items: center;
   gap: 9px;
-  width: 126px;
+  width: 141px;
   font-size: 0.93rem;
   font-weight: 650;
 }
@@ -193,7 +193,8 @@
   border-radius: 9px;
   background: #171c28;
   color: #cdfdca;
-  white-space: pre-wrap;
+  white-space: pre;
+  overflow-x: auto;
   overflow-wrap: anywhere;
   margin-top: 18px;
   font: 400 1rem/1.6 var(--mono);
@@ -279,7 +280,7 @@
     height: 40px;
   }
   .dock .current {
-    width: 115px;
+    width: 126px;
     gap: 6px;
     font-size: 0.91rem;
   }
@@ -330,7 +331,8 @@
     width: 34px;
   }
   .dock .current {
-    width: 104px;
+    width: 111px;
+    font-size: 0.8rem;
   }
 }
 .reader .actions .primary {
@@ -345,4 +347,74 @@
 }
 .phones img {
   aspect-ratio: 375/844;
+}
+
+.readerTag {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-bottom: 20px;
+  font-weight: 650;
+  color: var(--accent);
+}
+.readerTag img {
+  width: 58px;
+  height: 58px;
+  margin-right: 6px;
+}
+.readerTag span {
+  color: var(--ink);
+}
+.reader p {
+  line-height: 1.68;
+}
+.reader p strong {
+  color: var(--ink);
+}
+.reader pre code {
+  font: 400 0.87rem/1.65 var(--mono);
+}
+.modal .actions .primary {
+  margin-top: 0;
+}
+.pickerControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0 24px;
+}
+.pickerControls .choices {
+  margin: 0;
+}
+.choices.choosePage button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+@media (max-width: 440px) {
+  .pickerControls .choices button {
+    padding: 10px 9px;
+    font-size: clamp(0.7rem, 3.2vw, 0.85rem);
+  }
+  .pickerControls .choices {
+    gap: 4px;
+  }
+  .modal .mail a {
+    font-size: 1.15rem;
+  }
+  .modal .actions > a {
+    padding: 0 10px;
+  }
+}
+@media (max-width: 344px) {
+  .dock .current span {
+    font-size: 0.66rem;
+  }
+  .dock .current {
+    gap: 4px;
+  }
+  .dock button:not(.current) {
+    width: 32px;
+  }
 }

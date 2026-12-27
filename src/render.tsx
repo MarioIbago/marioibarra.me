@@ -1,0 +1,97 @@
+import { renderToString } from 'react-dom/server'
+import { App } from './App'
+import { linkedin, mail, posts, portfolio } from './content'
+import { paths, route, pathFor, baseURL } from './routes'
+
+const es = (a: string) => a
+const entries = [
+  ...Object.keys(paths).map((page) => [page, '']),
+  ...portfolio(es).map((p) => ['projects', p.id]),
+  ...posts(es).map((p) => ['blog', p.slug]),
+]
+export const routes = entries.flatMap(([key, id]) =>
+  ['es', 'en'].map((lang) => pathFor(key, lang, id)),
+)
+const escape = (s: string) =>
+  s
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+export function render(path: string, live: boolean) {
+  const url = new URL(path, baseURL)
+  const { page, lang, post, project, slug, title, description } = route(url)
+  const canonical = url.href
+  const alt = (lang: string) => baseURL + pathFor(page, lang, slug)
+  const author = {
+    '@type': 'Person',
+    '@id': baseURL + '/#mario',
+    name: 'Mario Ibarra',
+    url: baseURL + '/',
+    email: mail,
+    sameAs: [linkedin, 'https://github.com/MarioIbago'],
+    knowsAbout: ['AI', 'EdTech', 'Software', 'Economics'],
+  }
+  const image = baseURL + '/social.jpg'
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      author,
+      {
+        '@type': 'WebSite',
+        '@id': baseURL + '/#site',
+        name: 'Mario Ibarra',
+        url: baseURL + '/',
+        inLanguage: ['es-MX', 'en'],
+        publisher: { '@id': author['@id'] },
+      },
+      {
+        '@type': post
+          ? 'BlogPosting'
+          : page === 'contact'
+            ? 'ContactPage'
+            : page === 'about'
+              ? 'ProfilePage'
+              : project
+                ? 'WebPage'
+                : page === 'blog'
+                  ? 'Blog'
+                  : page === 'projects'
+                    ? 'CollectionPage'
+                    : 'WebPage',
+        name: title,
+        headline: post?.title,
+        url: canonical,
+        description,
+        inLanguage: lang === 'en' ? 'en' : 'es-MX',
+        isPartOf: { '@id': baseURL + '/#site' },
+        author: { '@id': author['@id'] },
+        image,
+        mainEntity:
+          page === 'about'
+            ? { '@id': author['@id'] }
+            : project
+              ? { '@type': 'CreativeWork', name: project.name, description: project.lead }
+              : undefined,
+      },
+    ],
+  }
+  const head = `<title>${escape(title)}</title>
+    <meta name="description" content="${escape(description)}"/>
+    <meta name="robots" content="${live ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'}"/>
+    <link rel="canonical" href="${canonical}"/>
+    <link rel="alternate" hreflang="es-MX" href="${alt('es')}"/>
+    <link rel="alternate" hreflang="en" href="${alt('en')}"/>
+    <link rel="alternate" hreflang="x-default" href="${alt('es')}"/>
+    <meta property="og:type" content="${post ? 'article' : 'website'}"/>
+    <meta property="og:title" content="${escape(title)}"/>
+    <meta property="og:site_name" content="Mario Ibarra"/>
+    <meta property="og:url" content="${canonical}"/>
+    <meta property="og:description" content="${escape(description)}"/>
+    <meta property="og:locale" content="${lang === 'es' ? 'es_MX' : 'en_US'}"/>
+    <meta property="og:image" content="${image}"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:image" content="${image}"/>
+    <script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`
+  return { html: renderToString(<App url={url} production={live} />), head, lang }
+}

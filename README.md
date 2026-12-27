@@ -1,43 +1,47 @@
-# Mario Ibarra · marioibarra.me
+# Mario Ibarra · Bit + Canvas
 
-Portafolio en español e inglés. Diez propuestas navegables en una aplicación React con Vite y TypeScript. Cada propuesta tiene una URL propia y comparte el contenido para que se pueda evaluar el diseño en igualdad de condiciones.
+Sitio personal bilingüe en React, Vite y TypeScript. La vista de revisión reúne diez portadas y diez diseños del blog. Los artículos se leen en el navegador. El proyecto no requiere credenciales ni accede a la red local.
 
 ## Desarrollo
 
-Usa Node.js 22.12 o una versión posterior compatible con Vite 7.
+Usa Node.js 22.12 o posterior compatible con Vite 7.
 
 ```sh
 npm ci
 npm run dev
 npm run typecheck
-npm run build
+npm run build:preview
 npm run preview
 ```
 
-El directorio de salida es `dist/`. La página no requiere claves de API ni servicios de terceros. El selector guarda los favoritos únicamente en el navegador.
+La salida estática queda en `dist/`. Cada ruta tiene un HTML independiente. `npm run build:public` activa la indexación y retira el selector. El comando `npm run build` usa el modo público en producción de Vercel y el de revisión en los demás entornos. El sitio público usa Bit+ por defecto hasta que se elija otra dirección. Antes de publicarlo revisa la selección, los artículos y la medición propia del Lab.
 
-## Propuestas
+## Cómo revisar
 
-Abre `/?compare=1` para ver la galería o usa las teclas de dirección izquierda y derecha para cambiar la versión. Añade `&lang=en` para inglés o `&view=clean` para ocultar por completo la barra de revisión.
+- `/?compare=1` abre las portadas. `/blog/?compare=1` abre las propuestas de blog. Puedes alternar entre escritorio y móvil, seleccionar favoritos locales y ocultar el selector.
+- `/?v=10` muestra Canvas+ y `/blog/?v=7` abre Dev. Agrega `&view=clean` para ver la página sin el selector.
+- `/en/` abre el sitio en inglés. El selector ES/EN conserva la página, el proyecto o el artículo.
+- Los enlaces de portada conducen a `/proyectos/`, `/servicios/`, `/lab/`, `/sobre-mi/`, `/contacto/` y `/blog/`.
 
-| URL | Nombre | Diseño |
-| --- | --- | --- |
-| /?v=1 | Bit | Portada blanca con mascota 3D y vista de proyectos conmutable |
-| /?v=2 | Alloy | Fondo negro, escultura de cromo, fichas en lista |
-| /?v=3 | Pop | Cartel amarillo, tipografía condensada y personaje naranja |
-| /?v=4 | Finder | Escritorio retro con accesos y ventanas |
-| /?v=5 | Core | Terminal violeta, navegación lateral y chip 3D |
-| /?v=6 | Sierra | Paisaje editorial a toda pantalla |
-| /?v=7 | Index | Índice de seis proyectos y vista previa interactiva |
-| /?v=8 | Notas | Cuaderno cuadriculado e ilustración a tinta |
-| /?v=9 | Frame | Fotografía de estudio y estética cinematográfica |
-| /?v=10 | Canvas | Carrusel de proyectos y perfil lateral |
+| Nº | Nombre | Portada | Blog |
+| --- | --- | --- | --- |
+| 01 | Bit+ | Mascota y objetos flotantes | Portada editorial con cinco lecturas |
+| 02 | Split | Perfil en panel azul | Índice por tema con iconos |
+| 03 | Orbit | Identidad centrada | Tres columnas |
+| 04 | Desk | Ventana de escritorio | Explorador de artículos |
+| 05 | Notas | Papel y tipografía manuscrita | Cuaderno numerado |
+| 06 | Stack | Accesos en mosaico | Tarjetas asimétricas |
+| 07 | Dev | Estilo de editor | Vista de código |
+| 08 | Pop | Portada modular | Carrusel |
+| 09 | Aura | Fondo difuminado | Artículo panorámico |
+| 10 | Canvas+ | Carrusel y perfil lateral | Lectura con índice |
 
-## Edición
+## Estructura
 
-- Los textos bilingües, el correo, las métricas de Cuantly, los proyectos y las entradas están en `src/content.ts`. La sección de impacto y la biografía están en `src/Sections.tsx`.
-- Para acompañar un video crea una entrada en `posts()` con un slug único, traducciones, los tres párrafos, el comando, el nombre del archivo y la URL opcional `video`. Coloca el recurso en `public/code/`. La vista de lectura permite copiar un enlace directo, por ejemplo `/?post=buscar-apuntes&view=clean`.
-- Los recursos actuales son dos ejemplos ejecutables sin paquetes externos. Los subtítulos se procesan localmente y el buscador no consulta un modelo.
-- Las 18 imágenes de `public/work/` corresponden a los seis proyectos. Cuantly y Jarnes se capturaron en sus webs publicadas. Las demás proceden de interfaces de la rama main renderizadas localmente con datos de ejemplo o sesiones de prueba. Las capturas mantienen el idioma original de cada interfaz. Question Maxxing carece de URL externa deliberadamente.
-- Las imágenes de portada son ilustraciones y escenas generadas para explorar distintas identidades. No son fotos personales. Las miniaturas de `public/looks/` son capturas de las diez versiones en español.
-- La rama es para comparar diseños. Mantiene `noindex` hasta la selección. Para la publicación definitiva conviene dejar la versión elegida, revisar las rutas de la versión anterior y activar la indexación con el dominio final.
+- `src/pages/` contiene las páginas interiores y los diez diseños de blog. `src/hero.tsx` y `src/Sections.tsx` componen la portada.
+- `src/components/` contiene los lectores, las demos de agentes, el panel de ejemplo y el perfil. Las dos demos de orquestación son ilustrativas. El panel de contabilidad utiliza cifras sintéticas sin enlazar a cuentas reales.
+- `src/content.ts` reúne los textos bilingües, el correo, LinkedIn y los proyectos. Para reordenar las capturas cambia el campo `order`. Los números corresponden a los sufijos de archivo en `public/work/`. Cada proyecto tiene tres imágenes. Billqo muestra el dashboard, los análisis y los presupuestos de la UI de main con datos de ejemplo. Question Maxxing solo tiene una ficha interna.
+- `src/posts.ts` reúne seis artículos de muestra. Para agregar otro duplica una entrada, asigna un slug único y traduce título, introducción y párrafos. Puedes incluir `snippet` para código o `video` para enlazar una publicación. No se generan archivos descargables.
+- `src/routes.ts` define las rutas y los textos para buscadores. `src/render.tsx` y `scripts/build.mjs` generan el HTML, alternancias de idioma, URL canónicas, datos estructurados, sitemap y robots. Configura el dominio en las constantes de URL antes de migrar el sitio a otro dominio.
+- La diferencia de diez puntos de Cuantly describe una prueba personal aún sin protocolo publicado. No se ha confirmado el modelo de referencia. La ficha de Google DeepMind se incluye por separado para explicar la métrica.
+- La bandera procede de flag-icons y conserva su licencia MIT en `public/img/`. Los logotipos de tecnología se cargan desde React Icons. Las capturas de producto conservan el idioma original de las interfaces.

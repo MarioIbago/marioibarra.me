@@ -1,30 +1,25 @@
 export type Translate = (es: string, en: string) => string
 export const mail = 'mario.ibarra@jarnes.mx'
 export const two = (n: number) => String(n).padStart(2, '0')
+export { posts, type Post } from './posts'
+export const linkedin = 'https://www.linkedin.com/in/marioibarrag/'
 export const designs = [
-  'Bit',
-  'Alloy',
-  'Pop',
-  'Finder',
-  'Core',
-  'Sierra',
-  'Index',
+  'Bit+',
+  'Split',
+  'Orbit',
+  'Desk',
   'Notas',
-  'Frame',
-  'Canvas',
+  'Stack',
+  'Dev',
+  'Pop',
+  'Aura',
+  'Canvas+',
 ]
 export const copy = (t: Translate) => ({
-  intro: t(
-    'Estudio Economía y desarrollo software con IA.',
-    'I study economics and build software with AI.',
-  ),
-  extra: t(
-    'Creo herramientas para aprender y trabajar mejor.',
-    'I make tools that help people learn and work better.',
-  ),
+  intro: t('Desarrollo soluciones impulsadas por IA.', 'I build AI-powered solutions.'),
   projects: t('Proyectos', 'Projects'),
   lab: 'Lab',
-  notes: 'Blog',
+  notes: t('Blog y código', 'Blog & code'),
   bio: t('Sobre mí', 'About'),
   contact: t('Contacto', 'Contact'),
   talk: t('Hablemos', 'Let’s talk'),
@@ -45,10 +40,10 @@ export const copy = (t: Translate) => ({
       ),
     },
     {
-      name: t('Software a la medida', 'Custom software'),
+      name: t('Pipelines a la medida', 'Custom pipelines'),
       body: t(
-        'Conecto las herramientas que ya usas. Por ejemplo, una solicitud que llega por correo puede convertirse en un borrador de cotización listo para revisar.',
-        'I connect the tools you already use. For example, an email inquiry can become a draft quote ready for your team to review.',
+        'Creo sistemas de automatización que conectan tus apps. Por ejemplo, una solicitud que llega por correo puede convertirse en un borrador de cotización listo para revisar.',
+        'I build automation systems that connect your apps. For example, an email inquiry can become a draft quote ready for your team to review.',
       ),
     },
     {
@@ -68,10 +63,10 @@ export const copy = (t: Translate) => ({
       ),
     },
     {
-      name: 'Fine-tuning',
+      name: 'Cuantly · Fine-tuning',
       body: t(
-        'Ajusté un modelo de lenguaje en mi propio equipo. Para probarlo, comparo cómo responden el modelo base y la versión ajustada al mismo conjunto de preguntas.',
-        'I fine-tuned a language model on my own machine. To test it, I compare how the base and fine-tuned models answer the same set of questions.',
+        'Hice fine-tuning de mi propio modelo local de matemáticas, Cuantly. Lo probé con problemas del AIME de 2024 y 2025.',
+        'I fine-tuned Cuantly, my own local math model, and tested it on problems from the 2024 and 2025 AIME.',
       ),
     },
   ],
@@ -92,7 +87,7 @@ export const portfolio = (t: Translate) => [
     ),
     tech: ['TypeScript', 'React', 'Firebase', 'Vercel'],
     url: 'https://www.cuantly.com/',
-    order: [2, 1, 3],
+    order: [1, 2, 3],
     shots: t(
       'Portada|Corrección paso a paso|Vista docente',
       'Home|Step-by-step feedback|Teacher view',
@@ -113,10 +108,10 @@ export const portfolio = (t: Translate) => [
     ),
     tech: ['Google Sheets', 'OAuth 2.0', 'Firebase', 'TypeScript'],
     url: 'https://billqo.vercel.app/',
-    order: [1, 2, 3],
+    order: [2, 1, 3],
     shots: t(
-      'Análisis de gastos|Panel con datos de ejemplo|Portada',
-      'Spending insights|Sample dashboard|Home',
+      'Análisis de gastos|Panel con datos de ejemplo|Presupuestos',
+      'Spending insights|Sample dashboard|Budgets',
     ),
   },
   {
@@ -134,7 +129,7 @@ export const portfolio = (t: Translate) => [
     ),
     tech: ['AI agents', 'Google Workspace', t('Automatización', 'Automation')],
     url: 'https://www.jarnes.mx/',
-    order: [1, 2, 3],
+    order: [2, 1, 3],
     shots: t(
       'Talleres de IA|Del correo al borrador|Ruta de capacitación',
       'AI workshops|Email to draft|Training plan',
@@ -154,7 +149,7 @@ export const portfolio = (t: Translate) => [
       'I designed short sessions where a student can upload class material, answer questions and revisit difficult topics. An AI tutor helps when they get stuck.',
     ),
     tech: ['React', 'Vite', 'TypeScript', 'Firebase'],
-    order: [1, 3, 2],
+    order: [2, 1, 3],
     shots: t(
       'Inicio de ejemplo|Ruta de matemáticas|Material de estudio',
       'Sample home|Math path|Study materials',
@@ -174,7 +169,7 @@ export const portfolio = (t: Translate) => [
       'In cuantly-med, students can ask a question about a reading, check related material and take a quiz. I use retrieval-augmented generation (RAG) to ground explanations in the sources.',
     ),
     tech: ['RAG', 'React', 'TypeScript'],
-    order: [1, 2, 3],
+    order: [2, 1, 3],
     shots: t('Inicio|Práctica guiada|Biblioteca', 'Home|Guided practice|Library'),
   },
   {
@@ -191,7 +186,7 @@ export const portfolio = (t: Translate) => [
       'I built a workspace for importing papers by PDF, DOI or URL. Readers can inspect figures, check citations and ask questions about the text. The paper stays in the browser.',
     ),
     tech: ['Next.js', 'IndexedDB', 'RAG'],
-    order: [1, 2, 3],
+    order: [2, 3, 1],
     shots: t(
       'Portada|Lectura y chat|Afirmaciones y evidencia',
       'Home|Reader and chat|Claims and evidence',
@@ -201,76 +196,3 @@ export const portfolio = (t: Translate) => [
 export type Project = ReturnType<typeof portfolio>[number]
 export const shot = (p: Project, i = 0) => '/work/' + p.id + '-' + p.order[i] + '.webp'
 export const caption = (p: Project, i = 0) => p.shots.split('|')[p.order[i] - 1]
-export type Post = {
-  slug: string
-  title: string
-  intro: string
-  paragraphs: string[]
-  file: string
-  command: string
-  lang: string
-  video?: string
-}
-export function posts(t: Translate): Post[] {
-  return [
-    {
-      slug: 'buscar-apuntes',
-      title: t(
-        'Cómo buscar en tus apuntes antes de preguntarle a la IA',
-        'Search your notes before asking AI',
-      ),
-      lang: 'Python',
-      intro: t(
-        'Un buscador local en pocas líneas. Solo necesitas Python y un archivo de texto.',
-        'A small local search tool. All you need is Python and a text file.',
-      ),
-      paragraphs: [
-        t(
-          'Si le preguntas a un modelo qué dijo tu profesor sobre la oferta, le falta algo importante. Tu profesor pudo haber usado un ejemplo que solo aparece en tus apuntes. El primer paso es encontrar ese párrafo.',
-          'If you ask a model what your professor said about supply, it lacks a key detail. Your professor might have used an example that only appears in your notes. The first step is to find that paragraph.',
-        ),
-        t(
-          'Guarda tus apuntes en notas.txt, con una línea en blanco entre párrafos. Descarga el script en la misma carpeta y ejecuta el comando de abajo con Python 3.10 o posterior.',
-          'Save your notes as notas.txt with a blank line between paragraphs. Download the script into the same folder and run the command below with Python 3.10 or newer.',
-        ),
-        t(
-          'El script normaliza acentos y ordena los párrafos por palabras distintas en común. El resultado conserva el número del párrafo. Revisa los tres primeros y pásale al modelo solo los relevantes. Una limitación de esta búsqueda es que no reconoce sinónimos.',
-          'The script normalizes accents and ranks paragraphs by distinct shared words. Each result keeps its paragraph number. Check the first three and give the model only the relevant ones. This keyword search misses synonyms.',
-        ),
-      ],
-      file: 'buscar.py',
-      command: t(
-        'python buscar.py notas.txt "oferta y demanda"',
-        'python buscar.py notas.txt "supply and demand"',
-      ),
-    },
-    {
-      slug: 'subtitulos-markdown',
-      title: t(
-        'De los subtítulos de un video a una nota en Markdown',
-        'Turn video subtitles into Markdown notes',
-      ),
-      lang: 'Node.js',
-      intro: t(
-        'Un script para conservar las marcas de tiempo al pasar de un video al blog.',
-        'A script that preserves timestamps when turning a video into a post.',
-      ),
-      paragraphs: [
-        t(
-          'Cuando explicas código en video, alguien que vuelve a buscar un comando necesita dos cosas. Una línea que pueda copiar y el segundo en que la explicaste. Un archivo SRT ya trae las dos.',
-          'When you explain code on video, someone looking up a command needs a line to copy and the moment you explained it. An SRT file already contains both.',
-        ),
-        t(
-          'Exporta los subtítulos como video.srt en UTF-8. Pon el archivo junto al script y ejecuta el comando con Node.js. Se creará video.md con el inicio de cada intervención en negritas.',
-          'Export the subtitles as video.srt in UTF-8. Put the file next to the script and run the command with Node.js. It creates video.md with the start of each caption in bold.',
-        ),
-        t(
-          'Antes de publicar, agrupa las líneas que explican un mismo paso y compara los comandos con el código fuente. Los subtítulos automáticos suelen perder guiones o confundir el nombre de una variable.',
-          'Before publishing, group lines that describe one step and check each command against your source code. Automatic captions often drop hyphens or get variable names wrong.',
-        ),
-      ],
-      file: 'captions.mjs',
-      command: 'node captions.mjs video.srt > video.md',
-    },
-  ]
-}

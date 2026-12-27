@@ -1,0 +1,496 @@
+@font-face {
+  font-family: Nunito;
+  src: url('@fontsource-variable/nunito/files/nunito-latin-wght-normal.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 200 1000;
+}
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Jakarta;
+  src: url('@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2')
+    format('woff2');
+  font-display: swap;
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: Host;
+  src: url('@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2')
+    format('woff2');
+  font-display: swap;
+  font-weight: 300 800;
+}
+.brandName.name-cuantly {
+  font-family: Nunito, var(--sans);
+  font-weight: 950;
+  letter-spacing: -0.058em;
+}
+.brandName.name-billqo {
+  font-family: Inter, var(--sans);
+  font-weight: 710;
+  letter-spacing: -0.056em;
+}
+.brandName.name-jarnes {
+  font-family: Host, var(--sans);
+  font-weight: 670;
+  letter-spacing: -0.048em;
+}
+.brandName.name-medical,
+.brandName.name-question {
+  font-family: Jakarta, var(--sans);
+  letter-spacing: -0.048em;
+}
+.brandName.name-paper {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+}
+:is(.project, .screen):hover .cover img {
+  transform: translateY(-2%) scale(1.03);
+}
+.pageIntro,
+.textRow,
+.contactChoices,
+.caseLinks,
+.back,
+.stack .stackIcons {
+  display: flex;
+  align-items: center;
+}
+.pageIntro {
+  justify-content: space-between;
+  gap: 6%;
+  padding: 4vw 5%;
+  background: linear-gradient(120deg, #eef1ff, #f6f6ff 62%, #e3fbfa);
+  border-radius: 26px;
+  margin-top: 32px;
+}
+.pageIntro > div {
+  flex: 1;
+}
+.pageIntro > div > span,
+.benchmark small {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--accent);
+  font-weight: 680;
+  letter-spacing: -0.024em;
+}
+.pageIntro .art {
+  width: 25%;
+  margin: auto 3%;
+  max-width: 310px;
+  filter: drop-shadow(0 12px 16px #1f315412);
+  transform: rotate(5deg);
+}
+.pageIntro h1,
+.pageHeading,
+.caseTop h1,
+.storyPage h1 {
+  font-size: clamp(3rem, 6.45vw, 6rem);
+  line-height: 1.04;
+  letter-spacing: -0.07em;
+}
+:is(.pageIntro, .pageHeading) em {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--accent);
+  letter-spacing: -0.05em;
+}
+.pageHeading {
+  margin: 42px 0 32px;
+}
+.inside > .projects > .projectHeading h2 {
+  display: none;
+}
+.inside > .projects > .projectHeading {
+  justify-content: end;
+  margin-top: clamp(-91px, -6.8vw, -74px);
+  margin-bottom: 42px;
+}
+.pageIntro h1 {
+  margin: 12px 0 20px;
+}
+.pageIntro p,
+.miniTitle p,
+.textRow p,
+.caseTop > p,
+.storyPage .reader > p {
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+  letter-spacing: -0.023em;
+  max-width: 55ch;
+  line-height: 1.46;
+}
+.pageIntro .primary {
+  margin-top: 24px;
+}
+.pageIntro .actions .primary {
+  margin-top: 0;
+}
+.inside > section,
+.case .textRow,
+.miniTitle,
+.benchmark,
+.inside .textRow {
+  margin-top: clamp(48px, 5vw, 85px);
+}
+.inside > #lab {
+  padding: 0;
+}
+.portfolio .stack > div > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: white;
+  padding: 11px 15px;
+  min-height: 45px;
+  font-size: 0.99rem;
+}
+.stack span svg {
+  width: 22px;
+  height: 22px;
+}
+.profileBio .noteLink {
+  margin-top: 11px;
+}
+.profileBio p strong,
+.textRow strong {
+  color: var(--ink);
+}
+mark {
+  color: #2039ad;
+  background: linear-gradient(to right, #dae2ff, #e4dbff) no-repeat 0 90% /100% 85%;
+  border-radius: 4px;
+  font-weight: 680;
+  padding: 0 0.08em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes highlight {
+    from {
+      background-size: 0% 85%;
+      filter: blur(0.75px);
+    }
+    to {
+      background-size: 100% 85%;
+      filter: none;
+    }
+  }
+  mark {
+    animation: highlight 0.67s 0.18s ease both;
+  }
+  @supports (animation-timeline: view()) {
+    .profileBio mark,
+    .textRow mark {
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+  }
+}
+.textRow {
+  max-width: 850px;
+  gap: 6%;
+  margin-inline: auto;
+}
+.textRow img {
+  width: 21%;
+}
+.textRow h2,
+.miniTitle h2,
+.benchmark h2 {
+  font-size: clamp(2rem, 3vw, 3rem);
+  letter-spacing: -0.055em;
+}
+.textRow p,
+.miniTitle p,
+.benchmark h2 {
+  margin: 14px 0;
+}
+.benchmark {
+  display: grid;
+  grid-template-columns: 39% 1fr;
+  gap: 4%;
+  background: #eff3ff;
+  border-radius: 24px;
+  padding: 4%;
+  align-items: center;
+}
+.benchmark p {
+  color: #20274c;
+}
+.benchmark div + div small {
+  color: #485378;
+  font-weight: 500;
+  margin: 14px 0;
+}
+.benchmark summary {
+  font-weight: 650;
+  cursor: pointer;
+  color: var(--accent);
+}
+.benchmark details p {
+  margin-top: 12px;
+}
+.miniTitle {
+  margin-bottom: 28px;
+}
+.miniTitle p {
+  max-width: 64ch;
+}
+.back {
+  font-size: 1rem;
+  gap: 10px;
+  margin: 30px 0;
+  color: var(--accent);
+  font-weight: 640;
+  width: fit-content;
+  min-height: 40px;
+}
+.caseTop {
+  max-width: 960px;
+  margin: auto;
+}
+.caseTop > p {
+  margin: 20px 0;
+  max-width: 70ch;
+}
+.caseTop .shot {
+  padding: clamp(12px, 3vw, 40px);
+  max-height: initial;
+  border-radius: 20px;
+}
+.caseTop .shot img {
+  box-shadow: 0 6px 25px #1b214217;
+}
+.caseTop .shot.zoom {
+  max-height: 72vh;
+}
+.caseTop .shot svg {
+  top: 12px;
+  right: 12px;
+}
+.caseTop .tags {
+  margin: 24px 0;
+}
+.caseLinks {
+  gap: 24px;
+  margin-top: 46px;
+  flex-wrap: wrap;
+}
+.storyPage {
+  max-width: 740px;
+  margin: auto;
+}
+.storyPage h1 {
+  font-size: clamp(2.4rem, 4.65vw, 4.4rem);
+  text-wrap: balance;
+  letter-spacing: -0.06em;
+  margin-bottom: 22px;
+}
+.storyPage .reader p {
+  margin: 1.1em 0;
+  line-height: 1.64;
+}
+.storyPage .reader .readerTag img {
+  width: 88px;
+  height: 88px;
+}
+.storyPage .reader pre {
+  padding: 24px;
+  border-radius: 17px;
+}
+.contactPage {
+  margin-block: 5vh 0;
+  min-height: 60vh;
+}
+.contactPage h1 {
+  max-width: 12ch;
+  text-wrap: balance;
+}
+.contactChoices {
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 22px 0 30px;
+}
+.contactChoices button {
+  min-height: 40px;
+  background: white;
+  font-size: 0.93rem;
+  border-radius: 30px;
+  border: 1px solid var(--hair);
+  padding: 8px 15px;
+  letter-spacing: -0.02em;
+  font-weight: 580;
+}
+.contactChoices button[aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.contactPage .mail a {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+}
+@media (max-width: 740px) {
+  .pageIntro {
+    padding: 24px 20px;
+    position: relative;
+  }
+  .pageIntro > div {
+    min-width: 0;
+  }
+  .pageIntro .art {
+    position: absolute;
+    right: 4%;
+    top: 19px;
+    width: 17%;
+    max-width: 90px;
+    margin: 0;
+  }
+  .pageIntro h1 {
+    max-width: 75%;
+    font-size: clamp(2.37rem, 8.1vw, 3rem);
+    line-height: 1.03;
+  }
+  .pageIntro .actions {
+    flex-wrap: wrap;
+  }
+  .pageIntro .actions a {
+    font-size: 0.89rem;
+    padding-inline: 12px;
+  }
+  .inside > .projects > .projectHeading {
+    margin: 0 0 18px;
+    justify-content: flex-start;
+  }
+  .pageHeading {
+    margin: 22px 0;
+  }
+  .contactChoices button {
+    font-size: 0.84rem;
+    padding-inline: 11px;
+  }
+  .contactPage .actions {
+    margin-top: 18px;
+  }
+  .contactPage .actions > a {
+    font-size: 0.84rem;
+  }
+  .benchmark {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px;
+  }
+  .textRow {
+    align-items: start;
+  }
+  .textRow h2,
+  .miniTitle h2,
+  .benchmark h2 {
+    font-size: 1.92rem;
+  }
+  .textRow img {
+    width: 17%;
+  }
+  .caseTop .shot {
+    border-radius: 12px;
+  }
+  .back {
+    margin: 12px 0 19px;
+  }
+  .caseTop > p,
+  .pageIntro p,
+  .miniTitle p,
+  .textRow p {
+    font-size: 1.04rem;
+  }
+  .storyPage .reader pre {
+    padding: 14px;
+  }
+  .portfolio .stack > div > span {
+    padding: 8px 10px;
+    font-size: 0.91rem;
+  }
+  .portfolio .stack span svg {
+    width: 18px;
+  }
+  .journalPage .caseLinks {
+    gap: 12px;
+  }
+}
+.identity .inkAccent {
+  font-weight: 700;
+  letter-spacing: -0.05em;
+}
+.identity .inkAccent {
+  background: linear-gradient(105deg, #d0e0ff, #e7dfff) no-repeat 0 93%/0 45%;
+  transition: background-size 0.38s ease-out;
+}
+.identity:hover .inkAccent,
+.identity:focus-within .inkAccent {
+  background-size: 100% 45%;
+}
+.v5 .identity .inkAccent {
+  font-weight: 400;
+  letter-spacing: inherit;
+}
+.portfolio .projects .projectLabel {
+  min-width: 0;
+}
+#lab .labIntro .noteLink {
+  margin-top: 16px;
+}
+@media (max-width: 780px) {
+  #lab .labIntro img {
+    right: 0;
+    transform: none;
+  }
+  #lab .labIntro {
+    min-width: 0;
+  }
+}
+.v1 .identity em,
+.v4 .identity em,
+.v9 .identity em {
+  padding-left: 0.025em;
+}
+@media (min-width: 901px) {
+  .v1 .identity h1 {
+    font-size: min(8.18vw, 7.5rem);
+  }
+}
+.jBody a.jCard {
+  min-width: 0;
+}
+.v1 .jBody .jTiles {
+  min-width: 0;
+}
+.v1 .jBody .jCard-feature .jArt {
+  width: 100%;
+}
+.v1 .jBody .jCard-feature .jWords {
+  display: flex;
+}
+.v10 .jPreview .jArt {
+  height: clamp(160px, 17vw, 240px);
+}
+.v4 .jPreview .jArt {
+  height: clamp(160px, 16vw, 235px);
+}
+.jBody .jPreview .jArt .art {
+  height: 100%;
+  width: 100%;
+}
+@media (max-width: 600px) {
+  .jBody .jPreview .jArt {
+    height: 160px;
+  }
+  .v10 .jPreview .jArt .art {
+    height: 146px;
+  }
+}

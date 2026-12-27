@@ -1,0 +1,1453 @@
+.journalPage {
+  padding-bottom: 115px;
+}
+.jBody {
+  padding-top: clamp(30px, 4vw, 70px);
+  --jGap: clamp(16px, 2vw, 30px);
+  --jRule: #e4e6ed;
+  --jGray: #52556a;
+  --jAccent: var(--accent);
+}
+.jBody :is(button, div, span) {
+  min-width: 0;
+}
+.jBody .art {
+  object-fit: contain;
+  transition: transform 0.35s cubic-bezier(0.16, 0.7, 0.32, 1.25);
+  filter: drop-shadow(0 7px 7px #16267018);
+}
+.jHead,
+.jBuilding,
+.jFilters,
+.jFilters button,
+.jCard-row,
+.jCard-line,
+.jMore,
+.jMeta,
+.jMeta span,
+.jControls,
+.jWindow,
+.jWindow span,
+.jOptions button {
+  display: flex;
+  align-items: center;
+}
+.jHead {
+  justify-content: space-between;
+  gap: 22px;
+  margin-bottom: clamp(24px, 3vw, 45px);
+  align-items: flex-end;
+}
+.jTitle {
+  position: relative;
+}
+.jTitle h1 {
+  font: 800 clamp(3rem, 6vw, 6.3rem) / 1 var(--sans);
+  letter-spacing: -0.074em;
+}
+.jTitle h1 em {
+  font: italic 400 1.12em/0.9 var(--serif);
+  letter-spacing: -0.043em;
+  color: var(--jAccent);
+}
+.jBuilding {
+  gap: 0.46em;
+  color: var(--jAccent);
+  font-weight: 650;
+  letter-spacing: -0.024em;
+  margin: 0 0 12px 2px;
+  font-size: 0.98rem;
+}
+.jBuilding svg {
+  stroke-width: 2.3;
+}
+.jFilters {
+  gap: 6px;
+  font: 650 0.92rem var(--sans);
+  letter-spacing: -0.02em;
+  padding-bottom: 4px;
+}
+.jFilters button {
+  padding: 0 1.35em;
+  min-height: 40px;
+  border: 1px solid var(--jRule);
+  border-radius: 100px;
+  background: #fff;
+  justify-content: center;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.jFilters button:hover {
+  background: var(--tint);
+}
+.jFilters button[aria-pressed='true'] {
+  background: var(--jAccent);
+  color: white;
+  border-color: var(--jAccent);
+  box-shadow: 0 3px 8px #294aff1a;
+}
+.jTiles {
+  display: grid;
+  gap: var(--jGap);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.jCard {
+  position: relative;
+  text-align: left;
+  width: 100%;
+  font-family: var(--sans);
+}
+.jMeta {
+  font-size: 0.83rem;
+  letter-spacing: -0.01em;
+  gap: 9px;
+  line-height: 1.15;
+  flex-wrap: wrap;
+  row-gap: 5px;
+}
+.jMeta b {
+  color: var(--jAccent);
+}
+.jMeta span {
+  color: var(--jGray);
+  font-weight: 500;
+  gap: 9px;
+}
+.jMeta span::before {
+  content: '';
+  width: 3px;
+  height: 3px;
+  border-radius: 100%;
+  background: #a1a6ba;
+}
+.jWords {
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  gap: 9px;
+}
+.jWords strong,
+.jOptions strong {
+  font: 750 clamp(1.2rem, 1.72vw, 1.68rem) / 1.12 var(--sans);
+  letter-spacing: -0.044em;
+  text-wrap: pretty;
+}
+.jCard-feature strong {
+  font: 780 clamp(2rem, 3vw, 3rem) / 1.05 var(--sans);
+  letter-spacing: -0.055em;
+}
+.jIntro {
+  font: 400 clamp(0.97rem, 1.24vw, 1.14rem) / 1.46 var(--sans);
+  color: var(--jGray);
+  letter-spacing: -0.012em;
+  max-width: 45ch;
+  text-wrap: pretty;
+}
+.jMore {
+  color: var(--jAccent);
+  font: 700 1rem var(--sans);
+  gap: 8px;
+  letter-spacing: -0.018em;
+  margin-top: 10px;
+}
+.jMore svg,
+.jArrow {
+  transition: transform 0.25s ease;
+}
+.jArrow {
+  color: var(--jAccent);
+}
+.jArt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  border-radius: var(--r);
+  background:
+    radial-gradient(ellipse farthest-corner at 13% 8%, #ffffff73, transparent 72%),
+    var(--jBg, #dce2ff);
+}
+.j-key {
+  --jBg: #d7f5ea;
+}
+.j-server {
+  --jBg: #e6defe;
+}
+.j-camera {
+  --jBg: #ffe3dc;
+}
+.j-disk {
+  --jBg: #d9eeff;
+}
+.j-book {
+  --jBg: #ffefc9;
+}
+.jArt .art {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+}
+.jCard-tile {
+  display: flex;
+  flex-flow: column;
+  align-self: stretch;
+  gap: 20px;
+}
+.jCard-tile .jArt {
+  width: 100%;
+  aspect-ratio: 1.72;
+  grid-template-rows: 100%;
+  padding: 7%;
+}
+.jCard-tile .jWords {
+  padding-right: 10%;
+}
+.jCard-tile .jArrow {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+.jCard:hover .art,
+.jOptions button:hover .art,
+.jStrip button:hover .art {
+  transform: translateY(-4%) rotate(-5deg) scale(1.035);
+}
+.jCard:hover .jMore svg,
+.jPreview button:hover svg {
+  transform: translateX(4px);
+}
+.jCard:hover .jArrow {
+  transform: translate(2px, -2px);
+}
+.jCard:hover strong {
+  color: var(--jAccent);
+}
+
+/* Bit+ */
+.v1 .jStories {
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  gap: 5%;
+  align-items: start;
+}
+.v1 .jCard-feature .jArt {
+  aspect-ratio: 1.82;
+  grid-template-rows: 100%;
+  padding: 3%;
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse farthest-side at 20% 100%, #fcdfeb90, transparent),
+    linear-gradient(135deg, #d9e9ff, #dad6ff);
+}
+.v1 .jCard-feature .jWords {
+  margin-top: clamp(19px, 2vw, 34px);
+  gap: 12px;
+}
+.v1 .jTiles {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.jCard-row {
+  gap: 5%;
+  padding: clamp(14px, 1.12vw, 20px) 0;
+  border-top: 1px solid var(--jRule);
+}
+.jCard-row:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+.jCard-row .jArt {
+  width: 17%;
+  padding: 2%;
+  aspect-ratio: 1;
+  grid-template-rows: 100%;
+  flex-shrink: 0;
+}
+.jCard-row .jArrow {
+  margin-left: auto;
+}
+.jCard-row .jWords strong {
+  font-size: clamp(1.14rem, 1.68vw, 1.7rem);
+}
+
+/* Split */
+.v2 .jBody {
+  display: grid;
+  grid-template-columns: minmax(198px, 0.73fr) 2fr;
+  gap: 5%;
+  align-items: start;
+}
+.v2 .jHead {
+  display: block;
+  background: #f4f6fc;
+  border: 1px solid var(--jRule);
+  padding: clamp(18px, 2.2vw, 35px);
+  border-radius: 24px;
+  text-align: center;
+}
+.v2 .jTitle .art {
+  width: min(75%, 160px);
+  margin: 0 auto 20px;
+}
+.v2 .jBuilding {
+  justify-content: center;
+  font-size: 0.91rem;
+}
+.v2 .jTitle h1 {
+  font-size: clamp(2.1rem, 3.2vw, 3.35rem);
+  line-height: 1.08;
+}
+.v2 .jFilters {
+  margin-top: 28px;
+  display: grid;
+}
+.v2 .jFilters button {
+  justify-content: flex-start;
+  gap: 14px;
+  background: none;
+  border: 0;
+  border-radius: 13px;
+  padding: 8px 14px;
+  font-size: 1.01rem;
+}
+.v2 .jFilters button[aria-pressed='true'],
+.v2 .jFilters button:hover {
+  color: var(--jAccent);
+  background: white;
+  box-shadow: 0 1px 3px #10296020;
+}
+.v2 .jFilters .art {
+  width: 36px;
+  height: 36px;
+  filter: none;
+}
+.v2 .jTiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 38px;
+}
+.v2 .jCard-tile .jArt {
+  aspect-ratio: 2;
+}
+.v2 .jCard-tile .jArrow,
+.v3 .jArrow {
+  background: white;
+  width: 36px;
+  height: 36px;
+  top: 14px;
+  right: 14px;
+  border-radius: 100%;
+  padding: 8px;
+}
+
+/* Orbit */
+.v3 .jHead {
+  display: grid;
+  justify-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin-bottom: 32px;
+}
+.v3 .jBuilding {
+  justify-content: center;
+}
+.v3 .jTitle > .art {
+  position: absolute;
+  bottom: 0;
+  width: clamp(86px, 10vw, 150px);
+  right: calc(100% + 5vw);
+  transform: rotate(-17deg);
+}
+.v3 .jTitle > .art-book {
+  right: auto;
+  left: calc(100% + 5vw);
+  transform: rotate(16deg);
+}
+.v3 .jTitle h1 {
+  font-size: clamp(4rem, 7.5vw, 7.5rem);
+}
+.v3 .jCard-tile {
+  border: 1px solid var(--jRule);
+  border-radius: 24px;
+  padding: 10px 10px 24px;
+  background: white;
+  box-shadow: 0 4px 15px #6265900c;
+}
+.v3 .jCard-tile .jWords {
+  padding: 0 4%;
+}
+.v3 .jCard-tile .jArrow {
+  top: 22px;
+  right: 22px;
+}
+
+/* Desk, Dev & Canvas+ */
+.jPane {
+  border: 1px solid #dbdee9;
+  border-radius: 22px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+  box-shadow:
+    0 12px 42px #1924430c,
+    0 2px 4px #1924430a;
+  background: #fff;
+}
+.jWindow {
+  grid-column: 1/-1;
+  position: relative;
+  min-height: 52px;
+  border-bottom: 1px solid var(--jRule);
+  justify-content: center;
+  background: linear-gradient(white, #f6f7fc);
+  font: 600 0.86rem var(--sans);
+  color: var(--jGray);
+}
+.jWindow .lights {
+  position: absolute;
+  inset: auto auto auto 20px;
+}
+.jWindow span {
+  gap: 10px;
+}
+.jOptions button {
+  gap: 16px;
+  text-align: left;
+  border-radius: 14px;
+  padding: 14px;
+}
+.jOptions button[aria-pressed='true'],
+.jOptions button:hover {
+  background: var(--tint);
+  color: var(--jAccent);
+}
+.jOptions .jArt {
+  width: 64px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  padding: 8px;
+  grid-template-rows: 100%;
+}
+.jOptions strong {
+  display: block;
+  font-size: 1.06rem;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+.jOptions .jMeta {
+  margin-bottom: 6px;
+  font-size: 0.74rem;
+}
+.jPreview {
+  padding: clamp(24px, 3vw, 50px);
+  display: flex;
+  flex-flow: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.jPreview .jArt {
+  width: 100%;
+  aspect-ratio: 2.1;
+  padding: 3%;
+  grid-template-rows: 100%;
+  margin-bottom: 28px;
+}
+.jPreview h2 {
+  font-size: clamp(1.85rem, 2.55vw, 2.9rem);
+  margin: 13px 0 16px;
+  text-wrap: pretty;
+}
+.jPreview p {
+  margin-bottom: 16px;
+}
+.jPreview .jMore,
+.v8 .jMore {
+  padding: 13px 21px;
+  border-radius: 12px;
+  background: var(--jAccent);
+  color: white;
+}
+.v4 .jOptions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: center;
+  gap: 10px;
+  padding: 6%;
+  background: #f8f9ff;
+  border-right: 1px solid var(--jRule);
+}
+.v4 .jOptions button {
+  flex-flow: column;
+  text-align: center;
+  gap: 14px;
+  padding: 16px 8px;
+  border: 1px solid transparent;
+  justify-content: flex-start;
+}
+.v4 .jOptions button[aria-pressed='true'] {
+  border-color: #aabbff;
+}
+.v4 .jOptions .jArt {
+  width: 80%;
+  max-width: 100px;
+  padding: 0;
+  background: none;
+}
+.v4 .jOptions strong {
+  font-size: clamp(0.86rem, 1.14vw, 1.1rem);
+  font-weight: 650;
+}
+.v4 .jOptions .jMeta {
+  display: none;
+}
+.v7 .jTitle h1,
+.v7 .jTitle h1 em {
+  font: 600 clamp(2.3rem, 4.7vw, 5rem) / 1 var(--mono);
+  letter-spacing: -0.085em;
+}
+.v7 .jBuilding,
+.v7 .jFilters,
+.v7 .jWindow {
+  font-family: var(--mono);
+}
+.v7 .jFilters button {
+  border-radius: 8px;
+  font-size: 0.83rem;
+}
+.v7 .jPane,
+.v10 .jPane {
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+}
+.v7 .jOptions,
+.v10 .jOptions {
+  display: flex;
+  flex-flow: column;
+  padding: 13px;
+  align-self: start;
+}
+.v7 .jOptions .jArt {
+  background: none;
+  width: 54px;
+  padding: 4px;
+}
+.v7 .jPreview {
+  background: #151c34;
+  color: #fff;
+  --jAccent: #a9c5ff;
+  --jGray: #c9d5ff;
+  --muted: #d1d8ea;
+  padding: clamp(20px, 2.5vw, 40px);
+}
+.v7 .jPreview .jArt {
+  width: 120px;
+  aspect-ratio: 1;
+  background: none;
+  padding: 0;
+}
+.jPreview pre {
+  font: 0.9rem/1.57 var(--mono);
+  color: #b5f6da;
+  width: 100%;
+  margin: 8px 0 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.v7 .jPreview .jMore {
+  color: white;
+  background: #354474;
+}
+.v10 .jPane {
+  box-shadow: none;
+  border: 0;
+  gap: 3%;
+  overflow: visible;
+}
+.v10 .jOptions {
+  border-radius: 22px;
+  padding: 12px;
+  gap: 4px;
+  border: 1px solid var(--jRule);
+}
+.v10 .jOptions .jArt {
+  background: none;
+  padding: 5px;
+}
+.v10 .jPreview {
+  background: linear-gradient(#f4f6fe, #fcfcff);
+  border-radius: 22px;
+  justify-content: flex-start;
+}
+.v10 .jPreview .jArt {
+  aspect-ratio: 2.8;
+  background: linear-gradient(150deg, #d0e7ff, #ffe3f3);
+  padding: 2%;
+}
+.v10 .jPreview p + p {
+  font-size: 1rem;
+  color: var(--jGray);
+}
+
+/* Notas */
+.v5 .jBody {
+  padding: clamp(22px, 4vw, 60px) 5%;
+  margin-top: 3vw;
+  background:
+    linear-gradient(90deg, #c3d6ff33 1px, transparent 1px),
+    linear-gradient(0deg, #c3d6ff33 1px, transparent 1px), #fffef9;
+  background-size: 26px 26px;
+  border-radius: 20px;
+  border: 1px solid #dedfd8;
+}
+.v5 .jTitle h1,
+.v5 .jTitle h1 em {
+  font:
+    700 clamp(3rem, 6.2vw, 6.75rem) / 0.96 caveat,
+    cursive;
+  letter-spacing: -0.058em;
+}
+.v5 .jTitle h1 em {
+  background: linear-gradient(transparent 73%, #ffea85 73% 87%, transparent 87%);
+}
+.v5 .jTitle .art {
+  width: clamp(62px, 6.6vw, 96px);
+  position: absolute;
+  left: 100%;
+  bottom: 1px;
+  transform: rotate(7deg);
+}
+.v5 .jFilters button {
+  min-height: 36px;
+  font:
+    650 1.35rem/1 caveat,
+    cursive;
+  padding: 0 0.68em;
+  background: none;
+  border-color: transparent;
+  color: var(--jAccent);
+}
+.v5 .jFilters button[aria-pressed='true'] {
+  background: #ffec8e;
+  box-shadow: none;
+  transform: rotate(-4deg);
+}
+.jCard-line {
+  border-top: 1px solid #bac3da;
+  gap: 4%;
+  padding: 22px 0;
+}
+.jNumber {
+  font:
+    600 2.2rem/1 caveat,
+    cursive;
+  color: var(--jAccent);
+  flex-shrink: 0;
+}
+.jCard-line .jArt {
+  width: 10%;
+  aspect-ratio: 1;
+  grid-template-rows: 100%;
+  background: none;
+  flex-shrink: 0;
+}
+.jCard-line .jArrow {
+  margin-left: auto;
+}
+.jCard-line .jWords strong {
+  font-size: clamp(1.4rem, 2.2vw, 2.1rem);
+}
+.jCard-line .jIntro {
+  max-width: none;
+}
+
+/* Stack */
+.v6 .jTiles {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.v6 .jCard-tile {
+  position: relative;
+  min-height: 260px;
+  display: flex;
+  flex-flow: column;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(16px, 2vw, 32px);
+  border-radius: 24px;
+  isolation: isolate;
+}
+.v6 .jCard-tile:nth-child(1),
+.v6 .jCard-tile:nth-child(6) {
+  grid-column: span 2;
+}
+.v6 .jCard-tile .jArt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: inherit;
+  z-index: -1;
+  justify-items: start;
+  align-items: start;
+  padding: inherit;
+}
+.v6 .jArt .art {
+  width: auto;
+  height: clamp(94px, 8.5vw, 140px);
+}
+.v6 .jCard-tile::before {
+  content: '';
+  height: clamp(94px, 8.5vw, 140px);
+}
+.v6 .jCard-tile .jArrow {
+  right: 20px;
+  top: 20px;
+}
+.v6 .jCard-tile .jWords {
+  padding: 0;
+}
+.v6 .jCard-tile:nth-child(1) .jArt,
+.v6 .jCard-tile:nth-child(6) .jArt {
+  justify-items: end;
+  align-items: center;
+}
+.v6 .jCard-tile:nth-child(1) .art,
+.v6 .jCard-tile:nth-child(6) .art {
+  width: 48%;
+  height: 90%;
+}
+.v6 .jCard-tile:nth-child(1) .jWords,
+.v6 .jCard-tile:nth-child(6) .jWords {
+  width: 53%;
+}
+.v6 .jCard-tile:nth-child(1) strong,
+.v6 .jCard-tile:nth-child(6) strong {
+  font-size: clamp(1.65rem, 2.85vw, 3.2rem);
+}
+
+/* Pop & Aura */
+.v8 .jCard-feature,
+.v9 .jCard-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 5%;
+  background: linear-gradient(130deg, #d2e1ff, #f7efff 44%, #f5f7ff);
+  padding: 3% 6%;
+  border-radius: 28px;
+}
+.v8 .jCard-feature .jArt,
+.v9 .jCard-feature .jArt {
+  aspect-ratio: 1.23;
+  background: none;
+  grid-template-rows: 100%;
+  padding: 4%;
+}
+.v8 .jCard-feature .jWords,
+.v9 .jCard-feature .jWords {
+  gap: 16px;
+}
+.jCarousel {
+  position: relative;
+}
+.jControls {
+  gap: 14px;
+  justify-content: center;
+  margin: 20px auto 22px;
+  font: 600 0.84rem var(--mono);
+}
+.jControls button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid var(--jRule);
+  display: grid;
+  place-items: center;
+}
+.jControls button:hover {
+  background: var(--tint);
+  color: var(--jAccent);
+}
+.jStrip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+.jStrip button {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 8px;
+  border: 1px solid var(--jRule);
+  border-radius: 18px;
+  font: 650 0.92rem/1.16 var(--sans);
+  letter-spacing: -0.02em;
+}
+.jStrip button[aria-pressed='true'] {
+  background: var(--tint);
+  border-color: var(--jAccent);
+  color: var(--jAccent);
+}
+.jStrip .art {
+  width: 70px;
+  height: 70px;
+}
+.v9 .jCard-feature {
+  background:
+    radial-gradient(ellipse at 14% -15%, #d6faf9, transparent 63%),
+    radial-gradient(ellipse at 85% 0, #fcdeff, transparent 65%),
+    linear-gradient(150deg, #e0e5ff, #dbd7ff);
+  padding: 2% 6%;
+  margin-bottom: 30px;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  border-radius: 36px;
+}
+.v9 .jCard-feature .jArt {
+  order: 1;
+  transform: rotate(7deg);
+  aspect-ratio: 1;
+}
+.v9 .jCard-feature strong {
+  font: 400 clamp(2.5rem, 5.2vw, 5.1rem) / 1 var(--serif);
+  letter-spacing: -0.03em;
+}
+.v9 .jCard-feature .jMeta,
+.v8 .jCard-feature .jMeta {
+  font-size: 0.91rem;
+}
+.v9 .jCard-tile .jArt {
+  aspect-ratio: 2.2;
+}
+.v9 .jTitle h1 {
+  font: 400 clamp(3rem, 6vw, 6rem) / 1 var(--serif);
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 1020px) {
+  .jFilters button {
+    padding-inline: 1em;
+  }
+  .jStrip {
+    gap: 8px;
+  }
+  .jStrip button {
+    font-size: 0.84rem;
+  }
+  .v4 .jOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 3%;
+  }
+  .v7 .jOptions,
+  .v10 .jOptions {
+    padding: 6px;
+  }
+  .v7 .jOptions button,
+  .v10 .jOptions button {
+    padding: 12px;
+    gap: 10px;
+  }
+  .v7 .jOptions .jMeta,
+  .v10 .jOptions .jMeta {
+    display: none;
+  }
+  .v7 .jOptions .jArt,
+  .v10 .jOptions .jArt {
+    width: 47px;
+  }
+  .v7 .jOptions strong,
+  .v10 .jOptions strong {
+    font-size: 0.96rem;
+  }
+  .v6 .jTiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .v6 .jCard-tile:nth-child(1),
+  .v6 .jCard-tile:nth-child(6) {
+    grid-column: span 1;
+  }
+  .v6 .jCard-tile:nth-child(1) .jArt,
+  .v6 .jCard-tile:nth-child(6) .jArt {
+    justify-items: start;
+    align-items: start;
+  }
+  .v6 .jCard-tile:nth-child(1) .art,
+  .v6 .jCard-tile:nth-child(6) .art {
+    width: auto;
+    height: 98px;
+  }
+  .v6 .jCard-tile:nth-child(1) .jWords,
+  .v6 .jCard-tile:nth-child(6) .jWords {
+    width: 100%;
+  }
+  .v6 .jCard-tile:nth-child(1) strong,
+  .v6 .jCard-tile:nth-child(6) strong {
+    font-size: 1.3rem;
+  }
+  .v5 .jFilters {
+    gap: 1px;
+  }
+  .v5 .jFilters button {
+    font-size: 1.18rem;
+  }
+}
+@media (max-width: 820px) {
+  .jBody {
+    padding-top: 22px;
+  }
+  .jHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .jTitle h1 {
+    font-size: clamp(3rem, 10vw, 4.2rem);
+  }
+  .jFilters {
+    padding: 0;
+  }
+  .jTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .v1 .jStories {
+    gap: 4%;
+  }
+  .jCard-row .jWords strong {
+    font-size: 1.07rem;
+  }
+  .jCard-row .jMeta {
+    font-size: 0.73rem;
+  }
+  .jCard-row .jArt {
+    width: 19%;
+  }
+  .v2 .jBody {
+    display: block;
+  }
+  .v2 .jHead {
+    text-align: left;
+  }
+  .v2 .jTitle {
+    padding-right: 30%;
+  }
+  .v2 .jTitle .art {
+    width: auto;
+    height: 100%;
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+  .v2 .jBuilding {
+    justify-content: flex-start;
+  }
+  .v2 .jTitle h1 {
+    font-size: clamp(2.5rem, 6.7vw, 3.6rem);
+  }
+  .v2 .jFilters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: 16px;
+    gap: 4px;
+  }
+  .v2 .jFilters button {
+    padding: 8px 2px;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.92rem;
+  }
+  .v2 .jFilters .art {
+    width: 29px;
+    height: 29px;
+  }
+  .v3 .jTitle h1 {
+    font-size: clamp(2.6rem, 8.8vw, 4.5rem);
+  }
+  .v3 .jTitle .art {
+    width: 12vw;
+  }
+  .v5 .jTitle h1,
+  .v5 .jTitle h1 em {
+    font-size: clamp(2.4rem, 8vw, 4.6rem);
+  }
+  .v5 .jTitle .art {
+    width: 12vw;
+    left: 104%;
+  }
+  .v7 .jPane,
+  .v10 .jPane {
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  }
+  .v7 .jOptions button,
+  .v10 .jOptions button {
+    padding: 10px 8px;
+  }
+  .jStrip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 670px) {
+  .jBody {
+    padding-top: 18px;
+  }
+  .jHead {
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .jBuilding {
+    font-size: 0.85rem;
+    margin: 0 0 10px;
+  }
+  .jTitle h1 {
+    font-size: clamp(2.5rem, 13vw, 4.2rem);
+  }
+  .jFilters {
+    font-size: clamp(0.78rem, 3.62vw, 0.93rem);
+    gap: 5px;
+    width: 100%;
+    max-width: 410px;
+  }
+  .jFilters button {
+    min-height: 38px;
+    padding-inline: 0.62em;
+    flex: 1 1 auto;
+  }
+  .jMeta {
+    font-size: 0.77rem;
+    gap: 7px;
+  }
+  .jMeta span {
+    gap: 7px;
+  }
+  .jWords {
+    gap: 7px;
+  }
+  .jWords strong {
+    font-size: clamp(1.06rem, 4.4vw, 1.3rem);
+  }
+  .jCard-feature strong {
+    font-size: clamp(1.67rem, 7vw, 2.55rem);
+  }
+  .jIntro {
+    font-size: 0.97rem;
+  }
+  .jMore {
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+  .jCard-row .jArt {
+    width: 18%;
+  }
+  .v1 .jStories {
+    display: block;
+  }
+  .v1 .jCard-feature .jArt {
+    aspect-ratio: 1.65;
+    padding: 4%;
+    border-radius: 18px;
+  }
+  .v1 .jCard-feature .jWords {
+    margin-top: 17px;
+    gap: 9px;
+  }
+  .jCard-row:first-child {
+    margin-top: 24px;
+    border-top: 1px solid var(--jRule);
+    padding-top: 16px;
+  }
+  .v2 .jHead {
+    padding: 16px 12px 12px;
+  }
+  .v2 .jTitle {
+    padding-right: 27%;
+  }
+  .v2 .jTitle h1 {
+    font-size: clamp(1.76rem, 8vw, 3rem);
+  }
+  .v2 .jBuilding {
+    font-size: 0.77rem;
+  }
+  .v2 .jTitle .art {
+    height: 110%;
+    max-width: 27%;
+  }
+  .v2 .jFilters button {
+    flex-direction: column;
+    font-size: 0.79rem;
+    gap: 4px;
+  }
+  .v2 .jTiles {
+    gap: 23px 14px;
+  }
+  .v2 .jCard-tile {
+    gap: 10px;
+  }
+  .v2 .jCard-tile .jArt {
+    aspect-ratio: 1.22;
+    padding: 12%;
+    border-radius: 14px;
+  }
+  .v2 .jCard-tile .jWords {
+    padding-right: 0;
+  }
+  .v2 .jArrow,
+  .v2 .jMeta span,
+  .v6 .jMeta span {
+    display: none;
+  }
+  .v2 .jWords strong {
+    font-size: clamp(0.96rem, 4.2vw, 1.24rem);
+    line-height: 1.15;
+  }
+  .v3 .jHead {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .v3 .jTitle h1 {
+    font-size: 10vw;
+  }
+  .v3 .jTitle > .art {
+    right: calc(100% + 2vw);
+    width: 14vw;
+  }
+  .v3 .jTitle > .art-book {
+    left: calc(100% + 2vw);
+    right: auto;
+  }
+  .v3 .jTiles,
+  .v9 .jTiles {
+    grid-template-columns: 1fr;
+  }
+  .v3 .jCard-tile {
+    gap: 14px;
+    padding-bottom: 18px;
+    border-radius: 20px;
+  }
+  .v3 .jCard-tile .jWords {
+    padding: 0 2%;
+    gap: 9px;
+  }
+  .v3 .jCard-tile strong {
+    font-size: 1.45rem;
+  }
+  .v3 .jCard-tile .jArt {
+    aspect-ratio: 1.85;
+    padding: 4%;
+  }
+  .v4 .jPane,
+  .v7 .jPane,
+  .v10 .jPane {
+    display: flex;
+    flex-direction: column;
+    border-radius: 17px;
+  }
+  .v4 .jOptions,
+  .v7 .jOptions,
+  .v10 .jOptions {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2px;
+    padding: 10px 8px;
+    border: none;
+  }
+  .jOptions button[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 1px #aabbff;
+  }
+  .v4 .jOptions button,
+  .v7 .jOptions button,
+  .v10 .jOptions button {
+    padding: 5px 4px;
+    border-radius: 9px;
+    gap: 0;
+    justify-content: center;
+    align-items: center;
+  }
+  .jOptions button > span:last-child {
+    display: none;
+  }
+  .v4 .jOptions .jArt,
+  .v7 .jOptions .jArt,
+  .v10 .jOptions .jArt {
+    width: 100%;
+    padding: 0;
+  }
+  .jPreview {
+    padding: 17px 16px 22px;
+  }
+  .jPreview h2 {
+    font-size: clamp(1.6rem, 6.4vw, 2.1rem);
+    margin: 10px 0 12px;
+  }
+  .jPreview p {
+    font-size: 1rem;
+  }
+  .jPreview .jArt {
+    aspect-ratio: 1.68;
+    margin-bottom: 20px;
+    padding: 4%;
+  }
+  .jPreview .jMore,
+  .v8 .jMore {
+    font-size: 0.92rem;
+    padding: 11px 15px;
+  }
+  .jWindow {
+    min-height: 40px;
+    font-size: 0.78rem;
+  }
+  .jWindow .lights {
+    left: 12px;
+  }
+  .v4 .jOptions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+  .v4 .jOptions .jArt {
+    width: 65%;
+    max-width: 64px;
+  }
+  .v7 .jWindow {
+    justify-content: flex-end;
+    font-size: clamp(0.61rem, 2.7vw, 0.82rem);
+    padding-right: 12px;
+  }
+  .v7 .jFilters button {
+    font-size: clamp(0.7rem, 3.3vw, 0.85rem);
+  }
+  .v7 .jPreview {
+    padding: 16px;
+  }
+  .jPreview pre {
+    font-size: 0.78rem;
+  }
+  .v10 .jPane {
+    gap: 14px;
+  }
+  .v10 .jOptions {
+    background: #f6f7fc;
+    border-radius: 14px;
+  }
+  .v10 .jPreview .jArt {
+    aspect-ratio: 1.8;
+    padding: 4%;
+  }
+  .v10 .jPreview p + p {
+    font-size: 0.93rem;
+  }
+  .v5 .jBody {
+    padding: 22px 12px;
+  }
+  .v5 .jTitle h1,
+  .v5 .jTitle h1 em {
+    font-size: 10vw;
+  }
+  .v5 .jTitle .art {
+    width: 15vw;
+  }
+  .v5 .jFilters button {
+    padding-inline: 0.32em;
+    font-size: clamp(1rem, 4.8vw, 1.23rem);
+  }
+  .jCard-line {
+    gap: 12px;
+    padding: 18px 0;
+  }
+  .jCard-line .jArt {
+    width: 21%;
+  }
+  .jCard-line .jNumber,
+  .jCard-line .jArrow {
+    display: none;
+  }
+  .jCard-line .jWords strong {
+    font-size: 1.14rem;
+  }
+  .jCard-line .jIntro {
+    font-size: 0.89rem;
+    line-height: 1.37;
+  }
+  .v6 .jTiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .v6 .jCard-tile {
+    padding: 14px;
+    min-height: 198px;
+    gap: 16px;
+    border-radius: 17px;
+  }
+  .v6 .jCard-tile:nth-child(1),
+  .v6 .jCard-tile:nth-child(6) {
+    grid-column: span 2;
+    min-height: 170px;
+    justify-content: center;
+  }
+  .v6 .jCard-tile:nth-child(1) .jArt,
+  .v6 .jCard-tile:nth-child(6) .jArt {
+    align-items: center;
+    justify-items: end;
+  }
+  .v6 .jCard-tile:nth-child(1) .art,
+  .v6 .jCard-tile:nth-child(6) .art {
+    width: 44%;
+    height: 100%;
+  }
+  .v6 .jCard-tile:nth-child(1) .jWords,
+  .v6 .jCard-tile:nth-child(6) .jWords {
+    width: 54%;
+  }
+  .v6 .jCard-tile:nth-child(1) strong,
+  .v6 .jCard-tile:nth-child(6) strong {
+    font-size: clamp(1.38rem, 6.5vw, 2rem);
+  }
+  .v6 .jCard-tile:nth-child(1)::before,
+  .v6 .jCard-tile:nth-child(6)::before {
+    display: none;
+  }
+  .v6 .jCard-tile .jArrow {
+    right: 10px;
+    top: 10px;
+    width: 16px;
+  }
+  .v6 .jCard-tile .jWords strong {
+    font-size: clamp(0.95rem, 4.1vw, 1.3rem);
+  }
+  .v6 .jCard-tile::before,
+  .v6 .jArt .art {
+    height: 72px;
+  }
+  .v8 .jCard-feature,
+  .v9 .jCard-feature {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px 20px 21px;
+    border-radius: 22px;
+  }
+  .v8 .jCard-feature .jWords,
+  .v9 .jCard-feature .jWords {
+    gap: 10px;
+  }
+  .v8 .jCard-feature .jArt,
+  .v9 .jCard-feature .jArt {
+    aspect-ratio: 1.67;
+    padding: 1%;
+  }
+  .jControls {
+    margin: 15px auto;
+  }
+  .jStrip button {
+    font-size: 0.76rem;
+    gap: 8px;
+    padding: 12px 6px;
+    border-radius: 13px;
+  }
+  .jStrip .art {
+    width: 54px;
+    height: 54px;
+  }
+  .v9 .jCard-feature {
+    margin-bottom: 20px;
+    position: relative;
+    padding: 26px 20px;
+  }
+  .v9 .jCard-feature .jWords {
+    gap: 16px;
+  }
+  .v9 .jCard-feature .jArt {
+    position: absolute;
+    right: 5%;
+    top: 16px;
+    aspect-ratio: 1;
+    width: 31%;
+  }
+  .v9 .jCard-feature strong {
+    font-size: clamp(2.13rem, 9vw, 3.5rem);
+    max-width: 68%;
+  }
+  .v9 .jCard-feature .jMeta {
+    font-size: 0.78rem;
+    max-width: 65%;
+  }
+  .v9 .jCard-tile {
+    flex-flow: row;
+    align-items: center;
+    gap: 14px;
+  }
+  .v9 .jCard-tile .jArt {
+    aspect-ratio: 1;
+    width: 26%;
+    flex-shrink: 0;
+    padding: 3%;
+  }
+  .v9 .jCard-tile .jArrow {
+    top: calc(50% - 10px);
+  }
+}
+@media (max-width: 355px) {
+  .jFilters {
+    gap: 3px;
+  }
+  .jFilters button {
+    padding-inline: 0.52em;
+  }
+  .jCard-row .jArrow {
+    display: none;
+  }
+  .v7 .jTitle h1,
+  .v7 .jTitle h1 em {
+    font-size: 10.6vw;
+  }
+}
+
+.v1 .jBody a.jCard-feature {
+  display: block;
+}
+.jBody .jCard-row,
+.jBody .jCard-line {
+  flex-direction: row;
+}
+.v9 .jBody .jCard-feature,
+.v8 .jBody .jCard-feature {
+  display: grid;
+}
+.v6 .jBody .jCard-tile {
+  display: flex;
+}
+.jBody .jPreview .jArt {
+  max-height: 280px;
+  min-height: 0;
+  overflow: hidden;
+}
+.jBody .jPreview .jArt .art {
+  max-height: 230px;
+  height: 100%;
+  width: auto;
+}
+@media (max-width: 670px) {
+  .v9 .jBody .jCard-tile {
+    flex-direction: row;
+  }
+  .v9 .jBody .jCard-feature .jArt,
+  .v9 .jBody .jCard-tile .jArt {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .v9 .jBody .jCard-feature .jArt .art,
+  .v9 .jBody .jCard-tile .jArt .art {
+    height: auto;
+  }
+  .jBody .jPreview .jArt {
+    height: 166px;
+    aspect-ratio: auto;
+  }
+  .jBody .jPreview .jArt .art {
+    max-height: 145px;
+  }
+}
