@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm'
 import { gzipSync } from 'node:zlib'
 import { readdirSync } from 'node:fs'
 import assert from 'node:assert/strict'
@@ -9,6 +10,27 @@ const live = read('robots.txt').includes('Allow: /')
 const titles = new Set()
 for (const url of paths) {
   const page = read(url.pathname + 'index.html')
+  const firstVisit = page.match(/<script>([\s\S]*?)<\/script>/)?.[1]
+  if (!url.pathname.startsWith('/en/')) {
+    assert.ok(firstVisit)
+    const englishURL = page.match(/hreflang="en" href="([^"]+)"/)[1]
+    const resolveFirstVisit = (language, preference, query = '') => {
+      let target
+      runInNewContext(firstVisit, {
+        URL,
+        location: { href: url.href + query + '#section', replace: (href) => (target = href) },
+        navigator: { languages: [language] },
+        localStorage: { getItem: () => preference },
+      })
+      return target
+    }
+    assert.equal(resolveFirstVisit('en-US', null), englishURL + '#section')
+    assert.equal(resolveFirstVisit('es-MX', 'en'), englishURL + '#section')
+    assert.equal(resolveFirstVisit('es-MX', null), undefined)
+    assert.equal(resolveFirstVisit('en', 'es'), undefined)
+    assert.equal(resolveFirstVisit('en', null, '?lang=es'), undefined)
+  } else assert.equal(firstVisit, undefined)
+
   assert.equal(
     url.origin,
     new URL(process.env.VITE_SITE_ORIGIN || 'https://www.marioibarra.me').origin,

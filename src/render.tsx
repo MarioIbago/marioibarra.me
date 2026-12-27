@@ -78,7 +78,25 @@ export function render(path: string, live: boolean) {
       },
     ],
   }
-  const head = `<title>${escape(title)}</title>
+  // Resolve the language before loading styles or hydration code. Each
+  // localized document owns its canonical URL, hreflang and structured data.
+  const earlyLanguage =
+    lang === 'es'
+      ? `<script>
+  (() => {
+    const u = new URL(location.href)
+    const explicit = u.searchParams.get('lang')
+    if (explicit || u.searchParams.has('page') || u.searchParams.has('post')) return
+    let preference
+    try { preference = localStorage.getItem('marioibarra.language') } catch {}
+    if (preference ? preference === 'en' : /^en(-|$)/i.test(navigator.languages?.[0] || navigator.language)) {
+      u.pathname = ${JSON.stringify(pathFor(page, 'en', slug))}
+      location.replace(u.href)
+    }
+  })()
+  </script>`
+      : ''
+  const head = `${earlyLanguage}<title>${escape(title)}</title>
     <meta name="author" content="Mario Ibarra Gómez"/>
     <meta name="description" content="${escape(description)}"/>
     <meta name="robots" content="${live ? 'index,follow,max-image-preview:large' : 'noindex,nofollow'}"/>
