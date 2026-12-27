@@ -1,6 +1,5 @@
 @import '@fontsource/instrument-serif/latin-400-italic.css';
 @import '@fontsource/instrument-serif/latin-400.css';
-@import '@fontsource/anton/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-600.css';
 @font-face {
@@ -10,29 +9,15 @@
   src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
 }
 @font-face {
-  font-family: instrument-sans;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url('@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2')
-    format('woff2');
-}
-@font-face {
   font-family: manrope;
   font-weight: 100 1000;
   font-display: swap;
   src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
 }
-@font-face {
-  font-family: caveat;
-  font-weight: 100 1000;
-  font-display: swap;
-  src: url('@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2') format('woff2');
-}
 :root {
   --sans: dm-sans, Arial, sans-serif;
   --mono: 'IBM Plex Mono', monospace;
   --serif: 'Instrument Serif', Georgia, serif;
-  --fat: Anton, Impact, sans-serif;
   --nav-h: 86px;
   font-family: var(--sans);
   scroll-behavior: smooth;

@@ -1,19 +1,9 @@
 import { useState } from 'react'
-import {
-  LayoutGrid,
-  List,
-  GalleryHorizontal,
-  Plus,
-  Mail,
-  Copy,
-  Check,
-  ArrowRight,
-  ArrowUpRight,
-  ArrowUp,
-} from 'lucide-react'
+import { Mail, Copy, Check, ArrowRight, ArrowUpRight, ArrowUp } from 'lucide-react'
 import { useSite } from './store'
-import { Art, Cover, Reel, Social, showcase } from './hero'
-import { mail, two } from './content'
+import { Art, Social } from './hero'
+import { Projects } from './components/Projects'
+import { mail } from './content'
 import { Stack, Bio } from './components/Profile'
 import { Pipeline } from './components/Pipeline'
 import './sections.css'
@@ -39,60 +29,6 @@ export function CopyEmail() {
           ? t('Copiado', 'Copied')
           : t('Copiar', 'Copy')}
     </button>
-  )
-}
-
-export function Projects() {
-  const { work, c, t, v, href } = useSite()
-  const [mode, setMode] = useState([5, 7].includes(v) ? 'list' : 'grid')
-  const options = [
-    { id: 'grid', label: t('Cuadrícula', 'Grid'), Icon: LayoutGrid },
-    { id: 'list', label: t('Lista', 'List'), Icon: List },
-    { id: 'reel', label: t('Carrusel', 'Carousel'), Icon: GalleryHorizontal },
-  ]
-  return (
-    <section className="projects" id="projects">
-      <div className="projectHeading">
-        <h2>
-          {c.projects} <span>{two(work.length)}</span>
-        </h2>
-        <div
-          className="viewModes"
-          role="group"
-          aria-label={t('Vista de proyectos', 'Project view')}
-        >
-          {options.map(({ id, label, Icon }) => (
-            <button
-              key={id}
-              aria-label={label}
-              title={label}
-              aria-pressed={mode === id}
-              onClick={() => setMode(id)}
-            >
-              <Icon />
-            </button>
-          ))}
-        </div>
-      </div>
-      {mode === 'reel' ? (
-        <Reel />
-      ) : (
-        <div className={mode === 'list' ? 'showList' : 'showGrid'}>
-          {work.map((p, i) => (
-            <a key={p.id} className="project" href={href('project/' + p.id)}>
-              <Cover p={p} lazy={i > 2} />
-              <div className="projectLabel">
-                <h3 className={'brandName name-' + p.id}>{p.name}</h3>
-                <p>{p.lead}</p>
-              </div>
-              <span className="read">
-                <Plus />
-              </span>
-            </a>
-          ))}
-        </div>
-      )}
-    </section>
   )
 }
 
@@ -228,10 +164,10 @@ export function Footer() {
 }
 
 export function Sections() {
-  const { c, t, v } = useSite()
+  const { c } = useSite()
   return (
     <main className="wrap portfolio">
-      {!showcase(v) && <Projects />}
+      <Projects />
       <aside className="stats">
         <div>
           <b>120+</b>

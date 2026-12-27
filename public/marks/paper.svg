@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <g fill="none" stroke="#927849" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 51C10 42 7 28 12 15" />
+    <path d="M43 51c11-9 14-23 9-36" />
+    <path d="M14 19c5-1 8 1 10 5M11 27c5-1 9 1 11 5M12 36c5-1 8 1 10 5M16 44c4 0 7 2 8 5" />
+    <path d="M50 19c-5-1-8 1-10 5M53 27c-5-1-9 1-11 5M52 36c-5-1-8 1-10 5M48 44c-4 0-7 2-8 5" />
+    <path d="M28 54c2-3 6-3 8 0" />
+  </g>
+  <text x="32" y="39" text-anchor="middle" font-family="Georgia, serif" font-size="29" fill="#927849">P</text>
+</svg>

@@ -3,18 +3,6 @@ export const mail = 'mario.ibarra@jarnes.mx'
 export const two = (n: number) => String(n).padStart(2, '0')
 export { posts, type Post } from './posts'
 export const linkedin = 'https://www.linkedin.com/in/marioibarrag/'
-export const designs = [
-  'Bit+',
-  'Split',
-  'Orbit',
-  'Desk',
-  'Notas',
-  'Stack',
-  'Dev',
-  'Pop',
-  'Aura',
-  'Canvas+',
-]
 export const copy = (t: Translate) => ({
   intro: t('Desarrollo soluciones impulsadas por IA.', 'I build AI-powered solutions.'),
   projects: t('Proyectos', 'Projects'),

@@ -1,0 +1,260 @@
+.brandName {
+  display: flex;
+  align-items: center;
+  gap: 0.43em;
+  font-family: var(--sans);
+  font-weight: 670;
+  letter-spacing: -0.038em;
+  line-height: 1.12;
+}
+.brandName .mark {
+  width: 1.43em;
+  height: 1.43em;
+  object-fit: contain;
+  flex-shrink: 0;
+  border-radius: 28%;
+}
+.mark-paper {
+  background: #faf4e9;
+}
+.mark-jarnes {
+  box-shadow: inset 0 0 0 1px var(--hair);
+}
+.caseTop h1.brandName {
+  font-size: clamp(1.78rem, 6.9vw, 4.3rem);
+  letter-spacing: -0.044em;
+}
+.caseTop .brandName .mark {
+  width: 1.18em;
+  height: 1.18em;
+}
+.projects .project .brandName {
+  font-size: clamp(1.23rem, 1.86vw, 1.58rem);
+}
+.reel {
+  display: grid;
+  grid-template-columns: minmax(262px, 29%) minmax(0, 1fr);
+  gap: clamp(18px, 2.35vw, 34px);
+}
+.reelMenu {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+  padding: 10px;
+  background: #f6f7fb;
+  border-radius: var(--r);
+}
+.reelMenu button {
+  width: 100%;
+  border-radius: calc(var(--r) - 8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  padding: 10px clamp(12px, 1.4vw, 20px);
+  border: 1px solid transparent;
+  transition: background 0.2s;
+}
+.reelMenu .brandName {
+  gap: 0.64em;
+  font-size: clamp(1rem, 1.44vw, 1.26rem);
+}
+.reelMenu .mark {
+  width: 1.96em;
+  height: 1.96em;
+}
+.reelMenu svg {
+  color: var(--accent);
+  opacity: 0;
+}
+.reelMenu button:hover {
+  background: #ffffffa8;
+}
+.reelMenu button[aria-pressed='true'] {
+  background: white;
+  border-color: #c0ceff;
+  color: var(--accent);
+  box-shadow: var(--shadow);
+}
+.reelMenu button[aria-pressed='true'] svg {
+  opacity: 1;
+}
+.reelImage {
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+}
+.screen {
+  display: block;
+  border-radius: var(--r);
+}
+.screen .cover {
+  aspect-ratio: 2.03;
+}
+.screen .cover.cuantly {
+  background-image: linear-gradient(110deg, #d7e1ff, #e8dcff, #ffe4ef);
+}
+.screen .cover img {
+  width: 86%;
+  left: 7%;
+  top: 9%;
+}
+.reelSteps {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  gap: 7px;
+}
+.reelSteps button {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fffe;
+  border: 1px solid var(--hair);
+  box-shadow: 0 2px 10px #17224622;
+}
+.reelSteps button:hover {
+  background: #e6ebff;
+  color: var(--accent);
+}
+.reelInfo {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding-top: 20px;
+}
+.reelInfo .brandName {
+  font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+}
+.reelInfo .primary {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+.reelInfo p {
+  max-width: 56ch;
+  line-height: 1.43;
+}
+@media (max-width: 970px) {
+  .reelMenu {
+    padding: 7px;
+  }
+  .reelMenu button {
+    padding: 8px 12px;
+  }
+  .reelInfo .primary {
+    grid-row: 1;
+  }
+  .reelInfo p {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 820px) {
+  .reel {
+    grid-template-columns: 1fr;
+  }
+  .reelMenu {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 1fr);
+  }
+  .reelMenu button {
+    padding: 9px;
+  }
+  .reelMenu svg {
+    display: none;
+  }
+  .reelMenu .brandName {
+    gap: 9px;
+  }
+  .reelInfo .primary {
+    grid-row: 1/3;
+  }
+  .reelInfo p {
+    grid-column: 1;
+  }
+}
+@media (max-width: 650px) {
+  .reel {
+    gap: 14px;
+  }
+  .reelMenu {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    padding: 6px;
+    gap: 3px;
+  }
+  .reelMenu button {
+    padding: 7px 6px;
+    min-height: 46px;
+  }
+  .reelMenu .brandName {
+    font-size: clamp(0.9rem, 3.69vw, 1.09rem);
+    gap: 7px;
+  }
+  .reelMenu .mark {
+    width: 1.73em;
+    height: 1.73em;
+  }
+  .reelInfo {
+    padding-top: 13px;
+    gap: 9px;
+  }
+  .reelInfo .primary {
+    grid-row: 1;
+    min-height: 42px;
+    font-size: 0.88rem;
+    padding-inline: 14px;
+  }
+  .reelInfo .primary svg {
+    display: none;
+  }
+  .reelInfo p {
+    grid-column: 1/-1;
+    font-size: 1rem;
+  }
+  .reelInfo .brandName {
+    font-size: clamp(1.23rem, 4.9vw, 1.55rem);
+  }
+  .reelSteps {
+    bottom: 8px;
+    right: 8px;
+  }
+  .reelSteps button {
+    width: 39px;
+    height: 39px;
+  }
+  .screen .cover {
+    aspect-ratio: 1.65;
+  }
+  .screen .cover img {
+    width: 92%;
+    left: 4%;
+    top: 8%;
+  }
+  .projects .showList .project {
+    gap: 11px;
+  }
+  .projects .showList .brandName {
+    font-size: clamp(1rem, 4.6vw, 1.28rem);
+  }
+  .projects .showGrid .brandName {
+    font-size: 1.37rem;
+  }
+}
+@media (max-width: 365px) {
+  .reelMenu .brandName {
+    gap: 5px;
+  }
+  .reelMenu button {
+    padding: 7px 4px;
+  }
+  .reelMenu .mark {
+    width: 1.56em;
+    height: 1.56em;
+  }
+  .reelInfo .primary {
+    padding-inline: 10px;
+  }
+}

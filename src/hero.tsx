@@ -10,16 +10,14 @@ import {
   User,
   House,
   Layers,
-  ChevronLeft,
-  ChevronRight,
+  ArrowUpRight,
   Workflow,
   MapPin,
   Code2,
 } from 'lucide-react'
-import { shot, caption, linkedin, type Project } from './content'
+import { linkedin } from './content'
 import { useSite } from './store'
 
-export const showcase = (v: number) => [2, 10].includes(v)
 export function Social() {
   return (
     <a className="linkedin" href={linkedin} target="_blank" rel="noreferrer">
@@ -130,19 +128,14 @@ export function Art({ id, extra = '' }: { id: string; extra?: string }) {
     />
   )
 }
-export function Lights() {
-  return (
-    <div className="lights" aria-hidden="true">
-      <i />
-      <i />
-      <i />
-    </div>
-  )
-}
 function Identity() {
-  const { t, c, v, href, lang } = useSite()
+  const { t, c, href, lang } = useSite()
   return (
     <div className="identity">
+      <a className="building" href={href('blog')}>
+        <Code2 />
+        Building in public
+      </a>
       <h1>
         Mario <em>Ibarra.</em>
       </h1>
@@ -174,218 +167,65 @@ function Identity() {
         </div>
       </div>
       <div className="actions">
-        {showcase(v) ? (
-          <a href={href('blog')} className="primary">
-            <BookOpen />
-            {c.notes}
-          </a>
-        ) : (
-          <a href={href('projects')} className="primary">
-            <Folder />
-            {c.see}
-          </a>
-        )}
+        <a href="#projects" className="primary">
+          <Folder />
+          {c.see}
+        </a>
         <Social />
       </div>
     </div>
   )
 }
-function Subjects() {
-  const { href } = useSite()
-  return (
-    <div className="subjects">
-      <a className="building" href={href('blog')}>
-        <Code2 />
-        Building in public
-      </a>
-      <div>
-        {topics.map((s, i) => (
-          <a key={s} href={href('blog/' + s)}>
-            <Art id={['key', 'server', 'book'][i]} />
-            {s}
-          </a>
-        ))}
-      </div>
-    </div>
-  )
-}
-export function Cover({ p, lazy = true }: { p: Project; lazy?: boolean }) {
-  return (
-    <div className={'cover ' + p.id} style={{ backgroundColor: p.color }}>
-      <img loading={lazy ? 'lazy' : 'eager'} alt={p.name + ' · ' + caption(p)} src={shot(p)} />
-    </div>
-  )
-}
-export function Reel() {
-  const { t, work, c, href } = useSite()
-  const [index, to] = useState(0)
-  const p = work[index]
-  return (
-    <div className="reel">
-      <a className="screen" href={href('project/' + p.id)} aria-label={c.open + ' · ' + p.name}>
-        <Cover p={p} lazy={false} />
-      </a>
-      <div className="reelInfo">
-        <div aria-live="polite">
-          <h2 className={'brandName name-' + p.id}>{p.name}</h2>
-          <p>{p.lead}</p>
-        </div>
-        <a className="primary" href={href('project/' + p.id)}>
-          {c.open}
-        </a>
-      </div>
-      <div className="thumbs">
-        <button
-          aria-label={t('Proyecto anterior', 'Previous project')}
-          onClick={() => to((index + work.length - 1) % work.length)}
-        >
-          <ChevronLeft />
-        </button>
-        {work.map((it, i) => (
-          <button
-            className="thumb"
-            aria-label={it.name}
-            key={it.id}
-            aria-pressed={index === i}
-            onClick={() => to(i)}
-          >
-            <img src={shot(it)} alt="" />
-          </button>
-        ))}
-        <button
-          aria-label={t('Siguiente proyecto', 'Next project')}
-          onClick={() => to((index + 1) % work.length)}
-        >
-          <ChevronRight />
-        </button>
-      </div>
-    </div>
-  )
-}
 function Scene() {
-  const { v, href, t } = useSite()
-  const [swapped, set] = useState(false)
-  const base = v === 5 ? 'reader' : 'mac'
-  const art = swapped ? (base === 'mac' ? 'reader' : 'mac') : base
+  const { href, t } = useSite()
+  const [reading, setReading] = useState(false)
   return (
     <div className="scene">
-      <div className="wash" />
       <button
         className="mascot"
-        onClick={() => set(!swapped)}
+        onClick={() => setReading(!reading)}
         aria-label={t('Cambiar pose de la mascota', 'Change mascot pose')}
-        aria-pressed={swapped}
+        aria-pressed={reading}
       >
-        <Art id={art} key={art} />
+        <Art id={reading ? 'reader' : 'mac'} key={String(reading)} />
       </button>
-      {v !== 10 && v !== 2 && (
-        <>
-          <a className="float f1" href={href('blog/Coding')} aria-label="Coding">
-            <Art id={v === 5 ? 'camera' : 'key'} />
-          </a>
-          <a className="float f2" href={href('blog/EdTech')} aria-label="EdTech">
-            <Art id={v === 5 ? 'disk' : 'book'} />
-          </a>
-        </>
-      )}
+      <a className="float f1" href={href('blog/Coding')} aria-label="Coding">
+        <Art id="key" />
+      </a>
+      <a className="float f2" href={href('blog/EdTech')} aria-label="EdTech">
+        <Art id="book" />
+      </a>
     </div>
   )
 }
-function Showcase() {
+
+export function Hero() {
+  const { c, t, href } = useSite()
   return (
-    <div className="wrap showcase" id="projects">
-      <aside>
-        <Lights />
+    <div className="wrap hero">
+      <div className="lead">
+        <Identity />
         <Scene />
-        <Identity />
-      </aside>
-      <Reel />
-    </div>
-  )
-}
-function Intro() {
-  const { v, c, href, blog } = useSite()
-  if (showcase(v)) return <Showcase />
-  if (v === 6)
-    return (
-      <div className="wrap hub">
-        <Identity />
-        <div className="blocks">
-          <a href={href('blog')}>
-            <Art id="reader" />
-            {c.notes}
-          </a>
-          <a href={href('lab')}>
-            <Art id="server" />
-            Home Lab
-          </a>
-          <a href={href('projects')}>
-            <Art id="mac" />
-            {c.projects}
-          </a>
-          <a href={href('contact')}>
-            <Art id="chat" />
-            {c.talk}
-          </a>
-        </div>
       </div>
-    )
-  if (v === 8)
-    return (
-      <div className="wrap collage">
-        <div className="heroCard">
-          <Identity />
-          <Scene />
-        </div>
-        <a className="newPost" href={href('post/' + blog[0].slug)}>
+      <div className="shortcuts">
+        <a href={href('blog')}>
           <Art id="reader" />
           <span>
-            {blog[0].category} · {blog[0].tech}
+            <strong>{c.notes}</strong>
+            <small>Coding · Tech · EdTech</small>
           </span>
-          <strong>{blog[0].title}</strong>
+          <ArrowUpRight />
         </a>
-        <a className="labCard" href={href('lab')}>
+        <a href={href('lab')}>
           <Art id="server" />
-          Home Lab
+          <span>
+            <strong>Home Lab</strong>
+            <small>
+              {t('Modelos, agentes y redes locales', 'Models, agents and local networks')}
+            </small>
+          </span>
+          <ArrowUpRight />
         </a>
-      </div>
-    )
-  return (
-    <div className="wrap lead">
-      {v === 4 && (
-        <div className="titlebar">
-          <Lights />
-          <span>marioibarra.me</span>
-        </div>
-      )}
-      <Identity />
-      <Scene />
-      {v === 7 && (
-        <div className="devMenu">
-          <a href={href('blog/Coding')}>
-            <Art id="key" />
-            Coding
-          </a>
-          <a href={href('lab')}>
-            <Art id="server" />
-            Home Lab
-          </a>
-          <a href={href('blog/EdTech')}>
-            <Art id="book" />
-            EdTech
-          </a>
-        </div>
-      )}
-    </div>
-  )
-}
-export function Hero() {
-  return (
-    <div className="hero">
-      <Header />
-      <Intro />
-      <div className="wrap">
-        <Subjects />
       </div>
     </div>
   )

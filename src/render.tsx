@@ -93,5 +93,5 @@ export function render(path: string, live: boolean) {
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:image" content="${image}"/>
     <script type="application/ld+json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script>`
-  return { html: renderToString(<App url={url} production={live} />), head, lang }
+  return { html: renderToString(<App url={url} />), head, lang }
 }

@@ -1,0 +1,116 @@
+.paging button:hover {
+  background: var(--tint);
+}
+.shot {
+  position: relative;
+  padding: 14px;
+  overflow: auto;
+  max-height: 65vh;
+  border-radius: 12px;
+  margin-top: 20px;
+}
+.shot button {
+  display: block;
+  width: 100%;
+}
+.shot img {
+  border-radius: 5px;
+  width: 100%;
+  cursor: zoom-in;
+}
+.shot svg {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  background: #101218cc;
+  color: white;
+  padding: 7px;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.shot.zoom button {
+  width: 1250px;
+}
+.shot.zoom img {
+  cursor: zoom-out;
+}
+.paging,
+.mail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.paging {
+  justify-content: space-between;
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.94rem;
+}
+.mail {
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.mail a {
+  font-size: 1.38rem;
+}
+.mail .copy {
+  min-height: 39px;
+  padding: 0 15px;
+  font-size: 0.9rem;
+}
+.reader pre {
+  padding: 16px;
+  border-radius: 9px;
+  background: #171c28;
+  color: #cdfdca;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  margin-top: 18px;
+  font: 400 1rem/1.6 var(--mono);
+}
+@media (max-width: 650px) {
+  .shot {
+    padding: 7px;
+  }
+  .shot svg {
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
+  }
+}
+.reader .actions .primary {
+  margin-top: 0;
+}
+.fallback {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.readerTag {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  margin-bottom: 20px;
+  font-weight: 650;
+  color: var(--accent);
+}
+.readerTag img {
+  width: 58px;
+  height: 58px;
+  margin-right: 6px;
+}
+.readerTag span {
+  color: var(--ink);
+}
+.reader p {
+  line-height: 1.68;
+}
+.reader p strong {
+  color: var(--ink);
+}
+.reader pre code {
+  font: 400 0.87rem/1.65 var(--mono);
+}

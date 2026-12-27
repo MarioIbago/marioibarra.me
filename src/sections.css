@@ -15,10 +15,6 @@
 .end a:hover {
   color: var(--accent);
 }
-.portfolio .projects > .reel {
-  max-width: 880px;
-  margin-inline: auto;
-}
 .portfolio .stats {
   margin-top: clamp(32px, 4.5vw, 64px);
   background: linear-gradient(110deg, #edf2ff, #f4efff);
@@ -145,22 +141,22 @@
   text-underline-offset: 4px;
 }
 @media (min-width: 1080px) {
-  :is(.v1, .v3, .v4, .v6, .v8) .portfolio .showGrid {
+  .site .portfolio .showGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 36px 22px;
   }
-  :is(.v1, .v3, .v4, .v6, .v8) .showGrid .cover {
+  .site .showGrid .cover {
     aspect-ratio: 1.6;
   }
-  :is(.v1, .v3, .v4, .v6, .v8) .showGrid .cover img {
+  .site .showGrid .cover img {
     top: 10%;
     left: 6%;
     width: 88%;
   }
-  :is(.v1, .v3, .v4, .v6, .v8) .showGrid .project {
+  .site .showGrid .project {
     gap: 16px 8px;
   }
-  :is(.v1, .v3, .v4, .v6, .v8) .showGrid h3 {
+  .site .showGrid h3 {
     font-size: clamp(1.4rem, 1.85vw, 1.7rem);
   }
 }

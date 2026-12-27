@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Video, Link2, ZoomIn, ZoomOut, Check } from 
 import { useSite } from '../store'
 import { caption, shot, type Project, type Post } from '../content'
 import { Art } from '../hero'
+import { ProjectName } from './Projects'
 export function ProjectPanel({ p }: { p: Project }) {
   const { t } = useSite()
   const [index, set] = useState(0),
@@ -21,7 +22,7 @@ export function ProjectPanel({ p }: { p: Project }) {
   }, [index])
   return (
     <>
-      <h1 className={'brandName name-' + p.id}>{p.name}</h1>
+      <ProjectName p={p} as="h1" />
       <p>{p.lead}</p>
       <div className={'shot ' + (zoom ? 'zoom' : '')} style={{ backgroundColor: p.color }}>
         <button
@@ -68,8 +69,7 @@ export function Read({ post }: { post: Post }) {
   async function copyPost() {
     const u = new URL(window.location.href)
     u.hash = ''
-    u.searchParams.delete('compare')
-    if (document.documentElement.dataset.mode !== 'live') u.searchParams.set('view', 'clean')
+    u.search = ''
     try {
       await navigator.clipboard.writeText(u.href)
       setCopied(true)

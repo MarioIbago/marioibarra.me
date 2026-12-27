@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { ArrowLeft, ArrowUpRight, Mail, ArrowRight } from 'lucide-react'
 import { useSite } from '../store'
 import { mail, type Post, type Project } from '../content'
-import { Projects, Services, Lab, CopyEmail } from '../Sections'
+import { Projects } from '../components/Projects'
+import { Services, Lab, CopyEmail } from '../Sections'
 import { ProjectPanel, Read } from '../components/Readers'
 import { Art, Social } from '../hero'
 import { Stack, Bio } from '../components/Profile'
@@ -201,9 +202,6 @@ export function PortfolioPage({ project, post }: { project?: Project; post?: Pos
     case 'projects':
       return (
         <div className="inside">
-          <h1 className="pageHeading">
-            {t('Mis', 'My')} <em>{t('proyectos.', 'projects.')}</em>
-          </h1>
           <Projects />
         </div>
       )
