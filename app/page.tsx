@@ -4,6 +4,8 @@ import { ProjectCard } from '@/components/project-card';
 import { LabExperiments } from '@/components/lab-experiments';
 import { Terminal } from '@/components/terminal';
 import { getProject, type Project } from '@/lib/projects';
+import { NotesList } from '@/components/notes-list';
+import { publishedNotes } from '@/lib/notes';
 import { contactEmail } from '@/lib/site';
 
 const featured = ['cuantly', 'billqo', 'jarnes', 'question-maxxing', 'medical-ai-rag', 'papermaxing'].map(getProject).filter((p): p is Project => Boolean(p));
@@ -39,7 +41,7 @@ export default function HomePage() {
     </section>
     <section className="personal-section page-container" aria-labelledby="notes-title">
       <div className="personal-section-head"><div><h2 id="notes-title">Notas y recursos</h2><p>Aprendizajes, tips, experimentos y código para compartir.</p></div><Link className="text-link" href="/notas">Ver notas <Icon name="arrow" size={17}/></Link></div>
-      <div className="personal-notes"><span className="experiment-icon"><Icon name="document" size={25}/></span><div><strong>Todavía no hay publicaciones.</strong><p>Por ahora, explora los proyectos y sus repositorios disponibles.</p></div><Link href="/proyectos" className="text-link">Explorar <Icon name="arrow" size={18}/></Link></div>
+      <NotesList notes={publishedNotes.slice(0,3)}/>
     </section>
     <section className="page-container personal-contact" id="contacto"><div><h2>¿Construimos algo?</h2><p>Colaboraciones, soluciones a la medida y conversaciones sobre tecnología.</p></div><a className="button" href={'mailto:'+contactEmail}><Icon name="mail" size={18}/>{contactEmail}</a></section>
   </>;

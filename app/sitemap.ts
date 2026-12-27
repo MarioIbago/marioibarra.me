@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { projects } from '@/lib/projects';
+import { publishedNotes } from '@/lib/notes';
 import { siteUrl } from '@/lib/site';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -14,5 +15,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'yearly' as const,
     priority: 0.6,
   }));
-  return [...fixedRoutes, ...projectRoutes];
+  return [...fixedRoutes, ...projectRoutes, ...publishedNotes.map(note => ({ url: `${siteUrl}/notas/${note.slug}`, lastModified: note.date, changeFrequency: 'monthly' as const, priority: 0.6 }))];
 }

@@ -2,6 +2,7 @@ import type { Project } from '@/lib/projects';
 import { Icon, type IconName } from '@/components/icon';
 
 export const screenshots: Record<string, {src:string;alt:string; caption:string}[]> = {
+  papermaxing:[{src:'/projects/paper-main.webp',alt:'Captura de PaperMaxing ejecutado localmente desde la rama main',caption:'Versión main ejecutada localmente'}],
   cuantly:[{src:'/projects/cuantly-live.webp',alt:'Captura actual de la página pública de Cuantly',caption:'Sitio público'}],
   billqo:[{src:'/projects/billqo-live.webp',alt:'Captura actual de la página pública de Billqo',caption:'Sitio público'}],
   'question-maxxing':[{src:'/projects/question-guest.webp',alt:'Pantalla de inicio del modo invitado de QuestionMaxxing',caption:'Modo invitado'},{src:'/projects/question-live.webp',alt:'Pantalla pública de acceso de QuestionMaxxing',caption:'Acceso'}],
