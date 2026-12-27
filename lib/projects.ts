@@ -1,4 +1,4 @@
-export type ProjectCategory = 'Aprendizaje' | 'IA y documentos' | 'Sistemas' | 'Herramientas';
+export type ProjectCategory = 'Aprendizaje' | 'IA y documentos' | 'Sistemas' | 'Herramientas' | 'Empresas';
 
 export type Project = {
   slug: string;
@@ -17,6 +17,23 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'jarnes', name: 'Jarnes', category: 'Empresas', featured: true,
+    short: 'IA aplicada a equipos y procesos reales de empresas manufactureras y de servicios.',
+    description: 'Cofundé Jarnes para ayudar a empresas a integrar IA, capacitar a sus equipos y construir soluciones a la medida de sus procesos.',
+    overview: ['Trabajamos con pymes de manufactura y servicios: diagnosticamos tareas y procesos, identificamos oportunidades de mejora y acompañamos al equipo en la adopción de IA.', 'Buscamos que cada equipo pueda trabajar con sus propios datos, agentes y herramientas, con el objetivo de hacer lo mismo con igual o menor cantidad de recursos. Medimos los resultados en cada caso.'],
+    principles: [{title:'Diagnóstico',body:'Entender el proceso y medir el punto de partida antes de automatizar.'},{title:'AI-native teams',body:'Capacitar al equipo para crear asistentes, conectar datos y revisar resultados.'},{title:'Soluciones a medida',body:'Construir aplicaciones y flujos adaptados a las necesidades de cada empresa.'}],
+    stack: ['AI agents','Automation','Web development','Context engineering'],
+    demoUrl:'https://www.jarnes.mx/', visualLabel:'DIAGNÓSTICO → INTEGRACIÓN → MEJORA',
+  },
+  {
+    slug:'question-maxxing', name:'QuestionMaxxing', category:'Aprendizaje', featured:true,
+    short:'Estudio mobile-first con microlecciones, flashcards, quizzes y un tutor con IA.',
+    description:'Una aplicación gamificada de estudio para secundaria que reúne práctica, materiales y tutoría multimodal.',
+    overview:['El proyecto convierte materiales de estudio en actividades breves y permite practicar con flashcards, quizzes y microlecciones.', 'La experiencia prioriza el celular, el progreso guardado y la tutoría con IA.'],
+    principles:[{title:'Mobile-first',body:'Interacciones pensadas para estudiar desde el teléfono.'},{title:'Práctica activa',body:'Preguntas, tarjetas y explicaciones para aprender a través del intento.'},{title:'Contexto de estudio',body:'Materiales y tutor multimodal dentro del mismo flujo.'}],
+    stack:['React','TypeScript','Vite','Firebase','AI APIs'], visualLabel:'MATERIAL → PRÁCTICA → PROGRESO',
+  },
+  {
     slug: 'cuantly',
     name: 'Cuantly',
     category: 'Aprendizaje',
@@ -32,7 +49,7 @@ export const projects: Project[] = [
       { title: 'Documentación del sistema', body: 'Los whitepapers forman parte del proyecto como una manera de explicar decisiones de producto, aprendizaje e infraestructura.' },
     ],
     stack: ['React', 'TypeScript', 'Vite', 'Firebase', 'Vercel'],
-    demoUrl: 'https://cermat.cuantly.com/',
+    demoUrl: 'https://www.cuantly.com/',
     featured: true,
     visualLabel: 'PRÁCTICA → RETROALIMENTACIÓN → SIGUIENTE PASO',
   },
@@ -98,7 +115,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'medical-ai-rag',
-    name: 'Medical AI RAG',
+    name: 'Medical AI',
     category: 'IA y documentos',
     short: 'Un asistente de estudio que consulta materiales y mantiene las fuentes cerca de la respuesta.',
     description: 'Un sistema de consulta y práctica sobre documentos médicos que recupera contexto antes de generar explicaciones y preguntas.',

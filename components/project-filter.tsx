@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import { ProjectCard } from '@/components/project-card';
 import type { Project, ProjectCategory } from '@/lib/projects';
 
-const filters: (ProjectCategory | 'Todos')[] = ['Todos', 'Aprendizaje', 'IA y documentos', 'Sistemas', 'Herramientas'];
+const filters: (ProjectCategory | 'Todos')[] = ['Todos', 'Aprendizaje', 'IA y documentos', 'Sistemas', 'Herramientas', 'Empresas'];
 
 export function ProjectFilter({ projects }: { projects: Project[] }) {
   const [selected, setSelected] = useState<(typeof filters)[number]>('Todos');

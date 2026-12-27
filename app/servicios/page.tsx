@@ -6,7 +6,7 @@ import { contactEmail } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Áreas de trabajo',
-  description: 'Desarrollo de aplicaciones, sistemas web, inteligencia artificial e infraestructura con Mario Ibarra Gómez.',
+  description: 'Desarrollo de aplicaciones, sistemas web, inteligencia artificial e infraestructura con Mario Ibarra.',
   alternates: { canonical: '/servicios' },
 };
 

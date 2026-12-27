@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ProjectVisual } from '@/components/project-visual';
+import { ProjectVisual, screenshots } from '@/components/project-visual';
 import { getProject, projects } from '@/lib/projects';
 import { contactEmail } from '@/lib/site';
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: project.description,
     alternates: { canonical: `/proyectos/${project.slug}` },
     openGraph: {
-      title: `${project.name} — Mario Ibarra Gómez`,
+      title: `${project.name} — Mario Ibarra`,
       description: project.description,
       url: `/proyectos/${project.slug}`,
     },
@@ -38,7 +38,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <div className="page-container">
           <div className="detail-hero__top">
             <Link className="back-link" href="/proyectos"><span aria-hidden="true">←</span> Todos los proyectos</Link>
-            <span className="detail-hero__index">{project.category} / {String(currentIndex + 1).padStart(2, '0')}</span>
+            <span className="detail-hero__index">{project.category}</span>
           </div>
           <div className="detail-hero__grid">
             <div>
@@ -73,9 +73,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <div><h2>Las decisiones también son parte del producto.</h2></div>
           </div>
           <div className="principles-grid">
-            {project.principles.map((principle, index) => (
+            {project.principles.map((principle) => (
               <article className="principle" key={principle.title}>
-                <p className="section-index"><span aria-hidden="true">0{index + 1}</span></p>
                 <h3>{principle.title}</h3>
                 <p>{principle.body}</p>
               </article>
@@ -83,6 +82,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
       </section>
+
+      {screenshots[project.slug] && <section className="page-container personal-section" aria-label="Capturas del proyecto">
+        <div className="personal-section-head"><div><h2>Vistas del proyecto</h2><p>Capturas de la versión disponible, sin datos personales.</p></div></div>
+        <div className="screenshot-gallery">{screenshots[project.slug].map(shot => <figure key={shot.src}><a href={shot.src} target="_blank" rel="noreferrer"><img src={shot.src} alt={shot.alt} width="1200" height="824" loading="lazy"/></a><figcaption>{shot.caption}</figcaption></figure>)}</div>
+      </section>}
 
       {project.slug === 'cuantly' && (
         <section className="page-section page-section--dark" aria-labelledby="cuantly-resources">

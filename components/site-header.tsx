@@ -7,9 +7,8 @@ import { Icon } from '@/components/icon';
 import { contactEmail } from '@/lib/site';
 
 const links = [
-  { href: '/', label: 'Inicio' },
   { href: '/proyectos', label: 'Proyectos' },
-  { href: '/laboratorio', label: 'Laboratorio' },
+  { href: '/laboratorio', label: 'Lab' },
   { href: '/notas', label: 'Notas' },
   { href: '/sobre-mi', label: 'Sobre mí' },
 ];
@@ -31,8 +30,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link className="brand" href="/" aria-label="Mario Ibarra Gómez, inicio" onClick={() => setOpen(false)}>
-          <span className="brand__mark" aria-hidden="true">&gt;_</span><span className="brand__name">Mario Ibarra</span>
+        <Link className="brand" href="/" aria-label="Mario Ibarra, inicio" onClick={() => setOpen(false)}>
+          <span className="brand__name">Mario Ibarra<span className="brand-period">.</span></span>
         </Link>
         <button ref={toggleRef} className="menu-toggle" type="button" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen((value) => !value)}>
           <span className="menu-toggle__line" /><span className="menu-toggle__line" />

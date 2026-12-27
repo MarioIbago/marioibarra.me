@@ -4,7 +4,7 @@ import { projects } from '@/lib/projects';
 
 export const metadata: Metadata = {
   title: 'Proyectos',
-  description: 'Productos y herramientas de Mario Ibarra Gómez sobre aprendizaje, inteligencia artificial, documentos e infraestructura.',
+  description: 'Productos y herramientas de Mario Ibarra sobre aprendizaje, inteligencia artificial, documentos e infraestructura.',
   alternates: { canonical: '/proyectos' },
 };
 
